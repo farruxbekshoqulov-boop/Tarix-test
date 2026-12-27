@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>7-Sinf Jahon Tarixi — Testlar Menyusi</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +23,7 @@
       --border: #b8985b;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -64,7 +65,6 @@
       overflow: hidden;
     }
 
-    /* Zamonaviy geometrik naqsh chizig'i */
     .app-card::before {
       content: "";
       position: absolute;
@@ -130,9 +130,7 @@
       transition: all 0.16s ease;
     }
 
-    .audio-btn:hover {
-      background: #dce9f8;
-    }
+    .audio-btn:hover { background: #dce9f8; }
 
     .audio-btn.active {
       background: linear-gradient(135deg, var(--cobalt), var(--teal));
@@ -177,7 +175,6 @@
       background: linear-gradient(90deg, var(--gold), transparent);
     }
 
-    /* Kesilgan burchakli naqshli to'rtburchak shakllar */
     .menu-btn {
       position: relative;
       z-index: 2;
@@ -247,9 +244,7 @@
       border-radius: 4px 16px 4px 16px;
     }
 
-    .sum-btn .arrow {
-      color: var(--teal);
-    }
+    .sum-btn .arrow { color: var(--teal); }
 
     .sum-btn:hover,
     .sum-btn:focus-visible {
@@ -258,8 +253,7 @@
     }
 
     .final-btn {
-      background:
-        linear-gradient(135deg, var(--cobalt-dark) 0%, var(--cobalt) 55%, var(--teal) 100%);
+      background: linear-gradient(135deg, var(--cobalt-dark) 0%, var(--cobalt) 55%, var(--teal) 100%);
       color: #fef9ec;
       border: 2px solid var(--gold);
       border-left: 6px solid #f4d078;
@@ -350,6 +344,13 @@
 
   <script>
     (function () {
+      if (window.Telegram && window.Telegram.WebApp) {
+        try {
+          window.Telegram.WebApp.ready();
+          window.Telegram.WebApp.expand();
+        } catch (_) {}
+      }
+
       const AudioEngine = (() => {
         let ctx = null;
         let master = null;
@@ -358,6 +359,7 @@
         let bgmOn = false;
         let sfxOn = true;
         let step = 0;
+        let pendingGain = 0.35;
 
         const scale = [146.83, 174.61, 196.0, 220.0, 261.63, 293.66, 349.23];
         const themes = {
@@ -372,20 +374,25 @@
         function ensure() {
           if (!ctx) {
             const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
             ctx = new AC();
             master = ctx.createGain();
-            master.gain.value = 0.35;
+            master.gain.value = pendingGain;
             master.connect(ctx.destination);
           }
           if (ctx.state === "suspended") ctx.resume();
+          return true;
         }
 
         function setVolume(val) {
-          if (master) master.gain.setTargetAtTime(val / 100, ctx.currentTime, 0.04);
+          pendingGain = Math.max(0, Math.min(1, val / 100));
+          if (ctx && master) {
+            master.gain.setTargetAtTime(pendingGain, ctx.currentTime, 0.04);
+          }
         }
 
         function tone(freq, dur, type, gainVal, delay) {
-          ensure();
+          if (!ensure() || !ctx || !master) return;
           const now = ctx.currentTime + (delay || 0);
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
@@ -414,7 +421,7 @@
         }
 
         function toggleBGM() {
-          ensure();
+          if (!ensure() || !ctx || !master) return false;
           bgmOn = !bgmOn;
           if (bgmOn) {
             drone = ctx.createOscillator();
@@ -428,7 +435,7 @@
 
             const seq = [0, 2, 4, 5, 4, 2, 3, 1];
             bgmTimer = setInterval(() => {
-              if (!bgmOn) return;
+              if (!bgmOn || !ctx || !master) return;
               const now = ctx.currentTime;
               const osc = ctx.createOscillator();
               const g = ctx.createGain();
@@ -445,6 +452,7 @@
             }, 690);
           } else {
             clearInterval(bgmTimer);
+            bgmTimer = null;
             if (drone) {
               try { drone.stop(); } catch (_) {}
               drone = null;
@@ -485,7 +493,6 @@
         link.addEventListener("mouseenter", () => AudioEngine.hover(tone));
         link.addEventListener("click", (e) => {
           AudioEngine.click(tone);
-          // Lokal fayllar ochilganda ohang uzilib qolmasligi uchun qisqa kechikish
           if (link.href && !link.target) {
             e.preventDefault();
             const targetUrl = link.getAttribute("href");

@@ -5,94 +5,415 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>7-Sinf Jahon Tarixi — Testlar Menyusi</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
+    :root {
+      --bg-deep: #0b1622;
+      --bg-mid: #13293d;
+      --card-bg: #f6f1e7;
+      --card-elev: #fffdf8;
+      --ink: #112031;
+      --cobalt: #1d4e89;
+      --cobalt-dark: #0f2c59;
+      --teal: #0f766e;
+      --gold: #c89b3c;
+      --border: #b8985b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
-      padding: 16px 12px 60px;
-      background: #0b1622;
-      color: #112031;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background:
+        radial-gradient(circle at 15% 5%, rgba(200, 155, 60, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(15, 118, 110, 0.24), transparent 40%),
+        linear-gradient(170deg, var(--bg-mid) 0%, var(--bg-deep) 68%, #060c14 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
       display: flex;
       justify-content: center;
+      padding: 16px 10px 100px 10px;
     }
-    .card {
+
+    .app-card {
+      position: relative;
       width: 100%;
       max-width: 600px;
-      background: #f6f1e7;
-      border: 2px solid #c89b3c;
-      border-radius: 18px;
-      padding: 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(29, 78, 137, 0.06), transparent 42%),
+        var(--card-bg);
+      border: 3px solid var(--gold);
+      border-radius: 26px 8px 26px 8px;
+      padding: 18px 16px 20px;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), inset 0 0 0 2px rgba(29, 78, 137, 0.18);
+      overflow: hidden;
+    }
+
+    .app-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 20px 4px 20px 4px;
+      border: 1px dashed rgba(29, 78, 137, 0.26);
+      pointer-events: none;
+    }
+
+    .palace-header {
+      position: relative;
+      text-align: center;
+      background: linear-gradient(135deg, var(--cobalt-dark) 0%, var(--cobalt) 58%, var(--teal) 100%);
+      color: #fef9ec;
+      padding: 18px 16px;
+      border-radius: 20px 6px 20px 6px;
+      border: 2px solid var(--gold);
+      margin-bottom: 4px;
+      box-shadow: 0 10px 24px rgba(15, 44, 89, 0.35);
+    }
+
+    .palace-header h1 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .palace-header p {
+      font-size: 13px;
+      color: #f3e2b3;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .audio-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-elev);
+      border: 1.5px solid rgba(29, 78, 137, 0.28);
+      border-radius: 16px 4px 16px 4px;
+      padding: 8px 12px;
+      margin-bottom: 2px;
+    }
+
+    .audio-btn {
+      appearance: none;
+      border: 1.5px solid var(--cobalt);
+      background: #eef4fb;
+      color: var(--cobalt-dark);
+      border-radius: 12px 4px 12px 4px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .audio-btn.active {
+      background: linear-gradient(135deg, var(--cobalt), var(--teal));
+      color: #ffffff;
+      border-color: var(--gold);
+    }
+
+    .vol-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .vol-control input {
+      width: 72px;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+
+    .chapter-label {
+      position: relative;
+      z-index: 2;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cobalt-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 12px 2px;
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
-    .header {
-      background: linear-gradient(135deg, #0f2c59, #1d4e89, #0f766e);
-      color: #fef9ec;
-      padding: 16px;
-      border-radius: 14px;
-      text-align: center;
-      margin-bottom: 6px;
+
+    .chapter-label::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--gold), transparent);
     }
-    .header h1 { margin: 0; font-size: 18px; }
-    .header p { margin: 6px 0 0; font-size: 13px; color: #f3e2b3; }
-    .btn {
+
+    .menu-btn {
+      position: relative;
+      z-index: 2;
+      background: var(--card-elev);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--cobalt);
+      border-radius: 14px 4px 14px 4px;
+      padding: 11px 14px;
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 14px;
-      background: #fffdf8;
-      border: 1.5px solid #b8985b;
-      border-left: 5px solid #1d4e89;
-      border-radius: 10px;
-      color: #112031;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13.5px;
+      gap: 10px;
     }
-    .btn.disabled {
-      opacity: 0.45;
-      pointer-events: none;
+
+    .menu-btn .arrow {
+      color: var(--cobalt);
+      font-weight: 800;
+      flex-shrink: 0;
     }
-    .sum {
+
+    .sum-btn {
       background: #e6f6f3;
-      border-color: #0f766e;
-      border-left-color: #c89b3c;
+      border: 2px solid var(--teal);
+      border-left: 6px solid var(--gold);
+      color: #0b4f4a;
+      font-weight: 800;
+      border-radius: 4px 16px 4px 16px;
+    }
+
+    .final-btn {
+      background: linear-gradient(135deg, var(--cobalt-dark) 0%, var(--cobalt) 55%, var(--teal) 100%);
+      color: #fef9ec;
+      border: 2px solid var(--gold);
+      border-left: 6px solid #f4d078;
+      border-radius: 20px 6px 20px 6px;
+      justify-content: center;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 15px 14px;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="header">
+
+  <div class="app-card">
+
+    <div class="palace-header">
       <h1>7-Sinf Jahon Tarixi</h1>
-      <p>Interaktiv testlar menyusi</p>
+      <p>O‘rta asrlar (V–XIII asrlar) — Barcha mavzular va umumlashma testlar ro‘yxati</p>
     </div>
 
-    <a class="btn disabled" href="#"><span>Kirish. O‘rta asrlar tarixiga kirish</span><span>—</span></a>
-    <a class="btn disabled" href="#"><span>1-mavzu</span><span>—</span></a>
-    <a class="btn disabled" href="#"><span>2–3-mavzular</span><span>—</span></a>
-    <a class="btn" href="7-sinf%20jahon%204-mavzu.html"><span>4-mavzu</span><span>➔</span></a>
-    <a class="btn" href="7-sinf%20jahon%205-mavzu.html"><span>5-mavzu</span><span>➔</span></a>
-    <a class="btn" href="7-sinf%20jahon%206-mavzu.html"><span>6-mavzu</span><span>➔</span></a>
-    <a class="btn" href="7-sinf%20jahon%207-mavzu.html"><span>7-mavzu</span><span>➔</span></a>
-    <a class="btn sum" href="7-sing%20jahon%201-7-mavzular.html"><span>⭐ 1–7-mavzular (fayl: 7-sing...)</span><span>➔</span></a>
+    <div class="audio-bar" aria-label="Musiqa va ovoz boshqaruvi">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="musicBtn" class="audio-btn" type="button" aria-pressed="false">♪ Fon musiqasi: O‘chiq</button>
+        <button id="sfxBtn" class="audio-btn active" type="button" aria-pressed="true">🔊 Ovozlar: Yoniq</button>
+      </div>
+      <label class="vol-control">
+        <span>🎚</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="35" aria-label="Ovoz balandligi">
+      </label>
+    </div>
 
-    <a class="btn" href="7-sinf%20jahon%208-mavzu.html"><span>8-mavzu</span><span>➔</span></a>
-    <a class="btn" href="7-sinf%20jahon%209-mavzu.html"><span>9-mavzu</span><span>➔</span></a>
-    <a class="btn sum" href="7-sinf%20jahon%208-16-mavzular.html"><span>⭐ 8–16-mavzular</span><span>➔</span></a>
+    <div class="chapter-label">I bob · Yevropa xalqlari</div>
+    <a href="7-jahon%201-mavzu.html" class="menu-btn" data-tone="drum"><span>1-mavzu. German qabilalari va Rim imperiyasi</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%202-3-mavzular.html" class="menu-btn" data-tone="brass"><span>2–3-mavzular. Franklar davlati: qirollikdan imperiya sari</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%204-mavzu.html" class="menu-btn" data-tone="harp"><span>4-mavzu. Britaniyadan – Angliyaga</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%205-mavzu.html" class="menu-btn" data-tone="bell"><span>5-mavzu. Muqaddas Rim imperiyasi</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%206-mavzu.html" class="menu-btn" data-tone="bell"><span>6-mavzu. Vizantiya: G‘arb va Sharq orasida</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%207-mavzu.html" class="menu-btn" data-tone="harp"><span>7-mavzu. Slavyan davlatlarining tashkil topishi</span> <span class="arrow">➔</span></a>
 
-    <a class="btn" href="7-sinf%20jahon%2020-mavzu.html"><span>20-mavzu</span><span>➔</span></a>
-    <a class="btn" href="7-sinf%20jahon%2021-mavzu.html"><span>21-mavzu</span><span>➔</span></a>
-    <a class="btn" href="7-sinf%20jahon%2022-mavzu.html"><span>22-mavzu</span><span>➔</span></a>
-    <a class="btn" href="7-sing%20jahon%2023-mavzu.html"><span>23-mavzu (fayl: 7-sing...)</span><span>➔</span></a>
-    <a class="btn sum" href="7-sinf%20jahon%20umumiy%20takrorlash.html"><span>⭐ Umumiy takrorlash</span><span>➔</span></a>
+    <a href="1-bolum%201-7-mavzular.html" class="menu-btn sum-btn" data-tone="bell">
+      <span>⭐ 1–7-mavzular bo‘yicha umumlashma test</span> <span class="arrow">➔</span>
+    </a>
+
+    <div class="chapter-label">II bob · Osiyo va Amerika</div>
+    <a href="7-sinf%20jahon%208-mavzu.html" class="menu-btn" data-tone="oud"><span>8-mavzu. Yangi din beshigi</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%209-mavzu.html" class="menu-btn" data-tone="oud"><span>9-mavzu. Arab xalifaligi: islom dunyosining barpo etilishi</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2010-mavzu.html" class="menu-btn" data-tone="drum"><span>10-mavzu. Saljuqiylar davlati</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2011-mavzu.html" class="menu-btn" data-tone="drum"><span>11-mavzu. Mo‘g‘ullar davlati</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2012-mavzu.html" class="menu-btn" data-tone="harp"><span>12-mavzu. Hindiston – «ming ajoyibotlar mamlakati»</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2013-mavzu.html" class="menu-btn" data-tone="gong"><span>13-mavzu. Xitoy – «Osmonosti imperiyasi»</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2014-mavzu.html" class="menu-btn" data-tone="gong"><span>14-mavzu. Koreya o‘rta asrlarda</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2015-mavzu.html" class="menu-btn" data-tone="gong"><span>15-mavzu. O‘rta asrlarda kunchiqar mamlakat – Yaponiya</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2016-mavzu.html" class="menu-btn" data-tone="drum"><span>16-mavzu. Amerika o‘rta asrlarda</span> <span class="arrow">➔</span></a>
+
+    <a href="7-sinf%20jahon%208-16-mavzular.html" class="menu-btn sum-btn" data-tone="bell">
+      <span>⭐ 8–16-mavzular bo‘yicha umumlashma test</span> <span class="arrow">➔</span>
+    </a>
+
+    <div class="chapter-label">III bob · Ijtimoiy-iqtisodiy va madaniy hayot</div>
+    <a href="7-sinf%20jahon%2017-mavzu.html" class="menu-btn" data-tone="bell"><span>17-mavzu. O‘rta asrlarda xristian olamida o‘zgarishlar</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2018-mavzu.html" class="menu-btn" data-tone="brass"><span>18-mavzu. Salib yurishlari</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2019-mavzu.html" class="menu-btn" data-tone="harp"><span>19-mavzu. Yevropada o‘rta asr shaharlarining o‘ziga xosligi</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2020-mavzu.html" class="menu-btn" data-tone="oud"><span>20-mavzu. Osiyoning o‘rta asr shaharlari</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2021-mavzu.html" class="menu-btn" data-tone="bell"><span>21-mavzu. Yevropaning o‘rta asrlar madaniyati</span> <span class="arrow">➔</span></a>
+    <a href="7-sinf%20jahon%2022-mavzu.html" class="menu-btn" data-tone="oud"><span>22-mavzu. Arab xalifaligi mamlakatlari madaniyati</span> <span class="arrow">➔</span></a>
+    <a href="7-sing%20jahon%2023-mavzu.html" class="menu-btn" data-tone="gong"><span>23-mavzu. Xitoy, Koreya, Yaponiya va Hindiston madaniyati</span> <span class="arrow">➔</span></a>
+
+    <a href="7-sinf%20jahon%2017-23-mavzular.html" class="menu-btn sum-btn" data-tone="bell">
+      <span>⭐ 17–23-mavzular bo‘yicha umumlashma test</span> <span class="arrow">➔</span>
+    </a>
+
+    <a href="7-sinf%20jahon%20umumiy%20takrorlash.html" class="menu-btn final-btn" data-tone="brass">
+      <span>🌟 7-SINF UMUMIY TAKRORLASH (Katta Imtihon Sinovi)</span>
+    </a>
+
   </div>
 
   <script>
-    if (window.Telegram && window.Telegram.WebApp) {
-      Telegram.WebApp.ready();
-      Telegram.WebApp.expand();
-    }
+    (function () {
+      if (window.Telegram && window.Telegram.WebApp) {
+        try {
+          window.Telegram.WebApp.ready();
+          window.Telegram.WebApp.expand();
+        } catch (_) {}
+      }
+
+      const AudioEngine = (() => {
+        let ctx = null, master = null, bgmTimer = null, drone = null;
+        let bgmOn = false, sfxOn = true, step = 0, pendingGain = 0.35;
+        const scale = [146.83, 174.61, 196.0, 220.0, 261.63, 293.66, 349.23];
+        const themes = {
+          harp: [440, 554.37], drum: [130.81, 98.0], brass: [293.66, 440.0],
+          bell: [659.25, 987.77], oud: [329.63, 493.88], gong: [220.0, 329.63]
+        };
+
+        function ensure() {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            ctx = new AC();
+            master = ctx.createGain();
+            master.gain.value = pendingGain;
+            master.connect(ctx.destination);
+          }
+          if (ctx.state === "suspended") ctx.resume();
+          return true;
+        }
+
+        function setVolume(val) {
+          pendingGain = Math.max(0, Math.min(1, val / 100));
+          if (ctx && master) master.gain.setTargetAtTime(pendingGain, ctx.currentTime, 0.04);
+        }
+
+        function tone(freq, dur, type, gainVal, delay) {
+          if (!ensure() || !ctx || !master) return;
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g); g.connect(master);
+          osc.start(now); osc.stop(now + dur + 0.03);
+        }
+
+        function hover(theme) {
+          if (!sfxOn) return;
+          const pair = themes[theme] || themes.harp;
+          tone(pair[0], 0.12, "sine", 0.07, 0);
+          tone(pair[1], 0.18, "triangle", 0.045, 0.05);
+        }
+
+        function click(theme) {
+          if (!sfxOn) return;
+          hover(theme);
+          tone(587.33, 0.22, "sine", 0.08, 0.1);
+        }
+
+        function toggleBGM() {
+          if (!ensure() || !ctx || !master) return false;
+          bgmOn = !bgmOn;
+          if (bgmOn) {
+            drone = ctx.createOscillator();
+            const dg = ctx.createGain();
+            drone.type = "sine"; drone.frequency.value = 73.42; dg.gain.value = 0.05;
+            drone.connect(dg); dg.connect(master); drone.start();
+            const seq = [0, 2, 4, 5, 4, 2, 3, 1];
+            bgmTimer = setInterval(() => {
+              if (!bgmOn || !ctx || !master) return;
+              const now = ctx.currentTime;
+              const osc = ctx.createOscillator(), g = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(scale[seq[step % seq.length]], now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.exponentialRampToValueAtTime(0.05, now + 0.06);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+              osc.connect(g); g.connect(master);
+              osc.start(now); osc.stop(now + 1.1);
+              step++;
+            }, 690);
+          } else {
+            clearInterval(bgmTimer); bgmTimer = null;
+            if (drone) { try { drone.stop(); } catch (_) {} drone = null; }
+          }
+          return bgmOn;
+        }
+
+        function setSfx(val) { sfxOn = val; }
+        return { setVolume, hover, click, toggleBGM, setSfx };
+      })();
+
+      const musicBtn = document.getElementById("musicBtn");
+      const sfxBtn = document.getElementById("sfxBtn");
+      const volSlider = document.getElementById("volumeSlider");
+
+      musicBtn.addEventListener("click", () => {
+        const on = AudioEngine.toggleBGM();
+        musicBtn.classList.toggle("active", on);
+        musicBtn.setAttribute("aria-pressed", String(on));
+        musicBtn.textContent = on ? "♪ Fon musiqasi: Yoniq" : "♪ Fon musiqasi: O‘chiq";
+      });
+
+      sfxBtn.addEventListener("click", () => {
+        const next = !sfxBtn.classList.contains("active");
+        AudioEngine.setSfx(next);
+        sfxBtn.classList.toggle("active", next);
+        sfxBtn.setAttribute("aria-pressed", String(next));
+        sfxBtn.textContent = next ? "🔊 Ovozlar: Yoniq" : "🔇 Ovozlar: O‘chiq";
+      });
+
+      volSlider.addEventListener("input", (e) => AudioEngine.setVolume(Number(e.target.value)));
+
+      document.querySelectorAll(".menu-btn").forEach((link) => {
+        const tone = link.dataset.tone || "harp";
+        link.addEventListener("mouseenter", () => AudioEngine.hover(tone));
+        link.addEventListener("click", (e) => {
+          AudioEngine.click(tone);
+          if (link.href && !link.target) {
+            e.preventDefault();
+            const targetUrl = link.getAttribute("href");
+            setTimeout(() => { window.location.href = targetUrl; }, 110);
+          }
+        });
+      });
+    })();
   </script>
+
 </body>
 </html>

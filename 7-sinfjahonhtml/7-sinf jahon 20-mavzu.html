@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>20-mavzu. Osiyoning o'rta asr shaharlari</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #b45309;
+      --accent: #0284c7;
+      --gold: #f59e0b;
+      --card-bg: #fffbf0;
+      --text: #291104;
+      --text-muted: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: radial-gradient(circle at top, #3b1d0e 0%, #110904 70%, #050201 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 10px 10px 100px 10px;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border: 4px solid #b45309;
+      border-image: linear-gradient(to bottom, #f59e0b, #78350f, #f59e0b) 1;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(245, 158, 11, 0.15);
+      position: relative;
+    }
+
+    .palace-header {
+      text-align: center;
+      background: linear-gradient(135deg, #78350f, #b45309);
+      color: #fef3c7;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 15px rgba(120, 53, 15, 0.4);
+    }
+
+    .palace-header h1 {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+
+    .palace-header p {
+      font-size: 13px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fde68a;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 10px 2px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #78350f;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(133, 77, 14, 0.35);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active { display: flex; }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-badge {
+      background: rgba(180, 83, 9, 0.15);
+      color: #854d0e;
+      border: 1px solid rgba(180, 83, 9, 0.4);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+      border: 1px solid #f59e0b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #b45309);
+      transition: width 0.3s ease;
+    }
+
+    /* MATCH GAME */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      background: #ffffff;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: #291104;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+      line-height: 1.35;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .match-btn.selected {
+      border-color: #854d0e;
+      background: #fef08a;
+      transform: scale(0.97);
+    }
+
+    .match-btn.matched {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s;
+    }
+
+    .match-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* FLASHCARD */
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+      border: 2px dashed #b45309;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 4px 0;
+      text-align: center;
+      min-height: 200px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .fc-q { font-size: 16px; font-weight: 800; line-height: 1.45; color: #291104; }
+    .fc-a {
+      font-size: 15px; font-weight: 700; color: #065f46;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7;
+      border-radius: 12px; padding: 14px; margin-top: 14px; line-height: 1.45; display: none;
+    }
+
+    /* WRITTEN EXAM */
+    .written-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .written-q {
+      font-size: 16px;
+      font-weight: 800;
+      color: #291104;
+      line-height: 1.45;
+    }
+
+    .written-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      background: #fffbf0;
+      color: #291104;
+      font-weight: 600;
+    }
+
+    .written-input:focus {
+      border-color: #b45309;
+      background: #fff;
+    }
+
+    .written-feedback {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .written-feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .written-feedback.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+    }
+
+    /* TEST */
+    .q-title { font-size: 16px; font-weight: 800; text-align: left; color: #291104; line-height: 1.45; margin-bottom: 8px; }
+    .options-grid { display: flex; flex-direction: column; gap: 10px; }
+    
+    .opt-btn {
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #291104;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .opt-btn.correct { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; font-weight: 700; }
+    .opt-btn.incorrect { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+    
+    .exp-box {
+      background: #fef3c7;
+      border-left: 4px solid #b45309;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.45;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(180, 83, 9, 0.4);
+      margin-top: 6px;
+    }
+
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fffbf0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid #b45309;
+      padding: 10px 16px 14px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .sticky-bottom-bar button {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .finish-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 0;
+    }
+
+    .finish-badge {
+      width: 75px; height: 75px; border-radius: 50%;
+      background: #fef3c7; border: 3px solid #b45309;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; color: #854d0e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+
+    <div class="palace-header">
+      <h1>20-mavzu. Osiyoning o'rta asr shaharlari</h1>
+      <p>7-sinf Jahon tarixi (O'rta asrlar)</p>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tab-btn-match" onclick="switchTab('match')">🧩 Moslash</button>
+      <button class="tab-btn" id="tab-btn-cards" onclick="switchTab('cards')">🧠 Savol (40)</button>
+      <button class="tab-btn" id="tab-btn-written" onclick="switchTab('written')">✍️ Yozma (15)</button>
+      <button class="tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">📝 Test (40)</button>
+    </div>
+
+    <!-- 1. MOSLASH BO'LIMI -->
+    <div id="tab-match" class="tab-content active">
+      <div id="match-play-box">
+        <div class="header-bar">
+          <span class="topic-badge" id="match-stage-badge">Bosqich: 1 / 5</span>
+          <span id="match-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">Qoldi: 4 ta juftlik</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="match-progress"></div></div>
+        
+        <div class="match-grid">
+          <div class="match-column" id="match-col-left"></div>
+          <div class="match-column" id="match-col-right"></div>
+        </div>
+      </div>
+
+      <div id="match-finish-box" class="finish-state">
+        <div style="font-size: 45px;">📜</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha bosqichlar yakunlandi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          20-mavzuga oid atama va voqealarni mukammal mosladingiz. Endi Savol-javob yoki Yozma qismga o'ting!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('cards')">🧠 Savol-javob qismiga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch()">Qaytadan moslash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SAVOL-JAVOB TRENNAYOR (40 TA) -->
+    <div id="tab-cards" class="tab-content">
+      <div id="fc-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">20-mavzu Trenajyor</span>
+          <span id="fc-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
+
+        <div class="flashcard-area">
+          <div class="fc-q" id="fc-question">Yuklanmoqda...</div>
+          <div class="fc-a" id="fc-answer"></div>
+        </div>
+
+        <div>
+          <button class="action-btn" id="fc-toggle-btn" onclick="toggleAnswer()">👁 Javobni ko'rish</button>
+          <button class="action-btn" id="fc-next-btn" style="display:none;" onclick="nextFlashcard()">Keyingi savol ➔</button>
+        </div>
+      </div>
+
+      <div id="fc-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏰</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha savollar tugadi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Mavzuni to‘liq o‘rganib chiqdingiz. Endi yozma imtihon yoki test topshiring!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('written')">✍️ Yozma imtihonga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="restartCards()">Qaytadan takrorlash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. YOZMA JAVOB QISMI (15 TA) -->
+    <div id="tab-written" class="tab-content">
+      <div id="written-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">Yozma Imtihon (Atama va Sanalar)</span>
+          <span id="written-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 15</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="written-progress"></div></div>
+
+        <div class="written-area">
+          <div class="written-q" id="written-question">Yuklanmoqda...</div>
+          <input type="text" id="written-user-answer" class="written-input" placeholder="Javobingizni shu yerga yozing..." autocomplete="off">
+          <div class="written-feedback" id="written-feedback"></div>
+        </div>
+
+        <button class="action-btn" id="written-submit-btn" onclick="checkWrittenAnswer()">Javobni tekshirish 🔍</button>
+        <button class="action-btn" id="written-next-btn" style="display:none;" onclick="nextWrittenQuestion()">Keyingi savol ➔</button>
+      </div>
+
+      <div id="written-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏆</div>
+        <div class="finish-badge" id="written-score">0/15</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Yozma sinov yakunlandi!</h2>
+        <p id="written-feedback-final" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartWritten()">Qaytadan yozma ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="switchTab('quiz')">📝 Test sinoviga o'tish ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEST SINOVI (40 TA) -->
+    <div id="tab-quiz" class="tab-content">
+      <div id="quiz-body">
+        <div class="header-bar">
+          <span class="topic-badge">20-mavzu Test Tahlili</span>
+          <span id="q-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+
+        <div class="q-title" id="q-title">Yuklanmoqda...</div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="exp-box" id="q-explanation"></div>
+      </div>
+
+      <div id="quiz-result" class="finish-state">
+        <div style="font-size: 45px;">🌟</div>
+        <div class="finish-badge" id="q-score">0/40</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Test Sinovi Yakunlandi!</h2>
+        <p id="q-feedback" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartTest()">Qaytadan ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch(); switchTab('match');">🧩 Boshidan boshlash</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sticky-bottom-bar" id="sticky-bar" style="display: none;">
+    <button class="action-btn" id="q-next-btn" onclick="nextTestQuestion()">Keyingi savol ➔</button>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+      
+      const targetBtn = document.getElementById(`tab-btn-${tab}`);
+      const targetTab = document.getElementById(`tab-${tab}`);
+      if(targetBtn) targetBtn.classList.add('active');
+      if(targetTab) targetTab.classList.add('active');
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 1. MOSLASHTIRISH O'YINI (matchStages)
+    // ==========================================
+    const matchStages = [
+      [
+        { id: 1, left: "Ark", right: "Musulmon shaharlarining markazida joylashgan shahar hokimining mustahkam qal'asi" },
+        { id: 2, left: "Shahriston", right: "Ark atrofida o'ralgan, asosiy shahar aholisi va guzarlari joylashgan qism" },
+        { id: 3, left: "Rabod", right: "Shahar devorlaridan tashqaridagi hunarmandlar guzar va mahallalari joylashgan hudud" },
+        { id: 4, left: "Jonkalar", right: "Xitoyda 600–700 kishi va ko'plab yuk sig'adigan yirik dengiz kemalari" }
+      ],
+      [
+        { id: 5, left: "IX–XIII asrlar", right: "Xitoyda o'rta asrlar shaharlarining vujudga kelishi va jadal rivojlanishi davri" },
+        { id: 6, left: "Sex oqsoqollari", right: "Arab xalifaligi, Yaponiya va Xitoyda usta hamda savdogarlardan soliqlarni yig'ib bergan shaxslar" },
+        { id: 7, left: "Davlat yerlarida", right: "Osiyo shaharlari vujudga kelgan joy bo'lib, Yevropadan farqli ravishda feodallarga qarshi kurashmaganlik sababi" },
+        { id: 8, left: "Mardikorlar bozorlari", right: "Ilk o'rta asrlardayoq Bag'dod, Ishbiliya va G'arnotada faoliyat yuritgan maxsus bozorlar" }
+      ],
+      [
+        { id: 9, left: "Nara va Xeyyan", right: "Yaponiyada budda ibodatxonalari yaqinida bunyod etilgan o'rta asr shaharlari" },
+        { id: 10, left: "Otsu", right: "Yaponiyada yo'llar chorraxasida va karvon yo'li bo'ylab qurilgan shahar" },
+        { id: 11, left: "Xyogo va Sakai", right: "Yaponiyada dengiz sohilida joylashgan savdo va port shaharlari" },
+        { id: 12, left: "Nagoya", right: "Yaponiyada mustahkam qal'a yaqinida bunyod etilgan shahar" }
+      ],
+      [
+        { id: 13, left: "Chanan, Loyan, Xanchjou", right: "O'rta asrlarda Xitoyning eng yirik va aholisi juda zich yashagan shaharlari" },
+        { id: 14, left: "Samarqand va G'ijduvon", right: "Qog'ozi, nafis gazlamalari hamda mashhur kulolchilik buyumlari bilan tanilgan O'rta Osiyo shaharlari" },
+        { id: 15, left: "Marv", right: "Ustalari tomonidan to'qilgan sifatli gazlama va tayyor kiyimlari chetda yuqori baholangan shahar" },
+        { id: 16, left: "Eron shaharlari", right: "Parcha, ipak gazlamalar, jun gilamlar hamda po'lat qurol-aslahalar ishlab chiqarilgan markazlar" }
+      ],
+      [
+        { id: 17, left: "XI asr", right: "Xitoyda shaharsozlik yuksak darajaga ko'tarilib, g'isht, sopol va toshdan keng foydalanilgan davr" },
+        { id: 18, left: "Sopol quvurlar", right: "Xitoy yirik shaharlarida aholini toza suv bilan ta'minlash uchun yotqizilgan tarmoq" },
+        { id: 19, left: "Ko'chma bozorlar", right: "Sayyor savdogarlar va qishloq aholisi o'z mahsulotlarini sotish uchun to'planadigan bozor turi" },
+        { id: 20, left: "Shahar darvozalari yaqinida", right: "O'rta asrlar Sharq shaharlarida markaziy va yirik bozorlar ko'pincha joylashgan hudud" }
+      ]
+    ];
+
+    let currentMatchStage = 0;
+    let selectedMatchBtn = null;
+    let matchesRemaining = 4;
+
+    function initMatch() {
+      currentMatchStage = 0;
+      const playBox = document.getElementById('match-play-box');
+      const finishBox = document.getElementById('match-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadMatchStage();
+    }
+
+    function loadMatchStage() {
+      if (currentMatchStage >= matchStages.length) return;
+      const pool = matchStages[currentMatchStage];
+      matchesRemaining = pool.length;
+      
+      const badge = document.getElementById('match-stage-badge');
+      const counter = document.getElementById('match-counter');
+      const progress = document.getElementById('match-progress');
+      
+      if(badge) badge.innerText = `Bosqich: ${currentMatchStage + 1} / ${matchStages.length}`;
+      if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+      if(progress) progress.style.width = `${((currentMatchStage) / matchStages.length) * 100}%`;
+      
+      let leftCards = pool.map(p => ({ id: p.id, text: p.left }));
+      let rightCards = pool.map(p => ({ id: p.id, text: p.right }));
+
+      leftCards.sort(() => 0.5 - Math.random());
+      rightCards.sort(() => 0.5 - Math.random());
+
+      const colLeft = document.getElementById('match-col-left');
+      const colRight = document.getElementById('match-col-right');
+      if(!colLeft || !colRight) return;
+
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      leftCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colLeft.appendChild(btn);
+      });
+
+      rightCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colRight.appendChild(btn);
+      });
+    }
+
+    function onMatchClick(btn) {
+      if (btn.classList.contains('matched') || btn === selectedMatchBtn) return;
+
+      if (!selectedMatchBtn) {
+        selectedMatchBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        if (selectedMatchBtn.dataset.id === btn.dataset.id) {
+          btn.classList.add('matched');
+          selectedMatchBtn.classList.add('matched');
+          selectedMatchBtn.classList.remove('selected');
+          selectedMatchBtn = null;
+          matchesRemaining--;
+          const counter = document.getElementById('match-counter');
+          if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+
+          if (matchesRemaining === 0) {
+            currentMatchStage++;
+            setTimeout(() => {
+              if (currentMatchStage < matchStages.length) {
+                loadMatchStage();
+              } else {
+                const prog = document.getElementById('match-progress');
+                const playBox = document.getElementById('match-play-box');
+                const finishBox = document.getElementById('match-finish-box');
+                if(prog) prog.style.width = '100%';
+                if(playBox) playBox.style.display = 'none';
+                if(finishBox) finishBox.style.display = 'flex';
+              }
+            }, 500);
+          }
+        } else {
+          btn.classList.add('wrong');
+          selectedMatchBtn.classList.add('wrong');
+          
+          setTimeout(() => {
+            btn.classList.remove('wrong', 'selected');
+            if (selectedMatchBtn) selectedMatchBtn.classList.remove('wrong', 'selected');
+            selectedMatchBtn = null;
+          }, 400);
+        }
+      }
+    }
+
+    // ==========================================
+    // 2. SAVOL-JAVOB TRENAYORI (flashcards)
+    // ==========================================
+    const flashcards = [
+      { q: "1. Sharq mamlakatlari o'rta asrlarning rivojlangan davriga nega turli paytda o'tganlar?", a: "Bu hol har bir mamlakatda ishlab chiqarish taraqqiyoti turli darajada bo'lgani bilan izohlanadi." },
+      { q: "2. Osiyoda o'rta asr shaharlari dastlab qanday maqsadlarda tashkil topgan edi?", a: "Dastlab ma'muriy markaz yoki harbiy qal'alar sifatida tashkil topgan." },
+      { q: "3. O'rta asrlarda Osiyoning eng yirik shaharlari qaysilar edi?", a: "Chanan, Loyan, Xanchjou, Kamakura, Kioto, Osaka, Dehli, Bag'dod, Buxoro va Samarqand." },
+      { q: "4. Osiyo shaharlari Yevropa shaharlaridan farqli o'laroq nega yirik zamindorlarga qarshi ozodlik kurashi olib bormaganlar?", a: "Chunki Osiyo shaharlari xususiy feodallar yerida emas, balki davlat yerlarida vujudga kelgan edi." },
+      { q: "5. Xitoyda o'rta asrlar shaharlarining vujudga kelishi va rivojlanishi nechanchi asrlarga to'g'ri keladi?", a: "IX–XIII asrlarga to'g'ri keladi." },
+      { q: "6. Xitoyda shaharlar kimga bo'ysungan?", a: "Shaharlar bevosita imperatorga bo'ysungan." },
+      { q: "7. Xitoyda shaharsozlik nechanchi asrdan yuksak darajaga ko'tarildi?", a: "XI asrdayoq yuksak darajaga ko'tarilgan." },
+      { q: "8. Xitoyda qurilish ishlarida nega g'isht, sopol va toshdan keng foydalanilgan?", a: "Mamlakatda yog'och tanqis bo'lganligi sababli." },
+      { q: "9. Xitoyning yirik shaharlarida maishiy xizmat ko'rsatish G'arbiy Yevropadan farqli ravishda qanday yo'lga qo'yilgan edi?", a: "Sopol quvurlar orqali toza suv berilgan, axlatdan tozalash va o't o'chirish ishlari yo'lga qo'yilgan." },
+      { q: "10. Osiyo shaharlari aholisining zichligi Yevropaga nisbatan qanday bo'lgan?", a: "Osiyo shaharlari aholisi Yevropanikiga nisbatan ko'proq bo'lib, ayniqsa Xitoyda juda zich yashagan." },
+      { q: "11. Sharq dunyosida Buxoro va Samarqand shaharlari qanday markazlar sanalgan?", a: "Iqtisodiy va siyosiy jihatdan muhim markazlar bo'lib, Buxoro islom dini, madaniyat va savdo markazi bo'lgan." },
+      { q: "12. O'rta Osiyoda hokimiyat tepasiga kelgan sulolalar nega Buxoro va Samarqandni ma'muriy markaz qilib tanlaganlar?", a: "Ular iqtisodiy, siyosiy, madaniy va diniy jihatdan juda qudratli markaz bo'lganliklari uchun." },
+      { q: "13. O'rta Osiyoning musulmon davlatlari shaharlari qanday uchta asosiy qismdan iborat umumiy reja bo'yicha qurilgan?", a: "Ark (qal'a), Shahriston (asosiy shahar) va Rabod (hunarmandlar atrofi)." },
+      { q: "14. Musulmon shaharlarining markazida joylashgan 'Ark' nima edi?", a: "Shahar hokimining (hukmdorning) mustahkam qal'asi." },
+      { q: "15. Musulmon shaharlaridagi 'Shahriston' qanday hudud edi?", a: "Ark atrofida joylashgan, asosiy aholi yashaydigan guzarlar majmuasi." },
+      { q: "16. Musulmon shaharlaridagi 'Rabod'da kimlar va nimalar joylashgan edi?", a: "Shahar atrofidagi hunarmandlar guzar va mahallalari joylashgan edi." },
+      { q: "17. Sharq shaharsozligida hukmdorlar hamda kambag'allar uylarining qurilish ashyolari bilan bog'liq farqi nimada edi?", a: "Hukmdorlar pishiq g'isht va marmardan, kambag'allar esa paxsa va guvaladan qurganlar." },
+      { q: "18. Kambag'allarning guvala va paxsadan qurilgan uylari merosga qolganda nima qilingan?", a: "Uylar pishiq bo'lmagani uchun buzilib, o'rniga yangisi qurilgan." },
+      { q: "19. Sharq hunarmandlari ipak gazlama va zargarlik buyumlarini asosan qanday maqsad uchun ishlab chiqarishgan?", a: "Katta qismini chet mamlakatlarga sotish (eksport) uchun ishlab chiqarishgan." },
+      { q: "20. Arab xalifaligi, Yaponiya va Xitoyda usta hamda savdogarlardan soliqlarni kimlar yig'ib bergan?", a: "Sex oqsoqollari yig'ib berishgan." },
+      { q: "21. Xitoyda hunarmandlar uchun sex a'zosi bo'lish tartibi qanday belgilangan edi?", a: "Barcha ustalar sex a'zosi bo'lishlari majburiy etib qo'yilgan." },
+      { q: "22. Xitoyda 600–700 kishi va ko'plab yuk sig'adigan yirik dengiz kemalari qanday atalgan?", a: "Ular 'jonkalar' deb atalgan." },
+      { q: "23. O'rta Osiyo shaharlari xalqaro savdoda qanday mavqega ega edilar?", a: "Buyuk Ipak yo'li chorrahasida joylashgan tranzit savdo markazlari bo'lgan." },
+      { q: "24. Chet ellik savdogarlar Samarqanddan qaysi mahsulotlarni yuqori baholab sotib olishgan?", a: "Samarqand qog'ozi va nafis gazlamalarini." },
+      { q: "25. O'rta Osiyoda G'ijduvon va Marv shaharlari qaysi hunarmandchilik mahsulotlari bilan mashhur edi?", a: "G'ijduvon kulolchilik buyumlari, Marv esa sifatli gazlama va kiyimlari bilan." },
+      { q: "26. O'rta asrlarda eronlik ustalar qaysi mahsulotlar bilan dunyoga shuhrat qozongan edilar?", a: "Parcha, ipak gazlamalari, jun gilamlar hamda po'lat qurol-aslahalar bilan." },
+      { q: "27. O'rta asrlar Sharq shaharlarida yirik bozorlar ko'pincha qayerda joylashgan edi?", a: "Shahar darvozalari yaqinida joylashgan edi." },
+      { q: "28. Sharq shaharlari ichidagi kichik bozorlarning xususiyati nimada edi?", a: "Ular ma'lum bir mahsulot turini sotishga ixtisoslashgan edi." },
+      { q: "29. O'rta Osiyo va Erondagi yirik bozorlardagi 'rastalar' qanday tuzilgan edi?", a: "Har bir rasta ma'lum bir molda savdo qiluvchi savdogarlarni yoki hunarmandlarni birlashtirgan." },
+      { q: "30. Ilk o'rta asrlardayoq mardikorlar bozorlari bo'lgan shaharlar qaysilar edi?", a: "Bag'dod, Ishbiliya (Sevilya) va G'arnota (Granada) shaharlarida." },
+      { q: "31. Sharq bozorlarida savdo rastalaridan tashqari nimalar joylashgan edi?", a: "Hunarmandchilik ustaxonalari va do'konlari ham joylashgan edi." },
+      { q: "32. Sharqda ko'chma bozorlar kimlar uchun va qanday tashkil etilgan?", a: "Sayyor savdogarlar va atrofdagi qishloqlarning mahsulot sotish ehtiyoji bor aholisi uchun." },
+      { q: "33. Yaponiyaning Nara va Xeyyan shaharlari qanday joylar yaqinida qurilgan edi?", a: "Budda ibodatxonalari yaqinida qurilgan." },
+      { q: "34. Yaponiyadagi Otsu shahri qayerda joylashgan edi?", a: "Yo'llar chorraxasida va karvon yo'li bo'ylab joylashgan." },
+      { q: "35. Yaponiyadagi Xyogo va Sakai shaharlari qayerda joylashgan edi?", a: "Dengiz sohilida (port shahri sifatida) joylashgan." },
+      { q: "36. Yaponiyadagi Nagoya shahri qanday joy yaqinida barpo etilgan edi?", a: "Mustahkam qal'a yaqinida qurilgan." },
+      { q: "37. Osiyo shaharlarida madaniy hayot darajasi qanday bo'lgan?", a: "Maktab va kutubxonalar bo'lib, olimlar, shoirlar, rassomlar va musiqachilar ijod qilishgan." },
+      { q: "38. Sharqda dastlab shahar aholisi va hunarmandlarning soliq holati qanday bo'lgan?", a: "Dastlab soliqlardan ozod qilingan, vaqt o'tib ularga soliq solingan." },
+      { q: "39. Xitoyda shahar binolarini o't o'chirish va tozalikdan muhofaza qilish qay darajada edi?", a: "Maxsus axlat tozalash va o't o'chirish xizmatlari yo'lga qo'yilgan edi." },
+      { q: "40. Osiyo shaharlarida hunarmandchilik sexlari qachon vujudga kelgan?", a: "Osiyo va Shimoliy Afrika shaharlarida sexlar shaharlar bilan bir vaqtda vujudga kelgan." }
+    ];
+
+    let fcIdx = 0;
+    function loadFlashcard() {
+      const card = flashcards[fcIdx];
+      const counter = document.getElementById('fc-counter');
+      const progress = document.getElementById('fc-progress');
+      const question = document.getElementById('fc-question');
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+
+      if(counter) counter.innerText = `${fcIdx + 1} / ${flashcards.length}`;
+      if(progress) progress.style.width = `${((fcIdx + 1) / flashcards.length) * 100}%`;
+      if(question) question.innerText = card.q;
+      if(answer) {
+        answer.innerText = card.a;
+        answer.style.display = 'none';
+      }
+      if(toggleBtn) toggleBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function toggleAnswer() {
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+      if(answer) answer.style.display = 'block';
+      if(toggleBtn) toggleBtn.style.display = 'none';
+      if(nextBtn) nextBtn.style.display = 'block';
+    }
+
+    function nextFlashcard() {
+      fcIdx++;
+      if (fcIdx < flashcards.length) {
+        loadFlashcard();
+      } else {
+        const playBox = document.getElementById('fc-play-box');
+        const finishBox = document.getElementById('fc-finish-box');
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCards() {
+      fcIdx = 0;
+      const playBox = document.getElementById('fc-play-box');
+      const finishBox = document.getElementById('fc-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadFlashcard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 3. YOZMA IMTIHON (writtenQuestions)
+    // ==========================================
+    const writtenQuestions = [
+      { q: "1. Musulmon shaharlarining markazida joylashgan shahar hokimining qal'asi nima deb atalgan?", answers: ["ark"], hint: "Ark" },
+      { q: "2. Musulmon shaharlarida Ark atrofidagi asosiy aholi yashaydigan guzarlar majmuasi nima?", answers: ["shahriston"], hint: "Shahriston" },
+      { q: "3. Shahar mudofaa devoridan tashqarida joylashgan hunarmandlar mahalla va guzarlari hududi nima deb atalgan?", answers: ["rabod"], hint: "Rabod" },
+      { q: "4. Xitoyda 600–700 kishi va ulkan miqdordagi yuklarni tashishga mo'ljallangan yirik dengiz kemalari nomi nima?", answers: ["jonkalar", "jonka"], hint: "Jonkalar" },
+      { q: "5. Xitoyda o'rta asr shaharlarining vujudga kelishi va jadal rivojlanishi nechanchi asrlarga to'g'ri keladi?", answers: ["ix-xiii asrlar", "ix-xiii"], hint: "IX–XIII asrlar" },
+      { q: "6. Arab xalifaligi, Yaponiya va Xitoyda usta hamda savdogarlardan soliqlarni kimlar yig'ib bergan?", answers: ["sex oqsoqollari", "oqsoqollar"], hint: "Sex oqsoqollari" },
+      { q: "7. Qaysi mamlakatda barcha hunarmand ustalar albatta sex a'zosi bo'lishi majburiy etib qo'yilgan edi?", answers: ["xitoy"], hint: "Xitoy" },
+      { q: "8. O'rta Osiyoda yuqori sifatli qog'ozi va nafis gazlamalari bilan mashhur bo'lgan tranzit shahar qaysi?", answers: ["samarqand"], hint: "Samarqand" },
+      { q: "9. O'rta Osiyoda mashhur kulolchilik buyumlari ishlab chiqarilgan markaziy shahar qaysi?", answers: ["g'ijduvon"], hint: "G'ijduvon" },
+      { q: "10. Ustalari to'qigan sifatli gazlama va tayyor kiyimlari bilan dovruq qozongan shahar qaysi?", answers: ["marv"], hint: "Marv" },
+      { q: "11. Ilk o'rta asrlardayoq mardikorlar bozorlari faoliyat ko'rsatgan Arab xalifaligi poytaxti qaysi?", answers: ["bag'dod"], hint: "Bag'dod" },
+      { q: "12. Yaponiyada budda ibodatxonalari yaqinida qurilgan shaharlardan birining nomini yozing.", answers: ["nara", "xeyyan"], hint: "Nara (yoki Xeyyan)" },
+      { q: "13. Yaponiyada dengiz sohilida joylashgan va port vazifasini bajargan shaharlardan birini yozing.", answers: ["xyogo", "sakai"], hint: "Xyogo (yoki Sakai)" },
+      { q: "14. Yaponiyada mustahkam qal'a yaqinida bunyod etilgan shahar nomi nima?", answers: ["nagoya"], hint: "Nagoya" },
+      { q: "15. Xitoyda XI asrdan shahar binolari va saroylarni qurishda yog'och tanqisligi sababli qaysi ashyolardan foydalanilgan?", answers: ["g'isht, sopol va tosh", "g'isht", "tosh"], hint: "G'isht, sopol va tosh" }
+    ];
+
+    let wIdx = 0, wScore = 0;
+
+    function loadWrittenQuestion() {
+      if (wIdx >= writtenQuestions.length) return;
+      const q = writtenQuestions[wIdx];
+      const counter = document.getElementById('written-counter');
+      const progress = document.getElementById('written-progress');
+      const question = document.getElementById('written-question');
+      const input = document.getElementById('written-user-answer');
+      const feedback = document.getElementById('written-feedback');
+      const submitBtn = document.getElementById('written-submit-btn');
+      const nextBtn = document.getElementById('written-next-btn');
+
+      if(counter) counter.innerText = `${wIdx + 1} / ${writtenQuestions.length}`;
+      if(progress) progress.style.width = `${((wIdx) / writtenQuestions.length) * 100}%`;
+      if(question) question.innerText = q.q;
+      if(input) {
+        input.value = '';
+        input.disabled = false;
+      }
+      if(feedback) {
+        feedback.style.display = 'none';
+        feedback.className = 'written-feedback';
+      }
+      if(submitBtn) submitBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function checkWrittenAnswer() {
+      const input = document.getElementById('written-user-answer');
+      if(!input) return;
+      let userVal = input.value.trim().toLowerCase().replace(/['‘’`]/g, "'");
+      if (!userVal) {
+        alert("Iltimos, javob kiriting!");
+        return;
+      }
+
+      const q = writtenQuestions[wIdx];
+      
+      const isCorrect = q.answers.some(ans => {
+        const cleanAns = ans.toLowerCase().replace(/['‘’`]/g, "'");
+        return userVal === cleanAns || userVal.includes(cleanAns);
+      });
+
+      showWrittenFeedback(isCorrect, q.hint);
+    }
+
+    function showWrittenFeedback(isCorrect, hint) {
+      const fb = document.getElementById('written-feedback');
+      const input = document.getElementById('written-user-answer');
+      if(fb) {
+        fb.style.display = 'block';
+        if (isCorrect) {
+          wScore++;
+          fb.className = 'written-feedback correct';
+          fb.innerHTML = `✅ To‘g‘ri! Barakalla. (Javob kaliti: <b>${hint}</b>)`;
+        } else {
+          fb.className = 'written-feedback incorrect';
+          fb.innerHTML = `❌ Noto‘g‘ri. To‘g‘ri javob: <b>${hint}</b> edi.`;
+        }
+      }
+      if(input) input.disabled = true;
+      const subBtn = document.getElementById('written-submit-btn');
+      const nxtBtn = document.getElementById('written-next-btn');
+      if(subBtn) subBtn.style.display = 'none';
+      if(nxtBtn) nxtBtn.style.display = 'block';
+    }
+
+    function nextWrittenQuestion() {
+      wIdx++;
+      if (wIdx < writtenQuestions.length) {
+        loadWrittenQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const playBox = document.getElementById('written-play-box');
+        const finishBox = document.getElementById('written-finish-box');
+        const scoreElem = document.getElementById('written-score');
+        const fbFinal = document.getElementById('written-feedback-final');
+
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+        if(scoreElem) scoreElem.innerText = `${wScore}/${writtenQuestions.length}`;
+        if(fbFinal) {
+          if(wScore >= 13) fbFinal.innerText = "Ajoyib! Mavzuni yozma ravishda mukammal o‘zlashtiribsiz 🌟";
+          else if(wScore >= 10) fbFinal.innerText = "Yaxshi natija, xatolar ustida ishlab takrorlang 👍";
+          else fbFinal.innerText = "Mavzu matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartWritten() {
+      wIdx = 0; wScore = 0;
+      const playBox = document.getElementById('written-play-box');
+      const finishBox = document.getElementById('written-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadWrittenQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 4. TEST SINOVI (testQuestions)
+    // ==========================================
+    const testQuestions = [
+      {
+        q: "1. Osiyo shaharlarining o'rta asrlarda paydo bo'lishi va rivojlanish jarayonining Yevropadan tubdan farq qiluvchi asosiy siyosiy jihati nima edi?",
+        options: [
+          "A) Osiyo shaharlari dengiz qaroqchilari kengashi tomonidan idora etilgan",
+          "B) Osiyo shaharlari ibodatxonalar hamda rohiblar boshqaruvida bo'lgan",
+          "C) Osiyo shaharlari davlat yerlarida vujudga kelgani sababli yirik zamindorlarga qarshi ozodlik urushlarini olib bormaganlar",
+          "D) Osiyo shaharlarida hunarmandchilik va savdo birlashmalari mutlaqo shakllanmagan"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Osiyo shaharlari davlat yerlarida vujudga kelgani sababli Yevropadagidek senyorlarga qarshi kurash olib bormaganlar."
+      },
+      {
+        q: "2. Xitoyda o'rta asrlar shaharlarining vujudga kelishi va jadal rivojlanish davri qaysi asrlarga to'g'ri keladi hamda ular kimga bo'ysungan?",
+        options: [
+          "A) IX–XIII asrlarga to'g'ri keladi; ular bevosita imperatorga bo'ysungan",
+          "B) V–VIII asrlarga to'g'ri keladi; ular harbiy samuraylar kengashiga bo'ysungan",
+          "C) XII–XV asrlarga to'g'ri keladi; ular sex oqsoqollari assambleyasiga bo'ysungan",
+          "D) III–VI asrlarga to'g'ri keladi; ular budda ibodatxonalariga bo'ysungan"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Xitoyda shaharlarning vujudga kelishi IX–XIII asrlarga to'g'ri keladi va imperatorga bo'ysungan."
+      },
+      {
+        q: "3. Xitoyda XI asrdan boshlab shaharsozlikda g'isht, sopol va toshdan keng foydalanilishining asosiy sababi nima edi?",
+        options: [
+          "A) Tosh va g'ishtdan qurilgan binolarni imperator qonun bilan belgilab qo'ygani uchun",
+          "B) Sopol va g'isht chet mamlakatlardan ko'plab keltirilgani uchun",
+          "C) Yevropadan po'lat va temir qurilish materiallari import qilingani uchun",
+          "D) Mamlakatda yog'och resurslarining tanqis bo'lganligi sababli"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Xitoyda yog'och tanqis bo'lganligi sababli g'isht, sopol va toshdan keng foydalanilgan."
+      },
+      {
+        q: "4. Xitoyning yirik shaharlarida maishiy xizmat ko'rsatish sohasida Yevropa shaharlaridan afzal bo'lgan qanday qulayliklar yo'lga qo'yilgan edi?",
+        options: [
+          "A) Uylar oltin hamda kumush plastinalar bilan qoplangan edi",
+          "B) Sopol quvurlar orqali toza suv berilgan, axlat tozalash va o't o'chirish xizmati yo'lga qo'yilgan",
+          "C) Har bir xonadonga davlat hisobidan ot-arava ajratilgan edi",
+          "D) Shahar ko'chalari kechasi shamol tegirmonlari yordamida yoritilgan edi"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Xitoy shaharlarida sopol quvurlarda toza suv, axlat tozalash va o't o'chirish xizmati yo'lga qo'yilgan."
+      },
+      {
+        q: "5. Sharq dunyosida islom dini, madaniyat, savdo va hunarmandchilik markazi sifatida obro' qozongan hamda sulolalar poytaxti bo'lgan shaharlar qaysilar edi?",
+        options: [
+          "A) Nara va Xeyyan",
+          "B) Otsu va Sakai",
+          "C) Buxoro va Samarqand",
+          "D) Ishbiliya va G'arnota"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Buxoro va Samarqand Sharqda iqtisodiy, siyosiy, madaniy va diniy markaz bo'lgan."
+      },
+      {
+        q: "6. O'rta Osiyoning musulmon davlatlari shaharlari qanday umumiy reja bo'yicha barpo etilgan?",
+        options: [
+          "A) Umumiy bozor va uning atrofidagi harbiy mudofaa qal'asidan",
+          "B) Dengiz porti va uning atrofidagi faktoriyalar tizimidan",
+          "C) Ibodatxona va uning atrofidagi rohiblar uylaridan",
+          "D) Markazida Ark (qal'a), uning atrofida Shahriston va shahar tashqarisida Rabod hududidan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Musulmon shaharlari Ark, Shahriston va Raboddan iborat umumiy reja bo'yicha qurilgan."
+      },
+      {
+        q: "7. Musulmon shaharlarida hunarmandlar guzar va mahallalari asosan shaharning qaysi qismida joylashgan edi?",
+        options: [
+          "A) Rabodda (shahar devori tashqarisidagi hududda)",
+          "B) Ark ichida (hukmdor saroyida)",
+          "C) Shahriston markazida (bozor maydonida)",
+          "D) Daryo ortidagi qal'a istehkomida"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Hunarmandlar guzar va mahallalari shahar atrofidagi Rabodda joylashgan."
+      },
+      {
+        q: "8. Sharq shaharsozligida kambag'allarning paxsali va guvalali uylarining xususiyati hamda merosga qolish tartibi darslikda qanday berilgan?",
+        options: [
+          "A) Uylar pishiq g'ishtdan qurilgani sababli asrlar davomida saqlangan",
+          "B) Uylar pishiq va mustahkam bo'lmay, merosga qolganda buzilib, o'rniga yangisi qurilgan",
+          "C) Uylar imperator farmoni bilan davlat xazinasiga musodara qilingan",
+          "D) Uylar sex oqsoqollari tomonidan qayta sotilgan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Kambag'allarning paxsa uylari mustahkam bo'lmay, merosga qolganda buzilib o'rniga yangisi qurilgan."
+      },
+      {
+        q: "9. Arab xalifaligi, Yaponiya va Xitoyda usta va savdogarlardan soliqlarni yig'ish kimlarning zimmasiga yuklatilgan edi?",
+        options: [
+          "A) Shahar amaldorlari va mirzolarga",
+          "B) Ibodatxona rohiblariga",
+          "C) Sex oqsoqollariga",
+          "D) Xaridorlar uyushmasiga"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Arab xalifaligi, Yaponiya va Xitoyda soliqlarni sex oqsoqollari yig'ib berishgan."
+      },
+      {
+        q: "10. Xitoyda hunarmand ustalar va ularning sexlarga a'zoligi bo'yicha qanday qat'iy tartib joriy etilgan edi?",
+        options: [
+          "A) Ustalar sexga kirishi taqiqlangan edi",
+          "B) Sex a'zoligi faqat imperator qarindoshlariga berilgan edi",
+          "C) Xorijiy ustalargina sex tuzishi mumkin bo'lgan",
+          "D) Barcha ustalar sex a'zosi bo'lishlari majburiy etib qo'yilgan edi"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Xitoyda barcha ustalar sex a'zosi bo'lishlari majburiy etib qo'yilgan edi."
+      },
+      {
+        q: "11. Xitoy hunarmandlari tomonidan qurilgan va 600–700 kishi hamda ulkan hajmdagi yuklarni sig'dira oladigan yirik dengiz kemalari qanday atalgan?",
+        options: [
+          "A) Jonkalar",
+          "B) Galeralar",
+          "C) Karavellar",
+          "D) Fregatlar"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Xitoyda 600–700 kishi hamda ulkan yuk sig'adigan yirik kemalar 'jonkalar' deb atalgan."
+      },
+      {
+        q: "12. Buyuk Ipak yo'li chorrahasida joylashgan Samarqand shahri chet ellik savdogarlar orasida qaysi mahsulotlari bilan mashhur bo'lgan?",
+        options: [
+          "A) Po'lat qilich hamda temir qalqonlari bilan",
+          "B) Samarqand qog'ozi va nafis gazlamalari bilan",
+          "C) Chinni idishlar va dorivor choy bilan",
+          "D) Makkajo'xori hamda guruch mahsulotlari bilan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Chet ellik savdogarlar Samarqand qog'ozi va gazlamalarini yuqori baholaganlar."
+      },
+      {
+        q: "13. O'rta Osiyoning G'ijduvon va Marv shaharlari qaysi hunarmandchilik mahsulotlari bilan alohida ajralib turgan?",
+        options: [
+          "A) G'ijduvon po'lat qurollari, Marv esa zargarlik buyumlari bilan",
+          "B) G'ijduvon shoyi to'qish, Marv esa qog'oz ishlab chiqarish bilan",
+          "C) G'ijduvon zargarlik, Marv esa chinni idishlari bilan",
+          "D) G'ijduvon kulolchilik buyumlari, Marv esa sifatli gazlama va kiyimlari bilan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: G'ijduvon kulolchilik buyumlari, Marv ustalari esa gazlama va kiyimlari bilan tanilgan."
+      },
+      {
+        q: "14. O'rta asrlarda eronlik ustalar qaysi mahsulotlarni ishlab chiqarish bo'yicha Sharqda nom qozongan edilar?",
+        options: [
+          "A) Samarqand qog'ozi va Xitoy chinnisi bilan",
+          "B) G'ijduvon ko'zalari va mis tangalari bilan",
+          "C) Parcha, ipak gazlamalari, jun gilamlar hamda po'lat qurol-aslahalar bilan",
+          "D) Jonka kemalari va yog'och qurilish materiallari bilan"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Eronlik ustalar parcha, ipak gazlamalari, jun gilamlar va po'lat qurollar bilan shuhrat qozonganlar."
+      },
+      {
+        q: "15. O'rta asrlar Sharq shaharlarida yirik va markaziy bozorlar ko'pincha qayerda joylashgan edi?",
+        options: [
+          "A) Shahar darvozalari yaqinida",
+          "B) Hukmdor saroyining ichki hovlisida",
+          "C) Daryo ortidagi mudofaa xandaklarida",
+          "D) Shahar qabristonlari atrofida"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: O'rta asrlar bozorlari ko'pincha shahar darvozalari yaqinida joylashgan."
+      },
+      {
+        q: "16. O'rta Osiyo va Erondagi yirik bozorlarda 'rastalar'ning tashkil etilish prinsipi qanday bo'lgan?",
+        options: [
+          "A) Har bir rasta turli mamlakatlardan kelgan elchilar qarorgohi bo'lgan",
+          "B) Har bir rasta ma'lum turdagi mol bilan shug'ullanish maqsadida savdogarlarni yoki hunarmandlarni birlashtirgan",
+          "C) Rastalar dehqonlarga bepul mahsulot tarqatish joyi bo'lgan",
+          "D) Rastalar tunda harbiy qurol sotish uchun ishlatilgan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Har bir rasta ma'lum turdagi mol savdogarlarini yoki hunarmandlarni birlashtirgan."
+      },
+      {
+        q: "17. Ilk o'rta asrlardayoq mardikorlar bozorlari faoliyat ko'rsatgan shaharlar silsilasi qaysi javobda to'g'ri ko'rsatilgan?",
+        options: [
+          "A) Chanan, Loyan, Xanchjou",
+          "B) Nara, Xeyyan, Nagoya",
+          "C) Buxoro, Samarqand, Marv",
+          "D) Bag'dod, Ishbiliya va G'arnota"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Ilk o'rta asrlardayoq Bag'dod, Ishbiliya va G'arnotada mardikorlar bozorlari bo'lgan."
+      },
+      {
+        q: "18. Yaponiyaning o'rta asr shaharlaridan Nara va Xeyyan shaharlarining joylashuv xususiyati nima edi?",
+        options: [
+          "A) Dengiz sohilida port sifatida qurilgan",
+          "B) Yo'llar chorraxasida va karvon yo'lida qurilgan",
+          "C) Budda ibodatxonalari yaqinida qurilgan",
+          "D) Mustahkam qirol qal'asi ichida qurilgan"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Yaponiyaning Nara va Xeyyan shaharlari budda ibodatxonalari yaqinida qurilgan."
+      },
+      {
+        q: "19. Yaponiyaning Otsu hamda Xyogo va Sakai shaharlari mos ravishda qanday joylarda barpo etilgan edi?",
+        options: [
+          "A) Otsu – chorrahada va karvon yo'lida; Xyogo va Sakai – dengiz sohilida",
+          "B) Otsu – qal'a ichida; Xyogo va Sakai – budda monastirida",
+          "C) Otsu – tog' cho'qqisida; Xyogo va Sakai – daryo bo'yida",
+          "D) Otsu – dengiz sohilida; Xyogo va Sakai – o'rmon ichida"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Otsu – chorrahada va karvon yo'li bo'ylab; Xyogo va Sakai – dengiz sohilida qurilgan."
+      },
+      {
+        q: "20. Yaponiyadagi Nagoya shahri qanday geografik va mudofaa ob'ekti yaqinida bunyod etilgan edi?",
+        options: [
+          "A) Budda ibodatxonasi yaqinida",
+          "B) Mustahkam qal'a yaqinida",
+          "C) Dengiz porti yaqinida",
+          "D) Daryo kechuvi yaqinida"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Yaponiyada qal'a yaqinida Nagoya shahri qurilgan."
+      },
+      {
+        q: "21. Sharq shaharlarida ko'chma bozorlarning tashkil etilishidan asosiy maqsad va ularning ishtirokchilari kimlar edi?",
+        options: [
+          "A) Qirol harbiylari uchun qurol sotish hamda harbiy ta'minot yaratish",
+          "B) Chetdan kelgan elchilar uchun qabullar va marosimlar o'tkazish",
+          "C) Sayyor savdogarlar va atrofdagi qishloqlarning mahsulot sotish ehtiyoji bor aholisini to'plash",
+          "D) Qullarni sotish va almashtirish xizmatini yo'lga qo'yish"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Ko'chma bozorlarga sayyor savdogarlar va qishloqlarning mahsulot sotish ehtiyoji bor aholisi to'plangan."
+      },
+      {
+        q: "22. Sharq hunarmandlari ipak gazlamalar va zeb-ziynat buyumlarining katta qismini qanday maqsadda ishlab chiqarganlar?",
+        options: [
+          "A) Hukmdor saroyini bezash va sovg'a qilish uchun",
+          "B) Ibodatxona rohiblariga ehson sifatida topshirish uchun",
+          "C) Qishloq dehqonlariga bepul tarqatish uchun",
+          "D) Chet mamlakatlarga sotish (eksport qilish) uchun"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Sharq hunarmandlari bu buyumlarning katta qismini chet mamlakatlarga sotish uchun tayyorlaganlar."
+      },
+      {
+        q: "23. Osiyoning eng yirik shaharlari silsilasiga kirgan Chanan, Loyan va Xanchjou shaharlari qaysi mamlakatga tegishli edi?",
+        options: [
+          "A) Xitoyga",
+          "B) Yaponiyaga",
+          "C) Hindistonga",
+          "D) Eronga"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Chanan, Loyan va Xanchjou Xitoyning eng yirik shaharlari bo'lgan."
+      },
+      {
+        q: "24. O'rta asrlarda Dehli shahri qaysi mamlakatning yirik ma'muriy va madaniy shahri hisoblangan?",
+        options: [
+          "A) Xitoyning",
+          "B) Hindistonning",
+          "C) Eronning",
+          "D) Yaponiyaning"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Dehli Hindistonning o'rta asrlardagi yirik shahri sanalgan."
+      },
+      {
+        q: "25. Osiyo va Shimoliy Afrika shaharlarida hunarmandchilik sexlarining vujudga kelish davri darslikda qanday ko'rsatilgan?",
+        options: [
+          "A) Shaharlardan 500 yil keyin paydo bo'lgan",
+          "B) Yevropa sexlari tugatilgandan so'ng paydo bo'lgan",
+          "C) Shaharlar bilan bir paytda vujudga kelgan",
+          "D) Mo'g'ul istilosidan so'ng vujudga kelgan"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Osiyo va Shimoliy Afrika shaharlarida sexlar shaharlar bilan bir paytda vujudga kelgan."
+      },
+      {
+        q: "26. Sharq shaharlarida dastlab shahar aholisining soliqiy holati qanday bo'lgan va keyinchalik u qanday o'zgargan?",
+        options: [
+          "A) Og'ir soliq to'lashgan, keyin esa soliqlardan ozod etilganlar",
+          "B) Faqat yer solig'i to'lashgan, keyin ushr solig'iga o'tkazilgan",
+          "C) Faqat oltin tangada to'lashgan, keyin mahsulot bilan to'lashgan",
+          "D) Dastlab soliqlardan ozod qilingan, vaqt o'tib savdogar va hunarmandlardan turli soliqlar olina boshlangan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Dastlab shahar aholisi soliqlardan ozod qilingan, vaqt o'tib ularga soliqlar solingan."
+      },
+      {
+        q: "27. Sharq shaharsozligida hukmdorlar va boylar o'z saroylari hamda hovli-joylarini qanday ashyolardan qurganlar?",
+        options: [
+          "A) Pishiq g'isht va marmardan",
+          "B) Paxsa va loydan",
+          "C) Yog'och va qamishdan",
+          "D) Granit va chaqmoqtoshdan"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Hukmdor va boylar saroylarini pishiq g'isht va marmardan bunyod etganlar."
+      },
+      {
+        q: "28. O'rta Osiyoda vujudga kelgan musulmon shaharlarida 'Shahriston' qanday funksional vazifani bajargan?",
+        options: [
+          "A) Harbiy asirlar saqlanadigan hudud bo'lgan",
+          "B) Asosiy aholi yashaydigan guzarlar majmuasi bo'lgan",
+          "C) Dehqonlar ekin ekadigan polyalar bo'lgan",
+          "D) Qasobxonalar va teri oshlash ustaxonalari bo'lgan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Shahriston – shahar markaziy qal'asi atrofidagi asosiy aholi yashaydigan guzarlar qismidir."
+      },
+      {
+        q: "29. O'rta Osiyo va Yaqin Sharqdagi o'rta asr shaharlarida maktablar, kutubxonalar tashkil etilib, kimlar yashab ijod qilganlar?",
+        options: [
+          "A) Yevropadan quvilgan yeretiklar",
+          "B) Romeylik harbiy kapitanlar",
+          "C) Olimlar, shoirlar, rassomlar, musiqachilar",
+          "D) Tampliyer va tevton ritsarlari"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Osiyo shaharlarida maktab va kutubxonalar bo'lib, olimlar, shoirlar, rassomlar va musiqachilar ijod qilishgan."
+      },
+      {
+        q: "30. Xitoyda 600–700 kishi va katta yuk sig'adigan 'jonka' kemalarini qurishda qaysi xalq ustalarining ustunligi alohida ta'kidlanadi?",
+        options: [
+          "A) Arab ustalari",
+          "B) Eron ustalari",
+          "C) Yapon ustalari",
+          "D) Xitoylik ustalar"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Xitoyliklar 600–700 kishi hamda ulkan yuk sig'adigan jonkalarni qurishgan."
+      },
+      {
+        q: "31. O'rta Osiyo shaharlari xalqaro Buyuk Ipak yo'lida qanday iqtisodiy rolni bajarganlar?",
+        options: [
+          "A) Tranzit savdo markazlari rolini",
+          "B) Harbiy dengiz floti bazasi rolini",
+          "C) Mardikorlar bozori rolini",
+          "D) Qullar tayyorlash lageri rolini"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Buyuk Ipak yo'li chorrahasida joylashgan O'rta Osiyo shaharlari tranzit savdo markazlari edi."
+      },
+      {
+        q: "32. Sharqda Buxoro va Samarqand shaharlarining siyosiy va ma'muriy ahamiyati darslikda qanday ifodalangan?",
+        options: [
+          "A) Ular harbiy qo'shin mashq o'tkazadigan poligon bo'lgan",
+          "B) O'rta Osiyoda hokimiyat tepasiga kelgan sulolalar ushbu shaharlarni ma'muriy markaz sifatida tanlaganlar",
+          "C) Ular Xitoy imperatoriga soliq to'laydigan qaram qishloqlar bo'lgan",
+          "D) Ular Yevropa savdogarlari yashaydigan faktoriyalar bo'lgan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: O'rta Osiyoda hokimiyat tepasiga kelgan sulolalar Buxoro va Samarqandni ma'muriy markaz etib tanlaganlar."
+      },
+      {
+        q: "33. Sharq shaharlarida ichki kichik bozorlar qanday mezon bo'yicha faoliyat yuritgan?",
+        options: [
+          "A) Haftada bir marotaba yakshanba kuni ishlagan",
+          "B) Chetdan kelgan arman savdogarlariga xizmat qilgan",
+          "C) Ma'lum mahsulotlarni sotishga ixtisoslashgan",
+          "D) Bepul ehson mahsulotlarini tarqatgan"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Shahar ichida kichkina bozorlar bo'lib, ular ma'lum mahsulotlarni sotishga ixtisoslashgan."
+      },
+      {
+        q: "34. Yaponiyaning o'rta asr shaharlaridan bo'lmish Otsu va Nagoya shaharlarining barpo etilish joylaridagi farq qaysi javobda to'g'ri ko'rsatilgan?",
+        options: [
+          "A) Otsu – dengiz sohilida; Nagoya – budda ibodatxonasida",
+          "B) Otsu – qal'a ichida; Nagoya – daryo kechuvida",
+          "C) Otsu – tog' cho'qqisida; Nagoya – orol o'rtasida",
+          "D) Otsu – chorrahada va karvon yo'lida; Nagoya – qal'a yaqinida"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Otsu – chorrahada va karvon yo'li bo'ylab; Nagoya esa qal'a yaqinida qurilgan."
+      },
+      {
+        q: "35. Xitoy shaharlarida aholi zichligi va uy-joy qurilishining o'ziga xosligi nimada edi?",
+        options: [
+          "A) Aholi juda zich yashagan, imperator va zodagonlar uchun hashamatli saroylar qurilgan",
+          "B) Aholi kam bo'lib, barcha uylar yog'ochdan qurilgan",
+          "C) Shaharlarda harbiy aravakashlar yashagan",
+          "D) Shahar devorlari bo'lmay uylar tekislikda sochilgan edi"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Xitoy shaharlarida aholi juda zich yashagan va hashamatli saroylar qurilgan."
+      },
+      {
+        q: "36. O'rta Osiyoda to'qilgan Samarqand qog'ozi hamda G'ijduvon va Marv mahsulotlarining xalqaro bozordagi qadri darslikda qanday ta'riflanadi?",
+        options: [
+          "A) Ular past sifatli deb hisoblanib arzon sotilgan",
+          "B) Chet ellik savdogarlar Samarqand qog'ozini, G'ijduvon kulolchilik va Marv gazlamalarini yuqori baholaganlar",
+          "C) Ular Arab xalifasiga majburiy soliq sifatida yuborilgan",
+          "D) Ular Yaponiyaning Otsu shahrida sotilgan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Chet ellik savdogarlar Samarqand qog'ozi, G'ijduvon kulolchiligi hamda Marv gazlamalarini yuqori baholaganlar."
+      },
+      {
+        q: "37. Eronlik ustalar tomonidan tayyorlangan qaysi mahsulotlar savdogarlar tomonidan boshqa mamlakatlarga ko'plab olib ketilgan?",
+        options: [
+          "A) Chinni idishlar va papirus matolari",
+          "B) Sopol quvurlar va yog'och uylar",
+          "C) Parcha, ipak gazlamalari, jun gilamlar, po'lat qurol-aslahalar, mis va kumush buyumlar",
+          "D) Jonka kemalari va makkajo'xori"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Erondan parcha, ipak gazlama, jun gilam, po'lat qurol va mis-kumush buyumlar olib ketilgan."
+      },
+      {
+        q: "38. Osiyo va Shimoliy Afrika shaharlarida hunarmandchilik sexlarining vujudga kelish davri va xususiyati qaysi javobda to'g'ri ko'rsatilgan?",
+        options: [
+          "A) Sexlar shaharlar bilan bir paytda vujudga kelgan",
+          "B) Sexlar XIX asrda vujudga kelgan",
+          "C) Sexlar qirol farmonidan so'ng tugatilgan",
+          "D) Sexlar xalifa tomonidan man etilgan"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Osiyo va Shimoliy Afrika shaharlarida sexlar shaharlar bilan bir paytda vujudga kelgan."
+      },
+      {
+        q: "39. Bag'dod, Ishbiliya va G'arnotadagi bozorlarning o'ziga xos alohida turi qaysi edi?",
+        options: [
+          "A) Jonka kemalari sotiladigan bozorlar",
+          "B) Mardikorlar bozorlari",
+          "C) Qog'oz sotiladigan bozorlar",
+          "D) Ipak va oltin ayirboshlash birjalari"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Ilk o'rta asrlardayoq Bag'dod, Ishbiliya va G'arnotada mardikorlar bozorlari bo'lgan."
+      },
+      {
+        q: "40. Osiyoning o'rta asr shaharlarida maktablar, kutubxonalar hamda madaniy muhitning mavjudligi darslikda qanday tushuntiriladi?",
+        options: [
+          "A) Ular harbiy samuraylar uchun mo'ljallangan edi",
+          "B) Ular Yevropadan kelgan rohiblar tomonidan boshqarilgan",
+          "C) Ularda xitoy tili va lotin tili o'rgatilgan",
+          "D) Yirik shaharlarda maktab, kutubxonalar tashkil qilinib, olimlar, shoirlar, rassomlar va musiqachilar yashab ijod qilganlar"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Osiyo shaharlarida maktab va kutubxonalar bo'lib, olimlar, shoirlar, rassomlar va musiqachilar ijod qilishgan."
+      }
+    ];
+
+    let tIdx = 0, score = 0;
+
+    function loadTestQuestion() {
+      if (tIdx >= testQuestions.length) return;
+      const q = testQuestions[tIdx];
+      const counter = document.getElementById('q-counter');
+      const progress = document.getElementById('q-progress');
+      const qTitle = document.getElementById('q-title');
+      const optBox = document.getElementById('q-options');
+      const expBox = document.getElementById('q-explanation');
+      const stickyBar = document.getElementById('sticky-bar');
+
+      if(counter) counter.innerText = `${tIdx + 1} / ${testQuestions.length}`;
+      if(progress) progress.style.width = `${((tIdx) / testQuestions.length) * 100}%`;
+      if(qTitle) qTitle.innerText = q.q;
+
+      if(!optBox) return;
+      optBox.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectOpt(idx);
+        optBox.appendChild(btn);
+      });
+
+      if(expBox) expBox.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+    }
+
+    function selectOpt(selectedIdx) {
+      const q = testQuestions[tIdx];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.onclick = null;
+        if(idx === q.correct) btn.classList.add('correct');
+        else if(idx === selectedIdx) btn.classList.add('incorrect');
+      });
+
+      if(selectedIdx === q.correct) {
+        score++;
+      }
+
+      const exp = document.getElementById('q-explanation');
+      if(exp) {
+        exp.innerText = "💡 Izoh: " + q.exp;
+        exp.style.display = 'block';
+      }
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'flex';
+    }
+
+    function nextTestQuestion() {
+      tIdx++;
+      if (tIdx < testQuestions.length) {
+        loadTestQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const quizBody = document.getElementById('quiz-body');
+      const stickyBar = document.getElementById('sticky-bar');
+      const quizResult = document.getElementById('quiz-result');
+      const scoreElem = document.getElementById('q-score');
+      const fb = document.getElementById('q-feedback');
+
+      if(quizBody) quizBody.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+      if(quizResult) quizResult.style.display = 'flex';
+      if(scoreElem) scoreElem.innerText = `${score}/${testQuestions.length}`;
+      
+      if(fb) {
+        if(score >= 36) fb.innerText = "Ajoyib natija! Abituriyent uchun mukammal bilim 🌟";
+        else if(score >= 28) fb.innerText = "Yaxshi natija, xatolar ustida yana bir bor ishlab takrorlang 👍";
+        else fb.innerText = "Mavzuni matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      tIdx = 0; score = 0;
+      const quizBody = document.getElementById('quiz-body');
+      const quizResult = document.getElementById('quiz-result');
+      if(quizBody) quizBody.style.display = 'block';
+      if(quizResult) quizResult.style.display = 'none';
+      loadTestQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize all sections securely on load
+    initMatch();
+    loadFlashcard();
+    loadWrittenQuestion();
+    loadTestQuestion();
+  </script>
+</body>
+</html>

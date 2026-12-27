@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>7-sinf Jahon tarixi - To'liq darslik bo'yicha yakuniy takrorlash</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #b45309;
+      --accent: #0284c7;
+      --gold: #f59e0b;
+      --card-bg: #fffbf0;
+      --text: #291104;
+      --text-muted: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: radial-gradient(circle at top, #3b1d0e 0%, #110904 70%, #050201 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 10px 10px 100px 10px;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border: 4px solid #b45309;
+      border-image: linear-gradient(to bottom, #f59e0b, #78350f, #f59e0b) 1;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(245, 158, 11, 0.15);
+      position: relative;
+    }
+
+    .palace-header {
+      text-align: center;
+      background: linear-gradient(135deg, #78350f, #b45309);
+      color: #fef3c7;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 15px rgba(120, 53, 15, 0.4);
+    }
+
+    .palace-header h1 {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+
+    .palace-header p {
+      font-size: 13px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fde68a;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 10px 2px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #78350f;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(133, 77, 14, 0.35);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active { display: flex; }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-badge {
+      background: rgba(180, 83, 9, 0.15);
+      color: #854d0e;
+      border: 1px solid rgba(180, 83, 9, 0.4);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+      border: 1px solid #f59e0b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #b45309);
+      transition: width 0.3s ease;
+    }
+
+    /* MATCH GAME */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      background: #ffffff;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: #291104;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+      line-height: 1.35;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .match-btn.selected {
+      border-color: #854d0e;
+      background: #fef08a;
+      transform: scale(0.97);
+    }
+
+    .match-btn.matched {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s;
+    }
+
+    .match-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* FLASHCARD */
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+      border: 2px dashed #b45309;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 4px 0;
+      text-align: center;
+      min-height: 200px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .fc-q { font-size: 16px; font-weight: 800; line-height: 1.45; color: #291104; }
+    .fc-a {
+      font-size: 15px; font-weight: 700; color: #065f46;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7;
+      border-radius: 12px; padding: 14px; margin-top: 14px; line-height: 1.45; display: none;
+    }
+
+    /* WRITTEN EXAM */
+    .written-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .written-q {
+      font-size: 16px;
+      font-weight: 800;
+      color: #291104;
+      line-height: 1.45;
+    }
+
+    .written-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      background: #fffbf0;
+      color: #291104;
+      font-weight: 600;
+    }
+
+    .written-input:focus {
+      border-color: #b45309;
+      background: #fff;
+    }
+
+    .written-feedback {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .written-feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .written-feedback.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+    }
+
+    /* TEST */
+    .q-title { font-size: 16px; font-weight: 800; text-align: left; color: #291104; line-height: 1.45; margin-bottom: 8px; }
+    .options-grid { display: flex; flex-direction: column; gap: 10px; }
+    
+    .opt-btn {
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #291104;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .opt-btn.correct { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; font-weight: 700; }
+    .opt-btn.incorrect { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+    
+    .exp-box {
+      background: #fef3c7;
+      border-left: 4px solid #b45309;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.45;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(180, 83, 9, 0.4);
+      margin-top: 6px;
+    }
+
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fffbf0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid #b45309;
+      padding: 10px 16px 14px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .sticky-bottom-bar button {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .finish-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 0;
+    }
+
+    .finish-badge {
+      width: 75px; height: 75px; border-radius: 50%;
+      background: #fef3c7; border: 3px solid #b45309;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; color: #854d0e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+
+    <div class="palace-header">
+      <h1>7-sinf Jahon tarixi - Darslik bo'yicha yakuniy takrorlash</h1>
+      <p>7-sinf Jahon tarixi (O'rta asrlar)</p>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tab-btn-match" onclick="switchTab('match')">🧩 Moslash</button>
+      <button class="tab-btn" id="tab-btn-cards" onclick="switchTab('cards')">🧠 Savol (40)</button>
+      <button class="tab-btn" id="tab-btn-written" onclick="switchTab('written')">✍️ Yozma (15)</button>
+      <button class="tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">📝 Test (40)</button>
+    </div>
+
+    <!-- 1. MOSLASH BO'LIMI -->
+    <div id="tab-match" class="tab-content active">
+      <div id="match-play-box">
+        <div class="header-bar">
+          <span class="topic-badge" id="match-stage-badge">Bosqich: 1 / 5</span>
+          <span id="match-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">Qoldi: 4 ta juftlik</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="match-progress"></div></div>
+        
+        <div class="match-grid">
+          <div class="match-column" id="match-col-left"></div>
+          <div class="match-column" id="match-col-right"></div>
+        </div>
+      </div>
+
+      <div id="match-finish-box" class="finish-state">
+        <div style="font-size: 45px;">📜</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha bosqichlar yakunlandi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Darslik bo'yicha barcha asosiy atama va sanalarni mukammal mosladingiz. Endi Savol-javob yoki Yozma qismga o'ting!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('cards')">🧠 Savol-javob qismiga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch()">Qaytadan moslash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SAVOL-JAVOB TRENNAYOR (40 TA) -->
+    <div id="tab-cards" class="tab-content">
+      <div id="fc-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">Yakuniy Takrorlash Trenajyori</span>
+          <span id="fc-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
+
+        <div class="flashcard-area">
+          <div class="fc-q" id="fc-question">Yuklanmoqda...</div>
+          <div class="fc-a" id="fc-answer"></div>
+        </div>
+
+        <div>
+          <button class="action-btn" id="fc-toggle-btn" onclick="toggleAnswer()">👁 Javobni ko'rish</button>
+          <button class="action-btn" id="fc-next-btn" style="display:none;" onclick="nextFlashcard()">Keyingi savol ➔</button>
+        </div>
+      </div>
+
+      <div id="fc-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏰</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha savollar tugadi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Darslikni to‘liq takrorlab chiqdingiz. Endi yozma imtihon yoki test topshiring!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('written')">✍️ Yozma imtihonga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="restartCards()">Qaytadan takrorlash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. YOZMA JAVOB QISMI (15 TA) -->
+    <div id="tab-written" class="tab-content">
+      <div id="written-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">Yozma Imtihon (Atama va Sanalar)</span>
+          <span id="written-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 15</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="written-progress"></div></div>
+
+        <div class="written-area">
+          <div class="written-q" id="written-question">Yuklanmoqda...</div>
+          <input type="text" id="written-user-answer" class="written-input" placeholder="Javobingizni shu yerga yozing..." autocomplete="off">
+          <div class="written-feedback" id="written-feedback"></div>
+        </div>
+
+        <button class="action-btn" id="written-submit-btn" onclick="checkWrittenAnswer()">Javobni tekshirish 🔍</button>
+        <button class="action-btn" id="written-next-btn" style="display:none;" onclick="nextWrittenQuestion()">Keyingi savol ➔</button>
+      </div>
+
+      <div id="written-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏆</div>
+        <div class="finish-badge" id="written-score">0/15</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Yozma sinov yakunlandi!</h2>
+        <p id="written-feedback-final" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartWritten()">Qaytadan yozma ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="switchTab('quiz')">📝 Test sinoviga o'tish ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEST SINOVI (40 TA) -->
+    <div id="tab-quiz" class="tab-content">
+      <div id="quiz-body">
+        <div class="header-bar">
+          <span class="topic-badge">Yakuniy Test Tahlili</span>
+          <span id="q-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+
+        <div class="q-title" id="q-title">Yuklanmoqda...</div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="exp-box" id="q-explanation"></div>
+      </div>
+
+      <div id="quiz-result" class="finish-state">
+        <div style="font-size: 45px;">🌟</div>
+        <div class="finish-badge" id="q-score">0/40</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Test Sinovi Yakunlandi!</h2>
+        <p id="q-feedback" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartTest()">Qaytadan ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch(); switchTab('match');">🧩 Boshidan boshlash</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sticky-bottom-bar" id="sticky-bar" style="display: none;">
+    <button class="action-btn" id="q-next-btn" onclick="nextTestQuestion()">Keyingi savol ➔</button>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+      
+      const targetBtn = document.getElementById(`tab-btn-${tab}`);
+      const targetTab = document.getElementById(`tab-${tab}`);
+      if(targetBtn) targetBtn.classList.add('active');
+      if(targetTab) targetTab.classList.add('active');
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 1. MOSLASHTIRISH O'YINI (matchStages)
+    // ==========================================
+    const matchStages = [
+      [
+        { id: 1, left: "476-yil", right: "G'arbiy Rim imperiyasining qulashi va Yevropada O'rta asrlar davrining boshlanishi" },
+        { id: 2, left: "622-yil", right: "Muhammad (s.a.v.) va musulmonlarning Madinaga hijrat qilgan va hijriy yil hisobi boshlangan sana" },
+        { id: 3, left: "800-yil", right: "Rimda Papa Lev III tomonidan Buyuk Karlga imperatorlik tojining kiydirilishi" },
+        { id: 4, left: "843-yil", right: "Verden shartnomasiga muvofiq Buyuk Karl imperiyasining uchga (Fransiya, Germaniya, Italiya) bo'linishi" }
+      ],
+      [
+        { id: 5, left: "962-yil", right: "Otton I ning Rimda imperator deb e'lon qilinishi va Muqaddas Rim imperiyasiga asos solinishi" },
+        { id: 6, left: "1054-yil", right: "Xristian cherkovining rasman Rim-katolik va Yunon-pravoslav cherkovlariga ajralishi" },
+        { id: 7, left: "1066-yil", right: "Hastings jangida Vilgelm Istilochi boshchiligidagi normandlarning Angliyani egallashi" },
+        { id: 8, left: "1071-yil", right: "Manazgirt jangida Sulton Alp Arslon Vizantiya imperatori Roman IV Diogenni mag'lub etib asirga olishi" }
+      ],
+      [
+        { id: 9, left: "1095-yil", right: "Klermon soborida Papa Urban II tomonidan Sharqqa salib yurishi e'lon qilinishi" },
+        { id: 10, left: "1187-yil", right: "Xattin jangida Sulton Salohiddin Ayyubiy salibchilarni yengib Quddusni ozod etishi" },
+        { id: 11, left: "1206-yil", right: "Onon daryosi bo'yida Temuchinga 'Chingizxon' unvoni berilishi hamda Dehli sultonligiga asos solinishi" },
+        { id: 12, left: "1446-yil", right: "Koreyada qirol Sejon boshchiligida olimlar tomonidan milliy Xangul alifbosining yaratilishi" }
+      ],
+      [
+        { id: 13, left: "Karl Martell", right: "732-yilda Puate jangida arablar hujumini to'xtatgan va benefitsiy islohotini o'tkazgan frank sardori" },
+        { id: 14, left: "Yustinian I", right: "527–565-yillarda Vizantiyani idora etib, Rim huquqini tartibga solgan va Ayo Sofiyani qurdorgan imperator" },
+        { id: 15, left: "Alkuin", right: "Karolinglar uyg'onishi davrida ta'lim tizimini yo'lga qo'ygan va dastlabki darsliklarni yaratgan anglosaks olimi" },
+        { id: 16, left: "Aryabxata", right: "V–VI asrlarda Hindistonda Yer o'z o'qi atrofida aylanishini aytgan va 'Pi' soni qiymatini aniqlagan matematik" }
+      ],
+      [
+        { id: 17, left: "Bayt ul-hikma", right: "IX asrda Bag'dodda xalifa Horun ar-Rashid va Ma'mun davrida tashkil etilgan akademiyasifat ilm dargohi" },
+        { id: 18, left: "Olmos sutra", right: "868-yilda Xitoyda yog'och bloklarda bosib chiqarilgan dunyodagi eng birinchi bosma kitob" },
+        { id: 19, left: "Bushido", right: "O'rta asrlar Yaponiyasida samuraylarning harbiy-ahloqiy, sadoqat va nomus kodeksi" },
+        { id: 20, left: "Tenochtitlan", right: "1325-yilda atsteklar tomonidan Texkoko ko'li o'rtasida bunyod etilgan muhtasham poytaxt shahar" }
+      ]
+    ];
+
+    let currentMatchStage = 0;
+    let selectedMatchBtn = null;
+    let matchesRemaining = 4;
+
+    function initMatch() {
+      currentMatchStage = 0;
+      const playBox = document.getElementById('match-play-box');
+      const finishBox = document.getElementById('match-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadMatchStage();
+    }
+
+    function loadMatchStage() {
+      if (currentMatchStage >= matchStages.length) return;
+      const pool = matchStages[currentMatchStage];
+      matchesRemaining = pool.length;
+      
+      const badge = document.getElementById('match-stage-badge');
+      const counter = document.getElementById('match-counter');
+      const progress = document.getElementById('match-progress');
+      
+      if(badge) badge.innerText = `Bosqich: ${currentMatchStage + 1} / ${matchStages.length}`;
+      if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+      if(progress) progress.style.width = `${((currentMatchStage) / matchStages.length) * 100}%`;
+      
+      let leftCards = pool.map(p => ({ id: p.id, text: p.left }));
+      let rightCards = pool.map(p => ({ id: p.id, text: p.right }));
+
+      leftCards.sort(() => 0.5 - Math.random());
+      rightCards.sort(() => 0.5 - Math.random());
+
+      const colLeft = document.getElementById('match-col-left');
+      const colRight = document.getElementById('match-col-right');
+      if(!colLeft || !colRight) return;
+
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      leftCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colLeft.appendChild(btn);
+      });
+
+      rightCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colRight.appendChild(btn);
+      });
+    }
+
+    function onMatchClick(btn) {
+      if (btn.classList.contains('matched') || btn === selectedMatchBtn) return;
+
+      if (!selectedMatchBtn) {
+        selectedMatchBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        if (selectedMatchBtn.dataset.id === btn.dataset.id) {
+          btn.classList.add('matched');
+          selectedMatchBtn.classList.add('matched');
+          selectedMatchBtn.classList.remove('selected');
+          selectedMatchBtn = null;
+          matchesRemaining--;
+          const counter = document.getElementById('match-counter');
+          if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+
+          if (matchesRemaining === 0) {
+            currentMatchStage++;
+            setTimeout(() => {
+              if (currentMatchStage < matchStages.length) {
+                loadMatchStage();
+              } else {
+                const prog = document.getElementById('match-progress');
+                const playBox = document.getElementById('match-play-box');
+                const finishBox = document.getElementById('match-finish-box');
+                if(prog) prog.style.width = '100%';
+                if(playBox) playBox.style.display = 'none';
+                if(finishBox) finishBox.style.display = 'flex';
+              }
+            }, 500);
+          }
+        } else {
+          btn.classList.add('wrong');
+          selectedMatchBtn.classList.add('wrong');
+          
+          setTimeout(() => {
+            btn.classList.remove('wrong', 'selected');
+            if (selectedMatchBtn) selectedMatchBtn.classList.remove('wrong', 'selected');
+            selectedMatchBtn = null;
+          }, 400);
+        }
+      }
+    }
+
+    // ==========================================
+    // 2. SAVOL-JAVOB TRENAYORI (flashcards)
+    // ==========================================
+    const flashcards = [
+      { q: "1. Jahon tarixida O'rta asrlar davri qaysi yili va qaysi voqeadan boshlanadi?", a: "Milodiy 476-yilda G'arbiy Rim imperiyasining qulashi bilan boshlanadi." },
+      { q: "2. Franklar qirolligiga asos solgan va Merovinglar sulolasini boshlab bergan hukmdor kim?", a: "Qirol Xlodvig." },
+      { q: "3. 732-yilda Puate jangida arablar qo'shinini to'xtatgan va 'Bolg'a' laqabini olgan frank sardori kim?", a: "Karl Martell." },
+      { q: "4. Karolinglar sulolasiga kim asos solgan va u nechanchi yili qirol deb e'lon qilingan?", a: "751-yilda Suasson yig'ilishida Pipin Pakana asos solgan." },
+      { q: "5. Buyuk Karl nechanchi yili va qayerda imperatorlik tojini kiygan?", a: "800-yilda Rimda Papa Lev III tomonidan imperator qilib tojlangan." },
+      { q: "6. 843-yilgi Verden shartnomasiga muvofiq Buyuk Karl imperiyasi qaysi uchta zamonaviy davlat asosiga bo'lingan?", a: "Fransiya, Germaniya va Italiya davlatlari." },
+      { q: "7. 1066-yildagi Hastings jangida kim g'alaba qozonib Angliya qiroliga aylandi?", a: "Normandiya gersogi Vilgelm Istilochi." },
+      { q: "8. Muqaddas Rim imperiyasiga qachon va kim tomonidan asos solindi?", a: "962-yilda Otton I ning Rimda imperator deb e'lon qilinishi bilan." },
+      { q: "9. Vizantiya imperiyasini 527–565-yillarda idora etgan va qonunlarni to'plab 'Yustinian kodeksi'ni tuzdirgan imperator kim?", a: "Yustinian I." },
+      { q: "10. Konstantinopolda 532–537-yillarda qurilgan o'rta asrlarning eng mahobatli ibodatxonasi qaysi?", a: "Ayo Sofiya (Avliyo Sofiya) ibodatxonasi." },
+      { q: "11. IX asrda slavyan alifbosi va yozuvini yaratgan ma'rifatparvar aka-ukalar kimlar edi?", a: "Kirill va Mefodiy." },
+      { q: "12. Kiyev Rusida xristianlikning pravoslavlik mazhabi nechanchi yili va kim tomonidan rasmiy din qilib qabul qilindi?", a: "988-yili Knyaz Vladimir tomonidan." },
+      { q: "13. Xristian cherkovi nechanchi yili rasman ikkiga bo'lindi va qanday tarmoqlarga ajraldi?", a: "1054-yili Rim-katolik va Yunon-pravoslav cherkovlariga bo'lindi." },
+      { q: "14. Katolik cherkovida ta'limotga qarshi chiqqan 'yeretiklar'ni jazolash uchun tuzilgan cherkov sudi nima deyilgan?", a: "Inkvizitsiya." },
+      { q: "15. Musulmonlar tarixida 'Hijrat' voqeasi nechanchi yili sodir bo'ldi va u nimani anglatadi?", a: "622-yilda Muhammad (s.a.v.) va musulmonlarning Makkadan Madinaga ko'chishi; hijriy yil hisobi boshlanishi." },
+      { q: "16. Muhammad (s.a.v.) vafotidan so'ng davlatni boshqargan to'rtta chora-yor (Roshidun xalifalar)ni tartib bilan ayting.", a: "Abu Bakr Siddiq, Umar ibn Xattob, Usmon ibn Affon, Ali ibn Abu Tolib." },
+      { q: "17. Umaviylar sulolasi (661–750) davrida xalifalik poytaxti qaysi shaharga ko'chirildi?", a: "Damashq shahriga ko'chirildi." },
+      { q: "18. Abbosiylar sulolasi 750-yilda hokimiyatga kelgach Dajla bo'yida qaysi yangi poytaxtga asos soldilar?", a: "Bag'dod shahriga (Madinat as-Salom)." },
+      { q: "19. 1040-yildagi Dandanakan jangida Saljuqiylar qaysi davlat qo'shinini mag'lub etib mustaqillikka erishdilar?", a: "G'aznaviylar davlatini." },
+      { q: "20. 1071-yildagi Manazgirt jangida Sulton Alp Arslon qaysi imperiyani mag'lub etdi?", a: "Vizantiya imperiyasini." },
+      { q: "21. Temuchinga 'Chingizxon' unvoni qachon va qayerda o'tkazilgan anjumanda berildi?", a: "1206-yilda Onon daryosi bo'yidagi mo'g'ul zodagonlari Qurultoyida." },
+      { q: "22. Chingizxon tomonidan tuzilgan mo'g'ullar davlati va harbiy tartiblar qonuni nima edi?", a: "Yasa (Buyuk Yasa)." },
+      { q: "23. Shimoliy Hindistonda 1206-yilda tashkil topgan Dehli sultonligining asoschisi kim edi?", a: "Qutbiddin Oybek." },
+      { q: "24. Xitoyda 618–907-yillarda hukm surgan, Buyuk Ipak yo'li nazoratini qo'lga olgan imperiya sulolasi qaysi?", a: "Tan sulolasi." },
+      { q: "25. Yaponiyada 646-yilda imperator hokimiyatini kuchaytirgan va yerlarni davlat mulki deb e'lon qilgan islohotlar nima deyilgan?", a: "Taika ('Buyuk o'zgarish') islohotlari." },
+      { q: "26. Yaponiyada 1192-yilda Minamoto Yoritomo tomonidan o'rnatilgan harbiy-feodal boshqaruv tizimi qanday atalgan?", a: "Shogunlik (shogunat) tizimi." },
+      { q: "27. Amerikadagi Atsteklar imperiyasining poytaxti Tenochtitlan 1325-yili qaysi ko'l o'rtasida qurilgan?", a: "Texkoko ko'li o'rtasidagi orolda." },
+      { q: "28. Inklar imperiyasida ma'lumotlarni saqlash va hisob-kitob qilish uchun ishlatilgan tugunli yozuv nima deb atalgan?", a: "'Kipu' tugunli yozuvi." },
+      { q: "29. O'rta asrlar Yevropa shaharlarida hunarmandlarning kasbiy va ishlab chiqarish birlashmasi nima deb atalgan?", a: "Sex deb atalgan." },
+      { q: "30. Shimoliy va Boltiq dengizlari bo'yidagi Yevropa shaharlarini birlashtirgan qudratli savdo ittifoqi qaysi edi?", a: "Ganza savdo ittifoqi." },
+      { q: "31. Salib yurishlari boshlanishiga sabab bo'lgan 1095-yilgi Klermon soborida kim chaqiriq bilan chiqdi?", a: "Papa Urban II." },
+      { q: "32. 1187-yildagi Xattin jangida salibchilarni mag'lub etib Quddusni ozod qilgan musulmon hukmdori kim edi?", a: "Sulton Salohiddin Ayyubiy." },
+      { q: "33. Musulmon shaharlarining uchta asosiy tarkibiy qismini ayting.", a: "Ark (qal'a), Shahriston (asosiy shahar) va Rabod (hunarmandlar atrofi)." },
+      { q: "34. Buyuk Karl davrida antik ilmlar va ta'lim tizimini tiklash harakati tarixda qanday nom olgan?", a: "Karolinglar uyg'onishi." },
+      { q: "35. Yevropada XI–XII asrlarda tashkil topgan eng dastlabki universitetlar joylashgan shaharlar qaysilar edi?", a: "Italiyadagi Boloniya va Fransiyadagi Parij universitetlari." },
+      { q: "36. Muhammad al-Xorazmiy (783–850) matematika tarixida qaysi yangi sohaga asos soldi?", a: "Algebra faniga asos soldi." },
+      { q: "37. Ahmad al-Farg'oniy 861-yilda Misrda qanday muhandislik inshootini bunyod etdi?", a: "Miqiyos an-Nil (Nilometr) inshootini." },
+      { q: "38. Abu Ali ibn Sino (Avitsenna) yaratgan o'rta asrlar tibbiyotining shoh asari qaysi?", a: "'Al-qonun fit-tib' ('Tibbiyot qonunlari')." },
+      { q: "39. Xitoyda 868-yilda chop etilgan dunyodagi eng birinchi bosma kitob nomi nima?", a: "'Olmos sutra' (Diamond Sutra)." },
+      { q: "40. Hindistonda V–VI asrlarda yashagan, Yer o'z o'qi atrofida aylanishini aytgan va 'Pi' soni qiymatini aniqlagan matematik kim?", a: "Aryabxata." }
+    ];
+
+    let fcIdx = 0;
+    function loadFlashcard() {
+      const card = flashcards[fcIdx];
+      const counter = document.getElementById('fc-counter');
+      const progress = document.getElementById('fc-progress');
+      const question = document.getElementById('fc-question');
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+
+      if(counter) counter.innerText = `${fcIdx + 1} / ${flashcards.length}`;
+      if(progress) progress.style.width = `${((fcIdx + 1) / flashcards.length) * 100}%`;
+      if(question) question.innerText = card.q;
+      if(answer) {
+        answer.innerText = card.a;
+        answer.style.display = 'none';
+      }
+      if(toggleBtn) toggleBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function toggleAnswer() {
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+      if(answer) answer.style.display = 'block';
+      if(toggleBtn) toggleBtn.style.display = 'none';
+      if(nextBtn) nextBtn.style.display = 'block';
+    }
+
+    function nextFlashcard() {
+      fcIdx++;
+      if (fcIdx < flashcards.length) {
+        loadFlashcard();
+      } else {
+        const playBox = document.getElementById('fc-play-box');
+        const finishBox = document.getElementById('fc-finish-box');
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCards() {
+      fcIdx = 0;
+      const playBox = document.getElementById('fc-play-box');
+      const finishBox = document.getElementById('fc-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadFlashcard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 3. YOZMA IMTIHON (writtenQuestions)
+    // ==========================================
+    const writtenQuestions = [
+      { q: "1. 476-yilda G'arbiy Rim imperiyasining qulashi bilan jahon tarixida boshlangan davr nima deb ataladi?", answers: ["o'rta asrlar", "o'rta asrlar davri"], hint: "O'rta asrlar" },
+      { q: "2. Franklar davlatida harbiy xizmat evaziga shartli yer (benefitsiy) berish islohotini o'tkazgan sardor kim?", answers: ["karl martell"], hint: "Karl Martell" },
+      { q: "3. 843-yilgi Verden shartnomasidan so'ng G'arbiy Frank qirolligi o'rnida shakllangan zamonaviy davlat qaysi?", answers: ["fransiya"], hint: "Fransiya" },
+      { q: "4. 962-yilda Rimda imperator tojini kiyib, Muqaddas Rim imperiyasiga asos solgan german qiroli kim?", answers: ["otton i", "otton 1"], hint: "Otton I" },
+      { q: "5. Vizantiya imperatorlarining yunoncha 'podsho' degan ma'noni anglatuvchi unvoni nima?", answers: ["vasilevs"], hint: "Vasilevs" },
+      { q: "6. IX asrda slavyan alifbosi va yozuvini yaratgan ikki aka-uka ma'rifatparvarlarning ismlari nima?", answers: ["kirill va mefodiy", "kirill, mefodiy"], hint: "Kirill va Mefodiy" },
+      { q: "7. 1054-yilda xristian cherkovi rasman ikkiga bo'lingach G'arbiy Yevropadagi Rim markazli cherkov tarmog'i qanday ataldi?", answers: ["rim-katolik", "katolik"], hint: "Rim-katolik cherkovi" },
+      { q: "8. 622-yilda Muhammad (s.a.v.) va musulmonlar Makkadan ko'chib o'tgan shahar nomi nima?", answers: ["madina", "madinai munavvara"], hint: "Madina" },
+      { q: "9. 1071-yilda Sulton Alp Arslon boshchiligidagi saljuqiylar Vizantiya qo'shinini mag'lub etgan jang qaysi?", answers: ["manazgirt", "manazgirt jangi"], hint: "Manazgirt" },
+      { q: "10. Chingizxon tomonidan tuzilgan mo'g'ullar davlat qonunlari to'plami nima deb atalgan?", answers: ["yasa", "buyuk yasa"], hint: "Yasa" },
+      { q: "11. 1192-yilda Yaponiyada Kamakura shahrida shogunlik (harbiy boshqaruv)ga asos solgan sarkarda kim?", answers: ["minamoto yoritomo", "yoritomo"], hint: "Minamoto Yoritomo" },
+      { q: "12. O'rta asrlar Yevropa shaharlarida bir kasb egasi bo'lgan hunarmandlarning kasbiy uyushmasi nima deyilgan?", answers: ["sex"], hint: "Sex" },
+      { q: "13. Algebra faniga asos solgan va hind raqamlarini arab tilida tartibga solgan alloma kim?", answers: ["muhammad al-xorazmiy", "xorazmiy"], hint: "Muhammad al-Xorazmiy" },
+      { q: "14. 861-yilda Misrda Nil daryosining suv sathini o'lchaydigan Miqiyos an-Nil inshootini qurgan alloma kim?", answers: ["ahmad al-farg'oniy", "farg'oniy"], hint: "Ahmad al-Farg'oniy" },
+      { q: "15. 1446-yilda Koreyada qirol Sejon boshchiligida yaratilgan milliy alifbo nomi nima?", answers: ["xangul", "hangul"], hint: "Xangul" }
+    ];
+
+    let wIdx = 0, wScore = 0;
+
+    function loadWrittenQuestion() {
+      if (wIdx >= writtenQuestions.length) return;
+      const q = writtenQuestions[wIdx];
+      const counter = document.getElementById('written-counter');
+      const progress = document.getElementById('written-progress');
+      const question = document.getElementById('written-question');
+      const input = document.getElementById('written-user-answer');
+      const feedback = document.getElementById('written-feedback');
+      const submitBtn = document.getElementById('written-submit-btn');
+      const nextBtn = document.getElementById('written-next-btn');
+
+      if(counter) counter.innerText = `${wIdx + 1} / ${writtenQuestions.length}`;
+      if(progress) progress.style.width = `${((wIdx) / writtenQuestions.length) * 100}%`;
+      if(question) question.innerText = q.q;
+      if(input) {
+        input.value = '';
+        input.disabled = false;
+      }
+      if(feedback) {
+        feedback.style.display = 'none';
+        feedback.className = 'written-feedback';
+      }
+      if(submitBtn) submitBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function checkWrittenAnswer() {
+      const input = document.getElementById('written-user-answer');
+      if(!input) return;
+      let userVal = input.value.trim().toLowerCase().replace(/['‘’`]/g, "'");
+      if (!userVal) {
+        alert("Iltimos, javob kiriting!");
+        return;
+      }
+
+      const q = writtenQuestions[wIdx];
+      
+      const isCorrect = q.answers.some(ans => {
+        const cleanAns = ans.toLowerCase().replace(/['‘’`]/g, "'");
+        return userVal === cleanAns || userVal.includes(cleanAns);
+      });
+
+      showWrittenFeedback(isCorrect, q.hint);
+    }
+
+    function showWrittenFeedback(isCorrect, hint) {
+      const fb = document.getElementById('written-feedback');
+      const input = document.getElementById('written-user-answer');
+      if(fb) {
+        fb.style.display = 'block';
+        if (isCorrect) {
+          wScore++;
+          fb.className = 'written-feedback correct';
+          fb.innerHTML = `✅ To‘g‘ri! Barakalla. (Javob kaliti: <b>${hint}</b>)`;
+        } else {
+          fb.className = 'written-feedback incorrect';
+          fb.innerHTML = `❌ Noto‘g‘ri. To‘g‘ri javob: <b>${hint}</b> edi.`;
+        }
+      }
+      if(input) input.disabled = true;
+      const subBtn = document.getElementById('written-submit-btn');
+      const nxtBtn = document.getElementById('written-next-btn');
+      if(subBtn) subBtn.style.display = 'none';
+      if(nxtBtn) nxtBtn.style.display = 'block';
+    }
+
+    function nextWrittenQuestion() {
+      wIdx++;
+      if (wIdx < writtenQuestions.length) {
+        loadWrittenQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const playBox = document.getElementById('written-play-box');
+        const finishBox = document.getElementById('written-finish-box');
+        const scoreElem = document.getElementById('written-score');
+        const fbFinal = document.getElementById('written-feedback-final');
+
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+        if(scoreElem) scoreElem.innerText = `${wScore}/${writtenQuestions.length}`;
+        if(fbFinal) {
+          if(wScore >= 13) fbFinal.innerText = "Ajoyib! Mavzuni yozma ravishda mukammal o‘zlashtiribsiz 🌟";
+          else if(wScore >= 10) fbFinal.innerText = "Yaxshi natija, xatolar ustida ishlab takrorlang 👍";
+          else fbFinal.innerText = "Mavzu matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartWritten() {
+      wIdx = 0; wScore = 0;
+      const playBox = document.getElementById('written-play-box');
+      const finishBox = document.getElementById('written-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadWrittenQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 4. TEST SINOVI (testQuestions)
+    // ==========================================
+    const testQuestions = [
+      {
+        q: "1. Jahon tarixini davrlashtirish tamoyiliga ko'ra O'rta asrlar davri qaysi voqeadan boshlanib, nechanchi asrlarni o'z ichiga oladi?",
+        options: [
+          "A) Rim shahri tashkil topganidan; mil. avv. VIII–III asrlar",
+          "B) Buyuk Ipak yo'li ochilganidan; I–X asrlar",
+          "C) G'arbiy Rim imperiyasining qulashi bilan; V asr oxiridan XV asr oxiriga qadar",
+          "D) Xristianlik rasmiy din deb e'lon qilinganidan; III–XII asrlar"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: O'rta asrlar davri V asr oxirida G'arbiy Rim imperiyasining qulashi bilan boshlanib, XV asr oxirigacha davom etadi."
+      },
+      {
+        q: "2. Qirol Xlodvig boshchiligidagi franklarning 496-yilda xristianlikni qabul qilishidan ko'zlagan siyosiy maqsadi nima edi?",
+        options: [
+          "A) Rim-gall aholisini birlashtirish hamda Rim cherkovining qo'llab-quvvatlashiga erishish",
+          "B) Vizantiya imperiyasiga qarshi harbiy ittifoq tuzish",
+          "C) Arab xalifaligi bilan savdo shartnomasini imzolash",
+          "D) Slavyan qabilalarini bo'ysundirish"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Xlodvig xristianlikni qabul qilib local Rim-gall aholisi va cherkov madadiga erishdi."
+      },
+      {
+        q: "3. 732-yildagi Puate jangida Karl Martell qaysi davlat qo'shinini to'xtatib, G'arbiy Yevropani bosqindan saqlab qoldi?",
+        options: [
+          "A) Vizantiya imperiyasi qo'shinini",
+          "B) Langobardlar qirolligi qo'shinini",
+          "C) Normandlar flotini",
+          "D) Arab xalifaligi qo'shinini"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: 732-yilda Puate jangida Karl Martell arablar qo'shinini to'xtatgan."
+      },
+      {
+        q: "4. 843-yilgi Verden shartnomasiga muvofiq Buyuk Karl imperiyasining bo'linishi natijasida qaysi zamonaviy davlatlar shakllanishiga zamin yaratildi?",
+        options: [
+          "A) Ispaniya, Portugaliya va Angliya",
+          "B) Fransiya, Germaniya va Italiya",
+          "C) Polsha, Chexiya va Vengriya",
+          "D) Shvetsiya, Norvegiya va Daniya"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Verden shartnomasi bo'yicha imperiya uchga bo'linib, Fransiya, Germaniya va Italiya vujudga keldi."
+      },
+      {
+        q: "5. 962-yilda Rimda imperator deb e'lon qilingan va Muqaddas Rim imperiyasiga asos solgan german qiroli kim edi?",
+        options: [
+          "A) Otton I",
+          "B) Genrix I",
+          "C) Karl Martell",
+          "D) Otton III"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: 962-yilda Otton I Rimda imperatorlik tojini kiyib, Muqaddas Rim imperiyasini tuzdi."
+      },
+      {
+        q: "6. Vizantiya imperatori Yustinian I (527–565) hukmronligi davrining eng muhim me'moriy va huquqiy yutuqlari qaysilar edi?",
+        options: [
+          "A) Al-Hamro saroyi va Bushido kodeksining tuzilishi",
+          "B) Qutb Minor va Yasa qonunlarining yaratilishi",
+          "C) Ayo Sofiya ibodatxonasining qurilishi hamda Rim huquqining to'planib 'Yustinian kodeksi' holiga keltirilishi",
+          "D) Axen kapellasining qurilishi hamda Rus haqiqatining e'lon qilinishi"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Yustinian I davrida Ayo Sofiya ibodatxonasi qurildi va Rim huquqi tartibga solindi."
+      },
+      {
+        q: "7. 1066-yildagi Hastings jangida g'alaba qozonib Angliya taxtini egallagan hukmdor kim edi?",
+        options: [
+          "A) Alfred Buyuk",
+          "B) Vilgelm Istilochi",
+          "C) Gugo Kapet",
+          "D) Genrix II"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: 1066-yili Hastings jangida Normandiya gersogi Vilgelm Istilochi Angliyani egallaydi."
+      },
+      {
+        q: "8. 1054-yilda xristian cherkovining rasman ikkiga bo'linishi natijasida qaysi cherkov tarmoqlari shakllandi?",
+        options: [
+          "A) Luteryan va Anglikan cherkovlari",
+          "B) Protestan va Baptist cherkovlari",
+          "C) Kalvinist va Puritan cherkovlari",
+          "D) Rim-katolik va Yunon-pravoslav cherkovlari"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: 1054-yilda cherkov Rim-katolik va Yunon-pravoslav cherkovlariga bo'lindi."
+      },
+      {
+        q: "9. 622-yilda sodir bo'lgan Hijrat voqeasining musulmonlar tarixidagi ahamiyati nima edi?",
+        options: [
+          "A) Musulmonlar Makkadan Madinaga ko'chib o'tdilar va hijriy yil hisobiga asos solindi",
+          "B) Umaviylar sulolasi ag'darildi",
+          "C) Abbosiylar Bag'dod shahriga asos soldilar",
+          "D) Vizantiya bilan tinchlik shartnomasi imzolandi"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: 622-yili Muhammad (s.a.v.) Makkadan Madinaga hijrat qiladi va hijriy taqvim boshlanadi."
+      },
+      {
+        q: "10. 750-yilda hokimiyatga kelgan Abbosiylar sulolasi davrida barpo etilgan yangi poytaxt shahar qaysi edi?",
+        options: [
+          "A) Damashq",
+          "B) Bag'dod (Madinat as-Salom)",
+          "C) Qohira",
+          "D) Kordova"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Abbosiylar 750-yili poytaxt sifatida Bag'dod shahriga asos soldilar."
+      },
+      {
+        q: "11. 1040-yildagi Dandanakan jangida Saljuqiylar qaysi davlat qo'shinini mag'lub etib mustaqillikka erishdilar?",
+        options: [
+          "A) Vizantiya imperiyasini",
+          "B) Qoraxoniylar davlatini",
+          "C) G'aznaviylar davlatini",
+          "D) Abbosiylar xalifaligini"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Dandanakan jangida Saljuqiylar G'aznaviylarni mag'lub etganlar."
+      },
+      {
+        q: "12. 1071-yildagi Manazgirt jangida Sulton Alp Arslon qaysi davlat qo'shinini tor-mor keltirdi?",
+        options: [
+          "A) Gruziya qirolligini",
+          "B) Salibchilar qo'shinini",
+          "C) Fatimiylar xalifaligini",
+          "D) Vizantiya imperiyasini"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Manazgirt jangida Alp Arslon Vizantiya imperatori Roman IV Diogenni mag'lub etgan."
+      },
+      {
+        q: "13. 1206-yilda Onon daryosi bo'yidagi Qurultoyda qanday tarixiy qaror qabul qilindi?",
+        options: [
+          "A) Temuchinga 'Chingizxon' unvoni berilib Yagona Mo'g'ullar davlati tuzilgani e'lon qilindi",
+          "B) Dehli sultonligi tugatildi",
+          "C) Buyuk Ipak yo'li yopildi",
+          "D) Xitoy bilan doimiy chegara belgilandi"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: 1206-yili Qurultoyda Temuchin 'Chingizxon' nomi bilan yagona mo'g'ul xoqoni deb e'lon qilindi."
+      },
+      {
+        q: "14. Chingizxon tomonidan tuzilgan va mo'g'ullar davlati tartiblarini belgilab bergan qonunlar to'plami nima deb atalgan?",
+        options: [
+          "A) Rus haqiqati",
+          "B) Yasa (Buyuk Yasa)",
+          "C) Taika kodeksi",
+          "D) Yustinian kodi"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Mo'g'ullarning davlat va harbiy qonunlar to'plami 'Yasa' deb atalgan."
+      },
+      {
+        q: "15. Shimoliy Hindistonda 1206-yilda Qutbiddin Oybek tomonidan asos solingan musulmon davlati qaysi edi?",
+        options: [
+          "A) Guptalar imperiyasi",
+          "B) Boburiylar imperiyasi",
+          "C) Dehli sultonligi",
+          "D) G'aznaviylar sultonligi"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: 1206-yili Qutbiddin Oybek Dehli sultonligiga asos soldi."
+      },
+      {
+        q: "16. Xitoyda 581-yilda hokimiyatga kelib, mamlakatni birlashtirgan hamda Xuangxe va Yantszi daryolarini tutashtirgan Buyuk Kanalni qurdorgan sulola qaysi?",
+        options: [
+          "A) Tan sulolasi",
+          "B) Sun sulolasi",
+          "C) Min sulolasi",
+          "D) Suy sulolasi"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Suy sulolasi Xitoyni birlashtirdi va Buyuk Kanalni qurdirgan."
+      },
+      {
+        q: "17. Yaponiyada 646-yilda imperator hokimiyatini kuchaytirgan va yerlarni davlat mulki deb e'lon qilgan tub islohotlar qanday nomlangan?",
+        options: [
+          "A) Taika ('Buyuk o'zgarish') islohotlari",
+          "B) Shogunlik kodeksi",
+          "C) Bushido nizomi",
+          "D) Meiji islohotlari"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Taika islohotlari imperator hokimiyatini kuchaytirib, yerlarni davlat mulki qildi."
+      },
+      {
+        q: "18. Yaponiyada 1192-yilda Kamakura shahrida shogunlik (harbiy-feodal hukmronlik) tizimiga asos solgan sarkarda kim edi?",
+        options: [
+          "A) Oda Nobunaga",
+          "B) Minamoto Yoritomo",
+          "C) Tokugawa Ieyasu",
+          "D) Toyotomi Hideyoshi"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: 1192-yili Minamoto Yoritomo shogun (harbiy hukmdor) unvonini olib shogunat o'rnatgan."
+      },
+      {
+        q: "19. Amerikadagi Atsteklar imperiyasining poytaxti Tenochtitlan 1325-yili qaysi ko'l o'rtasidagi adirda bunyod etilgan?",
+        options: [
+          "A) Titikaka ko'lida",
+          "B) Chad ko'lida",
+          "C) Texkoko ko'lida",
+          "D) Baikal ko'lida"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Tenochtitlan shahri Texkoko ko'lidagi orolda bunyod etilgan."
+      },
+      {
+        q: "20. Inklar imperiyasida ma'lumotlarni saqlash, soliqlar va aholini hisobga olish uchun ishlatilgan vosita nima edi?",
+        options: [
+          "A) Iyeroglif yozuvi",
+          "B) Mixxat yozuvi",
+          "C) Papirus o'ramlari",
+          "D) 'Kipu' (rangli iplardan iborat tugunli yozuv)"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Inklar tugunli yozuv – 'kipu'dan unumli foydalanishgan."
+      },
+      {
+        q: "21. O'rta asrlar Yevropa shaharlarida hunarmandlarning sexlarga birlashishining asosiy maqsadi nima edi?",
+        options: [
+          "A) Ishlab chiqarishni tartibga solish, mahsulot sifatini nazorat qilish va sex a'zolarini tashqi raqobatchilardan himoyalash",
+          "B) Qirol saroyiga harbiy sovg'alar topshirish",
+          "C) Shahar aholisini soliqlardan ozod etish",
+          "D) Chetdan kelgan savdogarlarga bepul rastalar ajratish"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Sexlar ishlab chiqarish hajmi va sifatini nazorat qilib, o'z a'zolarini raqobatdan himoyalagan."
+      },
+      {
+        q: "22. Shimoliy va Boltiq dengizlari bo'yidagi 80 dan ortiq Yevropa shaharlarini birlashtirgan savdo ittifoqi qaysi edi?",
+        options: [
+          "A) Shampan yarmarkasi uyushmasi",
+          "B) Ganza savdo ittifoqi",
+          "C) Levant savdo jamiyati",
+          "D) Tevton ordeni"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Shimaliy savdo hududidagi shaharlar birlashmasi 'Ganza savdo ittifoqi' deyilgan."
+      },
+      {
+        q: "23. 1095-yilda Klermon soborida Papa Urban II ning chaqirig'i bilan qaysi harakat boshlandi?",
+        options: [
+          "A) Yevropada maktablar islohoti",
+          "B) Karolinglar uyg'onishi",
+          "C) Sharqqa salib yurishlari harakati",
+          "D) Inkvizitsiya sudi tashkil etilishi"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: 1095-yilda Papa Urban II Klermon soborida salib yurishlari g'oyasini e'lon qilgan."
+      },
+      {
+        q: "24. 1187-yildagi Xattin jangida salibchilar qo'shinini tor-mor keltirib, Quddusni ozod qilgan musulmon hukmdori kim edi?",
+        options: [
+          "A) Alp Arslon",
+          "B) Tug'rulbek",
+          "C) Malikshoh",
+          "D) Sulton Salohiddin Ayyubiy"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Salohiddin Ayyubiy 1187-yili Xattin jangida salibchilarni yengib Quddusni ozod etgan."
+      },
+      {
+        q: "25. Musulmon shaharlarining markazida joylashgan hukmdor qal'asi va saroyi nima deb atalgan?",
+        options: [
+          "A) Ark",
+          "B) Shahriston",
+          "C) Rabod",
+          "D) Guzar"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Musulmon shaharlarining markazidagi qal'a Ark (Qo'handiz) deb atalgan."
+      },
+      {
+        q: "26. Xitoyda 600–700 kishi hamda ulkan hajmdagi yuklarni sig'dira oladigan yirik dengiz kemalari qanday nomlangan?",
+        options: [
+          "A) Galeralar",
+          "B) Jonkalar",
+          "C) Karavellar",
+          "D) Fregatlar"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Xitoyda yirik dengiz kemalari 'jonkalar' deb atalgan."
+      },
+      {
+        q: "27. Buyuk Karl davrida antik ilmlar va ta'limni tiklash harakati bo'lmish 'Karolinglar uyg'onishi'ga boshchilik qilgan anglosaks olimi kim edi?",
+        options: [
+          "A) Eyngard",
+          "B) Prokopiy",
+          "C) Alkuin",
+          "D) Lev Diakon"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Anglosaks olimi va rohibi Alkuin ta'lim tizimini yo'lga qo'ygan hamda darsliklar yozgan."
+      },
+      {
+        q: "28. XI–XII asrlarda Yevropada tashkil topgan eng dastlabki universitetlar joylashgan shaharlar qaysilar edi?",
+        options: [
+          "A) Oksford va Kembrij",
+          "B) Sevilya va Valensiya",
+          "C) Tuluza va Neapol",
+          "D) Boloniya va Parij"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Yevropada dastlabki universitetlar Italiyadagi Boloniya va Fransiyadagi Parij universitetlaridir."
+      },
+      {
+        q: "29. Muhammad al-Xorazmiy (783–850) matematika tarixida qaysi yangi sohaga asos soldi?",
+        options: [
+          "A) Algebra faniga",
+          "B) Geometriya faniga",
+          "C) Trigonometriya faniga",
+          "D) Astronomiya faniga"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Xorazmiy algebra faniga asos soldi va arab raqamlarini soddalashtirib tartibga soldi."
+      },
+      {
+        q: "30. Ahmad al-Farg'oniy 861-yilda Misrda qanday muhandislik inshootini bunyod etgan edi?",
+        options: [
+          "A) Al-Azhar minorasini",
+          "B) Miqiyos an-Nil (Nilometr) inshootini",
+          "C) Bayt ul-hikma kutubxonasini",
+          "D) Aleksandriya mayoqini"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Ahmad al-Farg'oniy 861-yili Misrda Nil daryosining suv sathini o'lchovchi inshootni qurgan."
+      },
+      {
+        q: "31. Abu Rayhon Beruniy (973–1048) koinot va Yer haqida qanday ilg'or g'oyalarni ilgari surgan edi?",
+        options: [
+          "A) Koinot markazi Yer ekanligini va u harakatsiz turishini isbotladi",
+          "B) Yer shakli yassi ekanligini isbotladi",
+          "C) Koinot markazi Yer emas, Quyosh ekanligini aytib Yer o'lchamini hisobladi",
+          "D) Oyni quyoshdan kattaroq jism deb e'lon qildi"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Beruniy Yer Quyosh atrofida aylanishini va 1 gradus meridian yoyini aniqlab Yer o'lchamini hisobladi."
+      },
+      {
+        q: "32. Yevropada 'Avitsenna' nomi bilan tanilgan Abu Ali ibn Sino yaratgan o'rta asrlar tibbiyotining shoh asari qaysi?",
+        options: [
+          "A) 'Osor ul-boqiya'",
+          "B) 'Kitob al-jabr'",
+          "C) 'Shohnoma'",
+          "D) 'Al-qonun fit-tib' ('Tibbiyot qonunlari')"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Ibn Sino 'Al-qonun fit-tib' asari bilan dunyo tibbiyotiga ulkan hissa qo'shgan."
+      },
+      {
+        q: "33. IX asrda Bag'dodda xalifa Horun ar-Rashid va Ma'mun davrida tashkil etilgan ilmiy muassasa hamda kutubxona qanday atalgan?",
+        options: [
+          "A) 'Bayt ul-hikma' ('Donishmandlik uyi')",
+          "B) 'Zaytuna' dargohi",
+          "C) 'Al-Azhar' universiteti",
+          "D) 'Qaroviyun' majmuasi"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Bag'dodda Horun ar-Rashid va Ma'mun davrida 'Bayt ul-hikma' tashkil qilingan."
+      },
+      {
+        q: "34. Arablar 751-yildagi Talas jangidan so'ng Xitoydan qaysi muhim texnologiyani o'zlashtirdilar?",
+        options: [
+          "A) Porox tayyorlashni",
+          "B) Arzon qog'oz tayyorlash va qog'ozsozlikni",
+          "C) Kompas yasashni",
+          "D) Shohi to'qishni"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: 751-yilgi Talas jangidan so'ng arablar qog'oz tayyorlash texnologiyasini o'rgandilar."
+      },
+      {
+        q: "35. Ispaniyaning Granada shahridagi arab me'morchiligining eng muhtasham va mashhur saroy durdonasi qaysi?",
+        options: [
+          "A) Al-Qasar qasri",
+          "B) Hasan masjidi",
+          "C) Al-Hamro saroyi",
+          "D) Kordova masjidi"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Granadadagi Al-Hamro saroyi arab me'morchiligining tengsiz obidasidir."
+      },
+      {
+        q: "36. Xitoyda 868-yilda yog'och blokli bosma texnologiyasi asosida chop etilgan dunyodagi eng birinchi bosma kitob qaysi edi?",
+        options: [
+          "A) 'Tarixiy xotiralar'",
+          "B) 'Konfutsiy hikmatlari'",
+          "C) 'Genji haqida qissa'",
+          "D) 'Olmos sutra'"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: 868-yilda Xitoyda dunyodagi eng birinchi bosma kitob – 'Olmos sutra' chop etilgan."
+      },
+      {
+        q: "37. XI asrda Xitoyda kuydirilgan loydan harakatlanuvchi shriftlar yasab, kitob bosish sohasida ulkan ixtiro qilgan usta kim edi?",
+        options: [
+          "A) Bi Sheng",
+          "B) Su Sun",
+          "C) Sima Tsyan",
+          "D) Li Bo"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: XI asrda Bi Sheng loydan harakatlanuvchi shriftlar yasab kitob chop etishni ixtiro qilgan."
+      },
+      {
+        q: "38. Koreyada 1446-yilda qirol Sejon boshchiligida yaratilgan milliy alifbo qanday nomlangan?",
+        options: [
+          "A) Xanja yozuvi",
+          "B) Xangul alifbosi",
+          "C) Kana alifbosi",
+          "D) Sanskrit yozuvi"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: 1446-yilda Koreyada milliy 'Xangul' alifbosi yaratilgan."
+      },
+      {
+        q: "39. Yaponiyada samuraylarning harbiy-ahloqiy va sadoqat kodeksi qanday nomlangan?",
+        options: [
+          "A) Chano-yu",
+          "B) Monogatari",
+          "C) Bushido ('Jangchi yo'li')",
+          "D) Sintoidzm"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Samuraylarning nomus va sadoqat kodeksi 'Bushido' deb atalgan."
+      },
+      {
+        q: "40. Hindistonda V–VI asrlarda yashagan, Yer o'z o'qi atrofida aylanishini aytgan va 'Pi' soni qiymatini aniqlagan matematik kim edi?",
+        options: [
+          "A) Brahmagupta",
+          "B) Kalidasa",
+          "C) Varaxamixira",
+          "D) Aryabxata"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Aryabxata matematika va astronomiya sohasida buyuk kashfiyotlar qilgan."
+      }
+    ];
+
+    let tIdx = 0, score = 0;
+
+    function loadTestQuestion() {
+      if (tIdx >= testQuestions.length) return;
+      const q = testQuestions[tIdx];
+      const counter = document.getElementById('q-counter');
+      const progress = document.getElementById('q-progress');
+      const qTitle = document.getElementById('q-title');
+      const optBox = document.getElementById('q-options');
+      const expBox = document.getElementById('q-explanation');
+      const stickyBar = document.getElementById('sticky-bar');
+
+      if(counter) counter.innerText = `${tIdx + 1} / ${testQuestions.length}`;
+      if(progress) progress.style.width = `${((tIdx) / testQuestions.length) * 100}%`;
+      if(qTitle) qTitle.innerText = q.q;
+
+      if(!optBox) return;
+      optBox.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectOpt(idx);
+        optBox.appendChild(btn);
+      });
+
+      if(expBox) expBox.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+    }
+
+    function selectOpt(selectedIdx) {
+      const q = testQuestions[tIdx];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.onclick = null;
+        if(idx === q.correct) btn.classList.add('correct');
+        else if(idx === selectedIdx) btn.classList.add('incorrect');
+      });
+
+      if(selectedIdx === q.correct) {
+        score++;
+      }
+
+      const exp = document.getElementById('q-explanation');
+      if(exp) {
+        exp.innerText = "💡 Izoh: " + q.exp;
+        exp.style.display = 'block';
+      }
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'flex';
+    }
+
+    function nextTestQuestion() {
+      tIdx++;
+      if (tIdx < testQuestions.length) {
+        loadTestQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const quizBody = document.getElementById('quiz-body');
+      const stickyBar = document.getElementById('sticky-bar');
+      const quizResult = document.getElementById('quiz-result');
+      const scoreElem = document.getElementById('q-score');
+      const fb = document.getElementById('q-feedback');
+
+      if(quizBody) quizBody.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+      if(quizResult) quizResult.style.display = 'flex';
+      if(scoreElem) scoreElem.innerText = `${score}/${testQuestions.length}`;
+      
+      if(fb) {
+        if(score >= 36) fb.innerText = "Ajoyib natija! Abituriyent uchun mukammal bilim 🌟";
+        else if(score >= 28) fb.innerText = "Yaxshi natija, xatolar ustida yana bir bor ishlab takrorlang 👍";
+        else fb.innerText = "Mavzuni matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      tIdx = 0; score = 0;
+      const quizBody = document.getElementById('quiz-body');
+      const quizResult = document.getElementById('quiz-result');
+      if(quizBody) quizBody.style.display = 'block';
+      if(quizResult) quizResult.style.display = 'none';
+      loadTestQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize all sections securely on load
+    initMatch();
+    loadFlashcard();
+    loadWrittenQuestion();
+    loadTestQuestion();
+  </script>
+</body>
+</html>

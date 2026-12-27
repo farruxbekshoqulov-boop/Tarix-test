@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>16-mavzu. Amerika qit'asi tub aholisining sivilizatsiyalari</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #b45309;
+      --accent: #0284c7;
+      --gold: #f59e0b;
+      --card-bg: #fffbf0;
+      --text: #291104;
+      --text-muted: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: radial-gradient(circle at top, #3b1d0e 0%, #110904 70%, #050201 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 10px 10px 100px 10px;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border: 4px solid #b45309;
+      border-image: linear-gradient(to bottom, #f59e0b, #78350f, #f59e0b) 1;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(245, 158, 11, 0.15);
+      position: relative;
+    }
+
+    .palace-header {
+      text-align: center;
+      background: linear-gradient(135deg, #78350f, #b45309);
+      color: #fef3c7;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 15px rgba(120, 53, 15, 0.4);
+    }
+
+    .palace-header h1 {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+
+    .palace-header p {
+      font-size: 13px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fde68a;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 10px 2px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #78350f;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(133, 77, 14, 0.35);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active { display: flex; }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-badge {
+      background: rgba(180, 83, 9, 0.15);
+      color: #854d0e;
+      border: 1px solid rgba(180, 83, 9, 0.4);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+      border: 1px solid #f59e0b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #b45309);
+      transition: width 0.3s ease;
+    }
+
+    /* MATCH GAME */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      background: #ffffff;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: #291104;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+      line-height: 1.35;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .match-btn.selected {
+      border-color: #854d0e;
+      background: #fef08a;
+      transform: scale(0.97);
+    }
+
+    .match-btn.matched {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s;
+    }
+
+    .match-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* FLASHCARD */
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+      border: 2px dashed #b45309;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 4px 0;
+      text-align: center;
+      min-height: 200px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .fc-q { font-size: 16px; font-weight: 800; line-height: 1.45; color: #291104; }
+    .fc-a {
+      font-size: 15px; font-weight: 700; color: #065f46;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7;
+      border-radius: 12px; padding: 14px; margin-top: 14px; line-height: 1.45; display: none;
+    }
+
+    /* WRITTEN EXAM */
+    .written-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .written-q {
+      font-size: 16px;
+      font-weight: 800;
+      color: #291104;
+      line-height: 1.45;
+    }
+
+    .written-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      background: #fffbf0;
+      color: #291104;
+      font-weight: 600;
+    }
+
+    .written-input:focus {
+      border-color: #b45309;
+      background: #fff;
+    }
+
+    .written-feedback {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .written-feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .written-feedback.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+    }
+
+    /* TEST */
+    .q-title { font-size: 16px; font-weight: 800; text-align: left; color: #291104; line-height: 1.45; margin-bottom: 8px; }
+    .options-grid { display: flex; flex-direction: column; gap: 10px; }
+    
+    .opt-btn {
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #291104;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .opt-btn.correct { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; font-weight: 700; }
+    .opt-btn.incorrect { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+    
+    .exp-box {
+      background: #fef3c7;
+      border-left: 4px solid #b45309;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.45;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(180, 83, 9, 0.4);
+      margin-top: 6px;
+    }
+
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fffbf0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid #b45309;
+      padding: 10px 16px 14px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .sticky-bottom-bar button {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .finish-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 0;
+    }
+
+    .finish-badge {
+      width: 75px; height: 75px; border-radius: 50%;
+      background: #fef3c7; border: 3px solid #b45309;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; color: #854d0e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+
+    <div class="palace-header">
+      <h1>16-mavzu. Amerika qit'asi tub aholisining sivilizatsiyalari</h1>
+      <p>7-sinf Jahon tarixi (O'rta asrlar)</p>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tab-btn-match" onclick="switchTab('match')">🧩 Moslash</button>
+      <button class="tab-btn" id="tab-btn-cards" onclick="switchTab('cards')">🧠 Savol (40)</button>
+      <button class="tab-btn" id="tab-btn-written" onclick="switchTab('written')">✍️ Yozma (15)</button>
+      <button class="tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">📝 Test (40)</button>
+    </div>
+
+    <!-- 1. MOSLASH BO'LIMI -->
+    <div id="tab-match" class="tab-content active">
+      <div id="match-play-box">
+        <div class="header-bar">
+          <span class="topic-badge" id="match-stage-badge">Bosqich: 1 / 5</span>
+          <span id="match-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">Qoldi: 4 ta juftlik</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="match-progress"></div></div>
+        
+        <div class="match-grid">
+          <div class="match-column" id="match-col-left"></div>
+          <div class="match-column" id="match-col-right"></div>
+        </div>
+      </div>
+
+      <div id="match-finish-box" class="finish-state">
+        <div style="font-size: 45px;">📜</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha bosqichlar yakunlandi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          16-mavzuga oid atama va voqealarni mukammal mosladingiz. Endi Savol-javob yoki Yozma qismga o'ting!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('cards')">🧠 Savol-javob qismiga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch()">Qaytadan moslash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SAVOL-JAVOB TRENNAYOR (40 TA) -->
+    <div id="tab-cards" class="tab-content">
+      <div id="fc-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">16-mavzu Trenajyor</span>
+          <span id="fc-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
+
+        <div class="flashcard-area">
+          <div class="fc-q" id="fc-question">Yuklanmoqda...</div>
+          <div class="fc-a" id="fc-answer"></div>
+        </div>
+
+        <div>
+          <button class="action-btn" id="fc-toggle-btn" onclick="toggleAnswer()">👁 Javobni ko'rish</button>
+          <button class="action-btn" id="fc-next-btn" style="display:none;" onclick="nextFlashcard()">Keyingi savol ➔</button>
+        </div>
+      </div>
+
+      <div id="fc-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏰</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha savollar tugadi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Mavzuni to‘liq o‘rganib chiqdingiz. Endi yozma imtihon yoki test topshiring!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('written')">✍️ Yozma imtihonga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="restartCards()">Qaytadan takrorlash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. YOZMA JAVOB QISMI (15 TA) -->
+    <div id="tab-written" class="tab-content">
+      <div id="written-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">Yozma Imtihon (Atama va Sanalar)</span>
+          <span id="written-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 15</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="written-progress"></div></div>
+
+        <div class="written-area">
+          <div class="written-q" id="written-question">Yuklanmoqda...</div>
+          <input type="text" id="written-user-answer" class="written-input" placeholder="Javobingizni shu yerga yozing..." autocomplete="off">
+          <div class="written-feedback" id="written-feedback"></div>
+        </div>
+
+        <button class="action-btn" id="written-submit-btn" onclick="checkWrittenAnswer()">Javobni tekshirish 🔍</button>
+        <button class="action-btn" id="written-next-btn" style="display:none;" onclick="nextWrittenQuestion()">Keyingi savol ➔</button>
+      </div>
+
+      <div id="written-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏆</div>
+        <div class="finish-badge" id="written-score">0/15</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Yozma sinov yakunlandi!</h2>
+        <p id="written-feedback-final" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartWritten()">Qaytadan yozma ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="switchTab('quiz')">📝 Test sinoviga o'tish ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEST SINOVI (40 TA) -->
+    <div id="tab-quiz" class="tab-content">
+      <div id="quiz-body">
+        <div class="header-bar">
+          <span class="topic-badge">16-mavzu Test Tahlili</span>
+          <span id="q-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+
+        <div class="q-title" id="q-title">Yuklanmoqda...</div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="exp-box" id="q-explanation"></div>
+      </div>
+
+      <div id="quiz-result" class="finish-state">
+        <div style="font-size: 45px;">🌟</div>
+        <div class="finish-badge" id="q-score">0/40</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Test Sinovi Yakunlandi!</h2>
+        <p id="q-feedback" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartTest()">Qaytadan ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch(); switchTab('match');">🧩 Boshidan boshlash</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sticky-bottom-bar" id="sticky-bar" style="display: none;">
+    <button class="action-btn" id="q-next-btn" onclick="nextTestQuestion()">Keyingi savol ➔</button>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+      
+      const targetBtn = document.getElementById(`tab-btn-${tab}`);
+      const targetTab = document.getElementById(`tab-${tab}`);
+      if(targetBtn) targetBtn.classList.add('active');
+      if(targetTab) targetTab.classList.add('active');
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 1. MOSLASHTIRISH O'YINI (matchStages)
+    // ==========================================
+    const matchStages = [
+      [
+        { id: 1, left: "Bering bo'g'ozi", right: "Bundan 40 ming yil avval Shimoliy Osiyodan odamlar Amerika qit'asiga o'tgan yo'l" },
+        { id: 2, left: "Yoqib-kesib dehqonchilik", right: "O'rmon daraxtlarini kesib, shox-shabbalari kulidan o'g'it sifatida foydalanish usuli" },
+        { id: 3, left: "Lama", right: "Janubiy Amerikada indeyslar tomonidan xonakilashtirilgan tuyasimonlar oilasiga mansub hayvon" },
+        { id: 4, left: "Chinampas", right: "Asteklar tomonidan ko'l tagidagi unumdor loydan sollarda yaratilgan 'suzuvchi dalalar'" }
+      ],
+      [
+        { id: 5, left: "Mayyalar", right: "Yukatan yarimorolida (Meksika) milodiy I ming yillikda shahar-davlatlar barpo etgan xalq" },
+        { id: 6, left: "Buyuk kishi", right: "Mayya shahar-davlatlarini boshqargan va hokimiyati merosiy bo'lgan oliy hukmdor unvoni" },
+        { id: 7, left: "Chichen-Itsa", right: "Mayya davlatining poytaxti bo'lib, unda mashhur rasadxona va ehromlar qurilgan shahar" },
+        { id: 8, left: "Nol belgisi", right: "Mayyalar tomonidan matematikaga hindlardan ham avvalroq kiritilgan muhim belgi" }
+      ],
+      [
+        { id: 9, left: "Asteklar", right: "XII asrda hozirgi Meksika hududidagi ko'l orollarida o'z davlatiga asos solgan qabila" },
+        { id: 10, left: "Tenochtitlan", right: "XII asrda asteklar tomonidan katta ko'l o'rtasidagi orollarda bunyod etilgan poytaxt shahar" },
+        { id: 11, left: "Tlatoani", right: "Asteklarda oliy hukmdor, bosh lashkarboshi hamda bosh kohin vazifasini bajargan shaxs" },
+        { id: 12, left: "Piktografik yozuv", right: "Ma'lumot mazmunini rasmlar yoki tasvirlar ketma-ketligi orqali ifodalovchi yozuv turi" }
+      ],
+      [
+        { id: 13, left: "Inklar (Kechua)", right: "Janubiy Amerikaning And tog'lari hududida qudratli imperiya barpo etgan xalq" },
+        { id: 14, left: "Kusko", right: "Janubiy Amerikada joylashgan Inklar imperiyasining markaziy poytaxt shahri" },
+        { id: 15, left: "Bosh suyagi jarrohligi", right: "Inklar tabiblari tomonidan inson salomatligini tiklashda o'tkazilgan murakkab tibbiy muolaja" },
+        { id: 16, left: "12 oylik taqvim", right: "Inklar va asteklar tomonidan astronomik kuzatuvlar asosida tuzilgan aniq quyosh taqvimi" }
+      ],
+      [
+        { id: 17, left: "Kurka va o'rdak", right: "Yevropaliklar kelguniga qadar Amerika hindulari xonakilashtirgan asosiy parrandalar" },
+        { id: 18, left: "Makkajo'xori va kartoshka", right: "Amerika qit'asidan butun jahonga tarqalgan, yevropaliklarga ilgari noma'lum bo'lgan ekinlar" },
+        { id: 19, left: "Derazasiz ehromlar", right: "Mayyalar ibodatxonalari va ehromlarining faqat eshiklar orqali yoritiluvchi me'moriy xususiyati" },
+        { id: 20, left: "Shoir-qo'shiqchilar tanlovi", right: "Tenochtitlanda har yili madhiya va qissalar yozuvchi ijodkorlar o'rtasida o'tkazilgan musobaqa" }
+      ]
+    ];
+
+    let currentMatchStage = 0;
+    let selectedMatchBtn = null;
+    let matchesRemaining = 4;
+
+    function initMatch() {
+      currentMatchStage = 0;
+      const playBox = document.getElementById('match-play-box');
+      const finishBox = document.getElementById('match-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadMatchStage();
+    }
+
+    function loadMatchStage() {
+      if (currentMatchStage >= matchStages.length) return;
+      const pool = matchStages[currentMatchStage];
+      matchesRemaining = pool.length;
+      
+      const badge = document.getElementById('match-stage-badge');
+      const counter = document.getElementById('match-counter');
+      const progress = document.getElementById('match-progress');
+      
+      if(badge) badge.innerText = `Bosqich: ${currentMatchStage + 1} / ${matchStages.length}`;
+      if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+      if(progress) progress.style.width = `${((currentMatchStage) / matchStages.length) * 100}%`;
+      
+      let leftCards = pool.map(p => ({ id: p.id, text: p.left }));
+      let rightCards = pool.map(p => ({ id: p.id, text: p.right }));
+
+      leftCards.sort(() => 0.5 - Math.random());
+      rightCards.sort(() => 0.5 - Math.random());
+
+      const colLeft = document.getElementById('match-col-left');
+      const colRight = document.getElementById('match-col-right');
+      if(!colLeft || !colRight) return;
+
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      leftCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colLeft.appendChild(btn);
+      });
+
+      rightCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colRight.appendChild(btn);
+      });
+    }
+
+    function onMatchClick(btn) {
+      if (btn.classList.contains('matched') || btn === selectedMatchBtn) return;
+
+      if (!selectedMatchBtn) {
+        selectedMatchBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        if (selectedMatchBtn.dataset.id === btn.dataset.id) {
+          btn.classList.add('matched');
+          selectedMatchBtn.classList.add('matched');
+          selectedMatchBtn.classList.remove('selected');
+          selectedMatchBtn = null;
+          matchesRemaining--;
+          const counter = document.getElementById('match-counter');
+          if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+
+          if (matchesRemaining === 0) {
+            currentMatchStage++;
+            setTimeout(() => {
+              if (currentMatchStage < matchStages.length) {
+                loadMatchStage();
+              } else {
+                const prog = document.getElementById('match-progress');
+                const playBox = document.getElementById('match-play-box');
+                const finishBox = document.getElementById('match-finish-box');
+                if(prog) prog.style.width = '100%';
+                if(playBox) playBox.style.display = 'none';
+                if(finishBox) finishBox.style.display = 'flex';
+              }
+            }, 500);
+          }
+        } else {
+          btn.classList.add('wrong');
+          selectedMatchBtn.classList.add('wrong');
+          
+          setTimeout(() => {
+            btn.classList.remove('wrong', 'selected');
+            if (selectedMatchBtn) selectedMatchBtn.classList.remove('wrong', 'selected');
+            selectedMatchBtn = null;
+          }, 400);
+        }
+      }
+    }
+
+    // ==========================================
+    // 2. SAVOL-JAVOB TRENAYORI (flashcards)
+    // ==========================================
+    const flashcards = [
+      { q: "1. Olimlarning fikricha, Amerika qit'asiga dastlabki odamlar qachon va qaysi yo'l orqali o'ta boshlaganlar?", a: "Dastlabki odamlar bundan 40 ming yil avval buyuk muzlik davrida Shimoliy Osiyodan hozirgi Bering bo'g'ozi orqali o'ta boshlaganlar." },
+      { q: "2. Amerika qit'asida dehqonchilik xo'jaligi asosan qaysi hududlarda vujudga keldi va keng taraqqiy etdi?", a: "Markaziy va Janubiy Amerikaning tog' va tog'oldi hududlarida dehqonchilik vujudga kelgan." },
+      { q: "3. Yevropaliklar kelguniga qadar Amerikada dehqonchilik bilan shug'ullangan asosiy qabilalar qaysilar edi?", a: "Kechua, mayya, astek, olmek va toltek qabilalari dehqonchilik bilan shug'ullangan." },
+      { q: "4. Amerika qabilalari dehqonchilikda o'rmon yerlarini oshirish uchun qanday usuldan foydalanishgan?", a: "Tosh boltalar bilan o'rmon daraxtlarini kesib, shox-shabbalarini yondirib, kulidan o'g'it sifatida foydalanishgan (yoqib-kesib dehqonchilik usuli)." },
+      { q: "5. Amerika qit'asidan butun dunyoga tarqalgan, yevropaliklarga ilgari noma'lum bo'lgan qaysi ekinlarni bilasiz?", a: "Makkajo'xori, kartoshka, kungaboqar, pomidor, kakao va tamaki ekinlari." },
+      { q: "6. Yevropaliklar kelgunga qadar Amerikada qaysi xonaki hayvonlar bo'lmagan?", a: "Ot, sigir, qo'y va echkilar bo'lmagan; ular keyinchalik Yevropadan olib kelingan." },
+      { q: "7. Amerika hindulari xonakilashtirgan uy hayvonlari va parrandalar qaysilar edi?", a: "Shimolda it, janubda tuyasimonlar oilasiga mansub lama boqilgan; parrandalardan kurka va o'rdak saqlangan." },
+      { q: "8. Amerika hindulari qaysi muhim kashfiyotlar va vositalardan bexabar bo'lishgan?", a: "Ular temir, omoch, g'ildirak va o'tochar qurollarni bilishmagan." },
+      { q: "9. Amerika hindularining mehnat va ov qurollari asosan nimalardan yasalgan?", a: "Mehnat va ov qurollari tosh, jez hamda yog'ochdan yasalgan." },
+      { q: "10. Yevropaliklar kelgan davrda Amerika aholisining aksariyat qismi qanday tuzumda yashayotgan edi?", a: "Aholining katta qismi urug'chilik jamoasida yashagan." },
+      { q: "11. Amerika qit'asida o'z davlatlarini barpo etgan uchta asosiy xalq (tsivilizatsiya) qaysilar edi?", a: "Mayya, astek va kechua (ink)lar o'z davlatlarini barpo etganlar." },
+      { q: "12. Mayya xalqlari qadimdan qaysi hududda yashab kelganlar?", a: "Markaziy Amerikaning Yukatan yarimorolida (hozirgi Meksika) yashab kelganlar." },
+      { q: "13. Mayyalarda shahar-davlatlar qachon vujudga keldi?", a: "Milodiy I ming yillikda shahar-davlatlar vujudga kelgan." },
+      { q: "14. Mayya shahar-davlatlarining oliy hukmdori qanday atalgan va uning hokimiyati qanday xarakterga ega edi?", a: "Hukmdor 'buyuk kishi' deb atalgan va uning hokimiyati merosiy bo'lgan." },
+      { q: "15. Mayyalarda yozuv qachon yaratildi va u qanday ko'rinishda edi?", a: "Milodiy asr boshlarida yozuv yaratildi; kohinlar qilqalam bilan iyerogliflarni bitib, rasmlar bilan bezatganlar." },
+      { q: "16. Mayyalar jamiyatida kohinlar dehqonchilik sohasida qanday amaliy vazifani bajarishgan?", a: "Kohinlar jamoa a'zolariga dehqonchilik ishlarini bajarish muddatlarini belgilab berishgan." },
+      { q: "17. Mayyalar matematika sohasida qaysi buyuk kashfiyotni hindlardan ham avvalroq kiritganlar?", a: "Matematikaga 'nol'ni anglatuvchi belgini kiritganlar." },
+      { q: "18. Mayya davlatining poytaxti qaysi shahar bo'lgan va u yerda nima qurilgan?", a: "Poytaxti Chichen-Itsa bo'lib, u yerda rasadxona qurilgan." },
+      { q: "19. Chichen-Itsadagi rasadxonada kohinlar qanday ilmiy hisoblashlarni amalga oshirishgan?", a: "Sayyoralarning Quyosh tevaragida aylanish vaqtini hisoblab chiqishgan, Quyosh va Oy tutilishini oldindan aytib berishgan." },
+      { q: "20. Mayyalarning ehrom va saroylari me'morchilik jihatidan qanday qurilgan?", a: "Baland poydevorlar ustida zinapoyali ehromlar qurilgan; binalarda deraza bo'lmagan, faqat eshiklar orqali yoritilgan." },
+      { q: "21. Mayya shaharlaridagi ko'chalar qanday xususiyatga ega edi?", a: "Shaharlarda toshdan bunyod etilgan tekis va ravon ko'chalar bo'lgan." },
+      { q: "22. Asteklar XII asrda hozirgi Meksikaning qaysi joyida o'z poytaxtlariga asos soldilar?", a: "Katta ko'l o'rtasidagi orollarda Tenochtitlan shahriga asos soldilar." },
+      { q: "23. Asteklar yer taqchilligini bartaraf etish uchun qanday agrotexnik yangilik yaratishdi?", a: "Ko'l tagidan suv o'simliklari va unumdor loyni ko'tarib, sollarda 'suzuvchi dalalar' (chinampas) yaratishgan." },
+      { q: "24. Asteklarning 'suzuvchi dalalari' qanday afzallikka ega bo'lgan?", a: "Bu o'ziga xos ekinzorlardan yiliga bir necha marta mo'l hosil olingan." },
+      { q: "25. Asteklar jamiyatida 'tlatoani' kim bo'lgan va u qanday vazifalarni bajargan?", a: "Tlatoani – lashkarboshi bo'lib, u oliy hukmdor bo'lishdan tashqari bosh kohin vazifasini ham bajargan." },
+      { q: "26. Asteklar xo'jaligining asosi nima edi va eng muhim ekin qaysi sanalgan?", a: "Xo'jalik asosi sug'orma dehqonchilik bo'lib, eng muhim ekin makkajo'xori bo'lgan." },
+      { q: "27. Asteklar taqvim va yozuv yaratishda qaysi xalq tajribasiga tayandilar?", a: "Qo'shni mayyalar ixtirosi asosida quyosh taqvimini hamda piktografik yozuvni yaratdilar." },
+      { q: "28. Tenochtitlan shahrida maktablar qanday toifalarga ajratilgan edi?", a: "Zodagonlarning farzandlari uchun va oddiy xalq bolalari uchun alohida-alohida maktablar bo'lgan." },
+      { q: "29. Asteklarda oddiy xalq bolalari maktabida qaysi fan va ko'nikmalar o'rgatilgan?", a: "Dehqonchilik, hunarmandchilik va harbiy ish o'rgatilgan." },
+      { q: "30. Astek zodagonlarining farzandlari maktabida qaysi fanlar o'qitilgan?", a: "Tarix, husnixat, o'qish, hisoblash, astronomiya, she'riyat va notiqlik san'ati o'rgatilgan." },
+      { q: "31. Tenochtitlanda har yili ijtimoiy-madaniy hayotda qanday tanlov o'tkazilgan?", a: "Madhiya va qissalar yozadigan shoir-qo'shiqchilar musobaqasi o'tkazilib, g'oliblar mukofotlangan." },
+      { q: "32. Inklar davlati (Kechualar) Amerika qit'asining qaysi qismida joylashgan edi?", a: "Janubiy Amerikaning And tog'lari hududida joylashgan edi." },
+      { q: "33. Inklar imperiyasining bosh poytaxt shahri qaysi edi?", a: "Kusko shahri Inklar imperiyasining poytaxti bo'lgan." },
+      { q: "34. Inklar ilmfanning qaysi sohalarida chuqur bilimlarga ega bo'lishgan?", a: "Matematika, astronomiya, geografiya, tibbiyot va botanika bo'yicha chuqur bilimlarga ega bo'lishgan." },
+      { q: "35. Inklar yaratgan taqvim necha oyga bo'lingan edi?", a: "Inklarning aniq quyosh taqvimi 12 oyga bo'lingan." },
+      { q: "36. Ink tabiblari tibbiyot sohasida qanday hayratlanarli murakkab operatsiyani bajara olganlar?", a: "Insonning bosh suyagida jarrohlik muolajalarini (amaliyotlarini) o'tkazishni bilganlar." },
+      { q: "37. Piktografik yozuv atamasining lug'aviy ma'nosi nima?", a: "Lotincha 'pictus' (rasmli) va yunoncha 'grapho' (yozaman), ya'ni rasmli yozuv demakdir." },
+      { q: "38. Asteklarda ekin maydonlari kimlar o'rtasida taqsimlangan?", a: "Ekin maydonlari urug'-jamoa a'zolariga taqsimlab berilgan." },
+      { q: "39. Mayyalar me'morchiligida binolar yoritilishi qanday hal etilgan?", a: "Saroy va ibodatxonalarda derazalar bo'lmagan, ular faqat ochiq eshiklar orqali yoritilgan." },
+      { q: "40. Amerika xalqlari Yevropa bosqiniga qadar metallardan qaysi birini bilishgan?", a: "Ular temirni bilishmagan, faqat jez (bronza), oltin va kumush kabi metallarni bilishgan." }
+    ];
+
+    let fcIdx = 0;
+    function loadFlashcard() {
+      const card = flashcards[fcIdx];
+      const counter = document.getElementById('fc-counter');
+      const progress = document.getElementById('fc-progress');
+      const question = document.getElementById('fc-question');
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+
+      if(counter) counter.innerText = `${fcIdx + 1} / ${flashcards.length}`;
+      if(progress) progress.style.width = `${((fcIdx + 1) / flashcards.length) * 100}%`;
+      if(question) question.innerText = card.q;
+      if(answer) {
+        answer.innerText = card.a;
+        answer.style.display = 'none';
+      }
+      if(toggleBtn) toggleBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function toggleAnswer() {
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+      if(answer) answer.style.display = 'block';
+      if(toggleBtn) toggleBtn.style.display = 'none';
+      if(nextBtn) nextBtn.style.display = 'block';
+    }
+
+    function nextFlashcard() {
+      fcIdx++;
+      if (fcIdx < flashcards.length) {
+        loadFlashcard();
+      } else {
+        const playBox = document.getElementById('fc-play-box');
+        const finishBox = document.getElementById('fc-finish-box');
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCards() {
+      fcIdx = 0;
+      const playBox = document.getElementById('fc-play-box');
+      const finishBox = document.getElementById('fc-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadFlashcard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 3. YOZMA IMTIHON (writtenQuestions)
+    // ==========================================
+    const writtenQuestions = [
+      { q: "1. Dastlabki odamlar bundan 40 ming yil avval Shimoliy Osiyodan Amerika qit'asiga o'tgan bo'g'oz nomi nima?", answers: ["bering", "bering bo'g'ozi"], hint: "Bering bo'g'ozi" },
+      { q: "2. Yukatan yarimorolida milodiy I ming yillikda shahar-davlatlar barpo etgan xalq nomi nima?", answers: ["mayya", "mayyalar"], hint: "Mayyalar" },
+      { q: "3. Mayya shahar-davlatlarining merosiy hokimiyatga ega bo'lgan oliy hukmdori qanday atalgan?", answers: ["buyuk kishi"], hint: "Buyuk kishi" },
+      { q: "4. Mayya davlatining poytaxti bo'lgan va unda rasadxona joylashgan shahar qaysi?", answers: ["chichen-itsa", "chichen itsa"], hint: "Chichen-Itsa" },
+      { q: "5. XII asrda asteklar tomonidan katta ko'l o'rtasidagi orollarda bunyod etilgan poytaxt shahar nomi nima?", answers: ["tenochtitlan"], hint: "Tenochtitlan" },
+      { q: "6. Asteklarda ko'l o'rtasida sollarda yaratilgan unumdor ekinzorlar nima deb atalgan?", answers: ["suzuvchi dalalar", "chinampas"], hint: "Suzuvchi dalalar" },
+      { q: "7. Asteklarda oliy hukmdor va bosh kohin vazifasini bajargan lashkarboshi unvoni nima?", answers: ["tlatoani"], hint: "Tlatoani" },
+      { q: "8. Janubiy Amerikaning And tog'larida joylashgan Inklar imperiyasining poytaxt shahri qaysi?", answers: ["kusko"], hint: "Kusko" },
+      { q: "9. Insonning bosh suyagida murakkab jarrohlik amaliyotini o'tkaza olgan qadimgi Amerika xalqi qaysi?", answers: ["inklar", "ink", "kechua"], hint: "Inklar" },
+      { q: "10. Rasmlar ketma-ketligi orqali ma'lumotni ifodalovchi yozuv turi qanday nomlanadi?", answers: ["piktografik", "piktografik yozuv"], hint: "Piktografik yozuv" },
+      { q: "11. Janubiy Amerikada indeyslar boqqan tuyasimonlar oilasiga mansub uy hayvoni nima?", answers: ["lama"], hint: "Lama" },
+      { q: "12. Matematikaga 'nol'ni anglatuvchi belgini hindlardan ham avvalroq kiritgan Amerika xalqi qaysi?", answers: ["mayya", "mayyalar"], hint: "Mayyalar" },
+      { q: "13. Asteklar xo'jaligining asosi bo'lgan va eng mo'l hosil beradigan yetakchi ekin turi qaysi?", answers: ["makkajo'xori", "makkajoxori"], hint: "Makkajo'xori" },
+      { q: "14. Inklar yaratgan aniq quyosh taqvimi necha oyga bo'lingan edi?", answers: ["12", "12 oyga"], hint: "12 oyga" },
+      { q: "15. Amerika qabilalari o'rmonlarni kesib yondirish usuli bilan qanday o'g'it olishgan?", answers: ["kul"], hint: "Kul" }
+    ];
+
+    let wIdx = 0, wScore = 0;
+
+    function loadWrittenQuestion() {
+      if (wIdx >= writtenQuestions.length) return;
+      const q = writtenQuestions[wIdx];
+      const counter = document.getElementById('written-counter');
+      const progress = document.getElementById('written-progress');
+      const question = document.getElementById('written-question');
+      const input = document.getElementById('written-user-answer');
+      const feedback = document.getElementById('written-feedback');
+      const submitBtn = document.getElementById('written-submit-btn');
+      const nextBtn = document.getElementById('written-next-btn');
+
+      if(counter) counter.innerText = `${wIdx + 1} / ${writtenQuestions.length}`;
+      if(progress) progress.style.width = `${((wIdx) / writtenQuestions.length) * 100}%`;
+      if(question) question.innerText = q.q;
+      if(input) {
+        input.value = '';
+        input.disabled = false;
+      }
+      if(feedback) {
+        feedback.style.display = 'none';
+        feedback.className = 'written-feedback';
+      }
+      if(submitBtn) submitBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function checkWrittenAnswer() {
+      const input = document.getElementById('written-user-answer');
+      if(!input) return;
+      let userVal = input.value.trim().toLowerCase().replace(/['‘’`]/g, "'");
+      if (!userVal) {
+        alert("Iltimos, javob kiriting!");
+        return;
+      }
+
+      const q = writtenQuestions[wIdx];
+      
+      const isCorrect = q.answers.some(ans => {
+        const cleanAns = ans.toLowerCase().replace(/['‘’`]/g, "'");
+        return userVal === cleanAns || userVal.includes(cleanAns);
+      });
+
+      showWrittenFeedback(isCorrect, q.hint);
+    }
+
+    function showWrittenFeedback(isCorrect, hint) {
+      const fb = document.getElementById('written-feedback');
+      const input = document.getElementById('written-user-answer');
+      if(fb) {
+        fb.style.display = 'block';
+        if (isCorrect) {
+          wScore++;
+          fb.className = 'written-feedback correct';
+          fb.innerHTML = `✅ To‘g‘ri! Barakalla. (Javob kaliti: <b>${hint}</b>)`;
+        } else {
+          fb.className = 'written-feedback incorrect';
+          fb.innerHTML = `❌ Noto‘g‘ri. To‘g‘ri javob: <b>${hint}</b> edi.`;
+        }
+      }
+      if(input) input.disabled = true;
+      const subBtn = document.getElementById('written-submit-btn');
+      const nxtBtn = document.getElementById('written-next-btn');
+      if(subBtn) subBtn.style.display = 'none';
+      if(nxtBtn) nxtBtn.style.display = 'block';
+    }
+
+    function nextWrittenQuestion() {
+      wIdx++;
+      if (wIdx < writtenQuestions.length) {
+        loadWrittenQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const playBox = document.getElementById('written-play-box');
+        const finishBox = document.getElementById('written-finish-box');
+        const scoreElem = document.getElementById('written-score');
+        const fbFinal = document.getElementById('written-feedback-final');
+
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+        if(scoreElem) scoreElem.innerText = `${wScore}/${writtenQuestions.length}`;
+        if(fbFinal) {
+          if(wScore >= 13) fbFinal.innerText = "Ajoyib! Mavzuni yozma ravishda mukammal o‘zlashtiribsiz 🌟";
+          else if(wScore >= 10) fbFinal.innerText = "Yaxshi natija, xatolar ustida ishlab takrorlang 👍";
+          else fbFinal.innerText = "Mavzu matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartWritten() {
+      wIdx = 0; wScore = 0;
+      const playBox = document.getElementById('written-play-box');
+      const finishBox = document.getElementById('written-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadWrittenQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 4. TEST SINOVI (testQuestions)
+    // ==========================================
+    const testQuestions = [
+      {
+        q: "1. Olimlarning fikricha, Amerika qit'asiga dastlabki odamlar qachon va qaysi hududdan kirib kela boshlaganlar?",
+        options: [
+          "A) Bundan 100 ming yil avval Janubiy Osiyodan Hind okeani orqali",
+          "B) Milodiy I asrda G'arbiy Yevropadan Atlantika okeani orqali",
+          "C) Bundan 40 ming yil avval buyuk muzlik davrida Shimoliy Osiyodan Bering bo'g'ozi orqali",
+          "D) Miloddan avvalgi III ming yillikda Avstraliyadan Tinch okeani orqali"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Dastlabki odamlar bundan 40 ming yil avval Shimoliy Osiyodan Bering bo'g'ozi orqali o'tganlar."
+      },
+      {
+        q: "2. Amerika qit'asida dehqonchilik xo'jaligi vujudga kelib, keng taraqqiy etgan asosiy geografik mintaqalar qaysilar edi?",
+        options: [
+          "A) Markaziy va Janubiy Amerikaning tog' va tog'oldi hududlarida",
+          "B) Shimoliy Amerikaning buyuk daryo bo'ylari va tekisliklarida",
+          "C) Faqat Amazonka daryosining tropik o'rmonlarida",
+          "D) Faqat Tinch okeani va Atlantika sohilbo'yi pastliklarida"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Dehqonchilik Markaziy va Janubiy Amerikaning tog' va tog'oldi hududlarida vujudga kelgan."
+      },
+      {
+        q: "3. Yevropaliklar kelgunga qadar Amerikada dehqonchilik bilan shug'ullangan qabilalar to'g'ri ko'rsatilgan javobni aniqlang.",
+        options: [
+          "A) Aynlar, samuraylar, kshatriylar va braxmanlar",
+          "B) Gollar, franklar, sakslar va angllar",
+          "C) Choson, sillalilar, koguryolar va yaponlar",
+          "D) Kechua, mayya, astek, olmek va tolteklar"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Dehqonchilik bilan kechua, mayya, astek, olmek va toltek qabilalari shug'ullangan."
+      },
+      {
+        q: "4. Amerika qabilalari o'rmonli hududlarda ekin maydonlarini ochish va tuproq unumdorligini oshirish uchun qanday usulni qo'llaganlar?",
+        options: [
+          "A) Daryo suvlari bilan yerlarni yuvib, loyqa bilan o'g'itlash usuli",
+          "B) Tosh boltalar bilan daraxtlarni kesib, yondirilgan shox-shabba kulidan o'g'it sifatiga foydalanish usuli",
+          "C) Temir omochlar yordamida chuqur haydab, ko'l suvi bilan sug'orish usuli",
+          "D) Mineral o'g'itlar va chorva go'ngini keng ko'lamda ishlatish usuli"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Ular daraxtlarni kesib yondirishgan va kulidan o'g'it sifatida foydalanishgan."
+      },
+      {
+        q: "5. Amerika qit'asidan dunyoning boshqa qismlariga tarqalgan, yevropaliklarga ilgari noma'lum bo'lgan ekinlar qaysi javobda to'liq berilgan?",
+        options: [
+          "A) Bug'doy, javdar, arpa, sholi va choy",
+          "B) Zaytun, uzum, xurmo, anjir va pilla",
+          "C) Makkajo'xori, kartoshka, kungaboqar, pomidor, kakao va tamaki",
+          "D) Paxta, suli, jo'xori, zanjabil va shakarqamish"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Yevropaliklarga noma'lum bo'lgan makkajo'xori, kartoshka, pomidor, kakao va boshqalar Amerikada yetishtirilgan."
+      },
+      {
+        q: "6. Yevropaliklar kelgunga qadar Amerika hindulari chorvachiligi va xonaki hayvonlariga oid to'g'ri hukmni toping.",
+        options: [
+          "A) Otlar va qoramollar eng asosiy ulov va mehnat hayvonlari bo'lgan",
+          "B) Tuyalar va qo'ylar And tog'larida mo'l-ko'l boqilgan",
+          "C) Echkilar va cho'chqalar barcha jamoalarning asosiy ozuqa manbai bo'lgan",
+          "D) Ot, sigir va qo'ylar bo'lmagan; shimolda it, janubda lama, parrandalardan kurka va o'rdak boqilgan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Ot, sigir, qo'ylar Yevropadan olib kelingan; hindular it, lama, kurka va o'rdak boqishgan."
+      },
+      {
+        q: "7. Amerika hindulari yevropaliklar kelgunga qadar qaysi texnik va moddiy kashfiyotlardan bexabar edilar?",
+        options: [
+          "A) Temir, omoch, g'ildirak va o'tochar qurollarni bilishmagan",
+          "B) Qayiqlar, tosh boltalar va kamondan foydalanishni bilishmagan",
+          "C) Sopol idishlar va toshdan uylar qurishni bilishmagan",
+          "D) Oltin, kumush va jez metallarini qayta ishlashni bilishmagan"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Hindular temir, omoch, g'ildirak va o'tochar qurollarni bilishmagan."
+      },
+      {
+        q: "8. Markaziy Amerikaning Yukatan yarimorolida (hozirgi Meksika) milodiy I ming yillikda shahar-davlatlar barpo etgan xalq qaysi?",
+        options: [
+          "A) Inklar",
+          "B) Mayyalar",
+          "C) Kechualar",
+          "D) Olmeklar"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Yukatan yarimorolida milodiy I ming yillikda mayya shahar-davlatlari shakllangan."
+      },
+      {
+        q: "9. Mayya shahar-davlatlarining siyosiy tuzumi va hukmdorlik unvoniga oid to'g'ri ma'lumotni aniqlang.",
+        options: [
+          "A) Har bir shahar-davlatni 'tlatoani' boshqargan va u har 4 yilda saylangan",
+          "B) Barcha shaharlar yagona imperator – 'mikado'ga so'zsiz bo'ysungan",
+          "C) Shaharlarni braxmanlar kengashi va jangchilar boshqargan",
+          "D) Har bir shahar-davlatni 'buyuk kishi' deb atalgan merosiy hukmdor boshqargan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Mayyalarda shahar-davlatni 'buyuk kishi' deb atalgan merosiy hukmdor boshqargan."
+      },
+      {
+        q: "10. Mayyalar ilmfanda va matematikada qaysi buyuk kashfiyotni hindlardan ham avvalroq amaliyotga kiritgan edilar?",
+        options: [
+          "A) O'nlik hisob tizimini va kasr sonlarni",
+          "B) Seysmograf moslamasini va algebraik tenglamalarni",
+          "C) Matematikaga 'nol'ni anglatuvchi belgini",
+          "D) Geometrik burchaklarni va trigonometriyani"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Mayyalar matematikaga 'nol' belgisini hindlardan ham avvalroq kiritganlar."
+      },
+      {
+        q: "11. Mayya davlatining poytaxti Chichen-Itsa shahrida qurilgan qaysi ilmiy inshoot yordamida Quyosh va Oy tutilishi hisoblab chiqilgan?",
+        options: [
+          "A) Rasadxona (observatoriya)",
+          "B) Zikkurat ibodatxonasi",
+          "C) Suzuvchi bog'lar paviloni",
+          "D) Piktografik kutubxona"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Poytaxt Chichen-Itsada rasadxona qurilgan va unda tutilishlar hisoblangan."
+      },
+      {
+        q: "12. Mayyalar me'morchiligida qurilgan saroylar, ibodatxonalar va ehromlarning o'ziga xos bino xususiyati nima edi?",
+        options: [
+          "A) Barcha saroylar tomi yupqa oltin plastinalar bilan yopilgan",
+          "B) Bino devorlari butunlay derazasiz bo'lib, ular faqat eshiklar orqali yoritilgan",
+          "C) Ibodatxonalar faqat suv ustidagi sollarga qurilgan",
+          "D) Ehromlar faqat yog'och ustunlar va g'ishtlardan qurilgan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Mayyalar ehromlari va saroylarida derazalar bo'lmagan, faqat eshiklar orqali yoritilgan."
+      },
+      {
+        q: "13. Asteklar XII asrda Markaziy Amerikaning qaysi joyida o'z poytaxti Tenochtitlan shahriga asos soldilar?",
+        options: [
+          "A) And tog'larining baland cho'qqilarida",
+          "B) Yukatan yarimorolining o'rmonli tekisliklarida",
+          "C) Bering bo'g'ozining janubiy sohillarida",
+          "D) Katta ko'l o'rtasidagi orollarda"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Asteklar XII asrda katta ko'l o'rtasidagi orollarda Tenochtitlan shahrini qurdilar."
+      },
+      {
+        q: "14. Asteklar yer taqchilligini bartaraf etish uchun ko'l tagidagi unumdor loydan foydalanib qanday agrotexnik inshoot yaratdilar?",
+        options: [
+          "A) Tepaliklardagi zinapoyali terrasa ekinzorlarini",
+          "B) Sollarda yaratilgan 'suzuvchi dalalar'ni (chinampas)",
+          "C) Yer osti suv kanallari va sardobalarni",
+          "D) Tosh bilan o'ralgan sun'iy gidro-bog'larni"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Asteklar ko'lda sollarda 'suzuvchi dalalar' (chinampas) yaratib, mo'l hosil olganlar."
+      },
+      {
+        q: "15. Asteklarda oliy hukmdor, bosh lashkarboshi hamda bosh kohin vazifasini bajargan shaxs qanday unvonga ega edi?",
+        options: [
+          "A) Tlatoani",
+          "B) Buyuk kishi",
+          "C) Mikado",
+          "D) Syogun"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Asteklarda oliy hukmdor va bosh kohin 'tlatoani' deb atalgan."
+      },
+      {
+        q: "16. Asteklarning poytaxti Tenochtitlanda ta'lim va maktab tizimiga oid to'g'ri ma'lumotni aniqlang.",
+        options: [
+          "A) Barcha bolalar bir xil umumiy maktabda faqat harbiy va o'tochar qurol sirlarini o'rganishgan",
+          "B) Maktablar faqat ibodatxona rohiblari uchun mo'ljallangan va xalqqa yopiq bo'lgan",
+          "C) Zodagonlar va oddiy xalq bolalari uchun alohida-alohida maktablar mavjud bo'lgan",
+          "D) Qizlar uchun maktablar mutlaqo bo'lmagan va ta'lim taqiqlangan"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Tenochtitlanda zodagonlar farzandlari va oddiy xalq bolalari uchun alohida maktablar bo'lgan."
+      },
+      {
+        q: "17. Tenochtitlan maktablarida oddiy xalq bolalariga va zodagonlar farzandlariga o'rgatilgan fanlar to'g'ri ko'rsatilgan javobni toping.",
+        options: [
+          "A) Oddiy xalqqa: astronomiya va notiqlik; Zodagonlarga: faqat dehqonchilik va baliqchilik",
+          "B) Oddiy xalqqa: faqat choy yetishtirish; Zodagonlarga: faqat harbiy aravani boshqarish",
+          "C) Oddiy xalqqa: faqat piktografiya; Zodagonlarga: faqat jarrohlik va tibbiyot",
+          "D) Oddiy xalqqa: dehqonchilik, hunarmandchilik, harbiy ish; Zodagonlarga: tarix, astronomiya, she'riyat, notiqlik"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Oddiy xalq bolalariga amaliy mehnat va harbiy ish, zodagonlarga esa tarix, astronomiya va notiqlik o'rgatilgan."
+      },
+      {
+        q: "18. Janubiy Amerikaning And tog'lari hududida vujudga kelgan, poytaxti Kusko shahri bo'lgan imperiyani qaysi xalq barpo etgan?",
+        options: [
+          "A) Inklar (Kechua qabilalari)",
+          "B) Asteklar",
+          "C) Mayyalar",
+          "D) Tolteklar"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Janubiy Amerikaning And tog'larida poytaxti Kusko bo'lgan Inklar (Kechualar) davlati tuzilgan."
+      },
+      {
+        q: "19. Ink tabiblari tibbiyot sohasida qanday hayratlanarli murakkab davolash amaliyotini o'tkazishni bilishgan?",
+        options: [
+          "A) Ko'z gavharini almashtirish operatsiyasini",
+          "B) Insonning bosh suyagida jarrohlik muolajalarini",
+          "C) Yurak va o'pka transplantatsiyasini",
+          "D) Sun'iy qon quyish va anesteziya muolajasini"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Ink tabiblari insonning bosh suyagida jarrohlik muolajalarini bajara olganlar."
+      },
+      {
+        q: "20. Piktografik yozuv (rasmli yozuv) atamasining kelib chiqishi va ma'nosi qaysi javobda to'g'ri berilgan?",
+        options: [
+          "A) Yunoncha 'pictus' (muqaddas) va yunoncha 'grapho' (chizaman), ya'ni muqaddas belgilar",
+          "B) Arameycha 'pictus' (sirli) va lotincha 'grapho' (o'qiyman), ya'ni sirli matn",
+          "C) Lotincha 'pictus' (rasmli) va yunoncha 'grapho' (yozaman), ya'ni rasmli yozuv",
+          "D) Sanskritsa 'pictus' (tosh) va yunoncha 'grapho' (o'yaman), ya'ni toshdagi yozuv"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Piktografik yozuv lotincha 'pictus' (rasmli) va yunoncha 'grapho' (yozaman) so'zlaridan olingan."
+      },
+      {
+        q: "21. Asteklarning ijtimoiy-madaniy hayotida har yili poytaxt Tenochtitlanda qanday ommaviy tadbir o'tkazilar edi?",
+        options: [
+          "A) Samuraylarning qilichbozlik musobaqasi",
+          "B) Madhiya va qissalar yozadigan shoir-qo'shiqchilar musobaqasi",
+          "C) Suzuvchi dalalar bo'yicha dehqonlar poygasi",
+          "D) O'tochar qurollardan o'q otish turniri"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Tenochtitlanda har yili madhiya va qissa yozuvchi shoir-qo'shiqchilar musobaqasi o'tkazilgan."
+      },
+      {
+        q: "22. Inklar va asteklar astronomik kuzatuvlar yordamida yaratgan taqvim necha oyga bo'lingan edi?",
+        options: [
+          "A) 10 oyga",
+          "B) 18 oyga",
+          "C) 24 oyga",
+          "D) 12 oyga"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Inklarning aniq quyosh taqvimi 12 oyga bo'lingan."
+      },
+      {
+        q: "23. Amerika qit'asida yevropaliklar kelguniga qadar dehqonchilikda ishlatilgan asosiy mehnat va ov qurollari materiali qaysi edi?",
+        options: [
+          "A) Tosh, jez va yog'och",
+          "B) Po'lat, cho'yan va mis",
+          "C) Qalay, kumush va alyuminiy",
+          "D) Faqat suyak va shisha"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Mehnat va ov qurollari tosh, jez (bronza) va yog'ochdan yasalgan."
+      },
+      {
+        q: "24. Mayyalarda dehqonchilik ishlarini bajarish muddatlarini belgilab beruvchi nufuzli ijtimoiy tabaqa kimlar edi?",
+        options: [
+          "A) Harbiy kshatriylar",
+          "B) Yollanma hunarmandlar",
+          "C) Kohinlar",
+          "D) Zodagon amaldorlar"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Mayya kohinlari jamoa a'zolariga dehqonchilik ishlarini bajarish muddatlarini belgilab berishgan."
+      },
+      {
+        q: "25. Amerika qit'asidagi qaysi xalqlar o'zlarining mustaqil davlatchiligini va rivojlangan sivilizatsiyasini barpo eta oldilar?",
+        options: [
+          "A) Faqat dehqonchilik bilan shug'ullangan mayya, astek va kechualar (inklar)",
+          "B) Faqat ovchilik bilan shug'ullangan shimoliy eskimoslar va aleutlar",
+          "C) Faqat baliqchilik va u-shu bilan shug'ullangan ayn qabilalari",
+          "D) Faqat tuyachilik va chorvachilik bilan shug'ullangan ko'chmanchilar"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Faqat dehqonchilik bilan shug'ullangan mayya, astek va kechualar o'z davlatlarini barpo etganlar."
+      },
+      {
+        q: "26. Asteklarda ekin maydonlari va yer taqsimoti qanday tartibda amalga oshirilgan?",
+        options: [
+          "A) Yerlar faqat oliy hukmdor tomonidan chek yer sifatida sotilgan",
+          "B) Yerlar faqat harbiy samuraylarga merosiy mulk qilib berilgan",
+          "C) Yerlar faqat ibodatxona kohinlarining shaxsiy mulki bo'lgan",
+          "D) Asteklar urug'-jamoa bo'lib yashab, yerlar jamoa a'zolariga taqsimlab berilgan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Asteklar urug'-jamoa bo'lib yashaganlar va yerlar jamoa a'zolariga taqsimlangan."
+      },
+      {
+        q: "27. Mayyalarning shahar me'morchiligi va ko'chalari bilan bog'liq to'g'ri ma'lumot qaysi javobda ko'rsatilgan?",
+        options: [
+          "A) Shahar ko'chalari loyqa va egri-bugri tuproq yo'llardan iborat bo'lgan",
+          "B) Tekis va ravon shahar ko'chalari toshdan bunyod etilgan",
+          "C) Shaharlar faqat suv ustidagi taxta ko'priklardan iborat bo'lgan",
+          "D) Ko'chalar faqat kechasi o'choqlar bilan yoritilgan loy ko'chalar bo'lgan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Mayya shaharlarida toshdan bunyod etilgan tekis va ravon ko'chalar bo'lgan."
+      },
+      {
+        q: "28. Inklar (Kechualar) imperiyasida ilm-fanning qaysi sohalari rivojlangan edi?",
+        options: [
+          "A) Faqat kimyo va alkimyo sohalari",
+          "B) Faqat seysmografiya va porox tayyorlash",
+          "C) Matematika, astronomiya, geografiya, tibbiyot va botanika",
+          "D) Faqat sanskrit adabiyoti va filologiya"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Inklar matematika, astronomiya, geografiya, tibbiyot va botanika bo'yicha chuqur bilimga ega bo'lganlar."
+      },
+      {
+        q: "29. Amerika qit'asidagi qaysi uy parrandasi xo'jalikda go'sht va tuxum beruvchi manba sifatida boqilgan?",
+        options: [
+          "A) Tuyaqush",
+          "B) Tovus",
+          "C) Qirg'ovul",
+          "D) Kurka va o'rdak"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Amerika hindulari parrandalardan kurka va o'rdakni xo'jalikda boqishgan."
+      },
+      {
+        q: "30. Mayyalarda 'buyuk kishi' hokimiyati qanday xarakterga ega edi va u qaysi sohani shaxsan idora qilgan?",
+        options: [
+          "A) Hokimiyat merosiy bo'lib, u shahar-davlatning mutlaq boshlig'i bo'lgan",
+          "B) Hokimiyat har yili jamoa tomonidan qayta saylangan",
+          "C) Hokimiyat faqat harbiy to'plar va qurollarni saqlash bilan cheklangan",
+          "D) Hokimiyat faqat xitoylik elchilarni qabul qilish bilan shug'ullangan"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Mayyalarda 'buyuk kishi' shahar-davlat hukmdori bo'lib, uning hokimiyati merosiy bo'lgan."
+      },
+      {
+        q: "31. Asteklar xo'jaligida eng mo'l hosil beruvchi yetakchi ekin turi qaysi edi?",
+        options: [
+          "A) Sho'r sholi",
+          "B) Makkajo'xori",
+          "C) Bug'doy",
+          "D) Qand lavlagi"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Asteklar dehqonchiligida eng muhim va asosiy ekin makkajo'xori bo'lgan."
+      },
+      {
+        q: "32. Mayya kohinlari yozuvda iyerogliflarni qanday qurol va usulda bitishgan?",
+        options: [
+          "A) Temir qalamlar bilan toshga o'yib yozishgan",
+          "B) Bronza ignalar bilan papirusga bitishgan",
+          "C) Qilqalam bilan iyerogliflarni bitib, rasmlar bilan bezatishgan",
+          "D) Yo'g'on yog'och tayoqchalar bilan loyga bosib yozishgan"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Kohinlar qilqalam bilan iyerogliflarni bitib, rasmlar bilan bezatganlar."
+      },
+      {
+        q: "33. Amerikaning Janubiy qismidagi And tog'larida indeyslar yuk tashish va jun olish uchun boqqan tuyasimon hayvon qaysi?",
+        options: [
+          "A) Lama",
+          "B) Bizon",
+          "C) Yonoq",
+          "D) Muflon"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Janubiy Amerikada tuyasimonlar oilasiga mansub lama boqilgan."
+      },
+      {
+        q: "34. Asteklarning poytaxti Tenochtitlan shahri XII asrda qanday me'moriy va muhandislik inshootlari bilan mustahkamlangan edi?",
+        options: [
+          "A) Buyuk Xitoy devori kabi uzun g'ishtli devorlar bilan",
+          "B) Akveduk ko'priklari va zikkurat minoralari bilan",
+          "C) Qoya g'orlari va yer osti yashirin yo'llari bilan",
+          "D) Sun'iy to'g'onlar, kanallar hamda ibodatxona va saroylar bilan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Tenochtitlanda sun'iy to'g'onlar, kanallar hamda ibodatxonalar va saroylar qurilgan."
+      },
+      {
+        q: "35. Mayya sivilizatsiyasining poytaxti Chichen-Itsadagi ibodatxona va saroylarning baland poydevorlari qanday ko'rinishga ega bo'lgan?",
+        options: [
+          "A) Yumaloq gumbazli g'ishtin binolar",
+          "B) Zinapoyali ehromlar (piramidalar)",
+          "C) Yog'ochdan yasalgan yengil kulbalar",
+          "D) U-shu mashq qilinadigan monastirlar"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Mayyalar baland poydevorlar ustida zinapoyali ehromlar (piramidalar) qurganlar."
+      },
+      {
+        q: "36. Asteklarda diniy e'tiqod qanday shaklga ega bo'lgan va kohinlar jamiyatda qanday mavqega ega edilar?",
+        options: [
+          "A) Yakka xudolikka tayanib, kohinlar quvg'in qilingan",
+          "B) Sintizmga tayanib, kohinlar samuraylarga bo'ysungan",
+          "C) Ko'p xudolikka tayanib, ibodatxona kohinlari xalq orasida alohida hurmat-e'tiborga ega bo'lganlar",
+          "D) Zardushtiylikka tayanib, kohinlar faqat shoh saroyida yashaganlar"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Asteklar dini ko'p xudolikka asoslangan bo'lib, kohinlar alohida hurmatga ega bo'lganlar."
+      },
+      {
+        q: "37. Yevropaliklar kelguniga qadar Amerika hindulari qaysi metallarni qayta ishlashni va buyumlar yasashni bilishgan?",
+        options: [
+          "A) Tosh, jez (bronza) va yog'ochdan qurollar yasashni hamda oltin-kumushni",
+          "B) Po'lat va temirdan qilich va sovutlar yasashni",
+          "C) Cho'yan va qalaydan omoch va g'ildiraklar yasashni",
+          "D) Titandan harbiy soha vositalarini yasashni"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Ularning qurollari tosh, jez va yog'ochdan bo'lib, oltin va kumushni ham qayta ishlashgan."
+      },
+      {
+        q: "38. Mayyalar taqvimi va astronomik bilimlari haqidagi to'g'ri hukmni aniqlang.",
+        options: [
+          "A) Taqvim faqat 4 oydan iborat bo'lib, quyosh tutilishini aniqlay olmagan",
+          "B) Mayyalar eng aniq taqvimlardan birini yaratib, Quyosh va Oy tutilishini oldindan aytib bera olganlar",
+          "C) Taqvim Xitoydan o'rganilgan bo'lib, iyerogliflar ishlatilmagan",
+          "D) Taqvim faqat suzuvchi dalalarda ekin ekish uchun 3 kunga mo'ljallangan"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Mayyalar eng aniq taqvimlardan birini yaratganlar va tutilishlarni oldindan aytib berganlar."
+      },
+      {
+        q: "39. Amerika qit'asining qaysi qismida qadimgi odamlar ovchilik va baliqchilik bilan kun kechirganlar?",
+        options: [
+          "A) Faqat Yukatan yarimorolining poytaxtida",
+          "B) Faqat Tenochtitlan ko'lida",
+          "C) Faqat Kusko shahrining o'rmonlarida",
+          "D) Amerikaning tog' va tog'oldidan tashqari katta qismida"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Amerika qabilalarining asosiy qismi ovchilik va baliqchilik bilan, tog' va tog'oldidagilar esa dehqonchilik bilan shug'ullangan."
+      },
+      {
+        q: "40. Inklar davlatchiligi va me'morchiligi joylashgan asosiy geografik ob'ekt qaysi?",
+        options: [
+          "A) Kordilyera tog'lari va Xuanxe daryosi",
+          "B) Alp tog'lari va Dunay daryosi",
+          "C) And tog'lari (Janubiy Amerika)",
+          "D) Ural tog'lari va Volga daryosi"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Inklar (Kechualar) Janubiy Amerikaning And tog'lari hududida yashaganlar."
+      }
+    ];
+
+    let tIdx = 0, score = 0;
+
+    function loadTestQuestion() {
+      if (tIdx >= testQuestions.length) return;
+      const q = testQuestions[tIdx];
+      const counter = document.getElementById('q-counter');
+      const progress = document.getElementById('q-progress');
+      const qTitle = document.getElementById('q-title');
+      const optBox = document.getElementById('q-options');
+      const expBox = document.getElementById('q-explanation');
+      const stickyBar = document.getElementById('sticky-bar');
+
+      if(counter) counter.innerText = `${tIdx + 1} / ${testQuestions.length}`;
+      if(progress) progress.style.width = `${((tIdx) / testQuestions.length) * 100}%`;
+      if(qTitle) qTitle.innerText = q.q;
+
+      if(!optBox) return;
+      optBox.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectOpt(idx);
+        optBox.appendChild(btn);
+      });
+
+      if(expBox) expBox.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+    }
+
+    function selectOpt(selectedIdx) {
+      const q = testQuestions[tIdx];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.onclick = null;
+        if(idx === q.correct) btn.classList.add('correct');
+        else if(idx === selectedIdx) btn.classList.add('incorrect');
+      });
+
+      if(selectedIdx === q.correct) {
+        score++;
+      }
+
+      const exp = document.getElementById('q-explanation');
+      if(exp) {
+        exp.innerText = "💡 Izoh: " + q.exp;
+        exp.style.display = 'block';
+      }
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'flex';
+    }
+
+    function nextTestQuestion() {
+      tIdx++;
+      if (tIdx < testQuestions.length) {
+        loadTestQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const quizBody = document.getElementById('quiz-body');
+      const stickyBar = document.getElementById('sticky-bar');
+      const quizResult = document.getElementById('quiz-result');
+      const scoreElem = document.getElementById('q-score');
+      const fb = document.getElementById('q-feedback');
+
+      if(quizBody) quizBody.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+      if(quizResult) quizResult.style.display = 'flex';
+      if(scoreElem) scoreElem.innerText = `${score}/${testQuestions.length}`;
+      
+      if(fb) {
+        if(score >= 36) fb.innerText = "Ajoyib natija! Abituriyent uchun mukammal bilim 🌟";
+        else if(score >= 28) fb.innerText = "Yaxshi natija, xatolar ustida yana bir bor ishlab takrorlang 👍";
+        else fb.innerText = "Mavzuni matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      tIdx = 0; score = 0;
+      const quizBody = document.getElementById('quiz-body');
+      const quizResult = document.getElementById('quiz-result');
+      if(quizBody) quizBody.style.display = 'block';
+      if(quizResult) quizResult.style.display = 'none';
+      loadTestQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize all sections securely on load
+    initMatch();
+    loadFlashcard();
+    loadWrittenQuestion();
+    loadTestQuestion();
+  </script>
+</body>
+</html>

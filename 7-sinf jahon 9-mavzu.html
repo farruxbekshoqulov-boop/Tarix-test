@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>9-mavzu. Arab xalifaligi: islom dunyosining barpo etilishi</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #b45309;
+      --accent: #0284c7;
+      --gold: #f59e0b;
+      --card-bg: #fffbf0;
+      --text: #291104;
+      --text-muted: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: radial-gradient(circle at top, #3b1d0e 0%, #110904 70%, #050201 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 10px 10px 100px 10px;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border: 4px solid #b45309;
+      border-image: linear-gradient(to bottom, #f59e0b, #78350f, #f59e0b) 1;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(245, 158, 11, 0.15);
+      position: relative;
+    }
+
+    .palace-header {
+      text-align: center;
+      background: linear-gradient(135deg, #78350f, #b45309);
+      color: #fef3c7;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 15px rgba(120, 53, 15, 0.4);
+    }
+
+    .palace-header h1 {
+      font-size: 13.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+
+    .palace-header p {
+      font-size: 12px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fde68a;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 10px 2px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #78350f;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(133, 77, 14, 0.35);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active { display: flex; }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-badge {
+      background: rgba(180, 83, 9, 0.15);
+      color: #854d0e;
+      border: 1px solid rgba(180, 83, 9, 0.4);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+      border: 1px solid #f59e0b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #b45309);
+      transition: width 0.3s ease;
+    }
+
+    /* MATCH GAME */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      background: #ffffff;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: #291104;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 75px;
+      line-height: 1.35;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .match-btn.selected {
+      border-color: #854d0e;
+      background: #fef08a;
+      transform: scale(0.97);
+    }
+
+    .match-btn.matched {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s;
+    }
+
+    .match-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* FLASHCARD */
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+      border: 2px dashed #b45309;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 4px 0;
+      text-align: center;
+      min-height: 190px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .fc-q { font-size: 15.5px; font-weight: 800; line-height: 1.45; color: #291104; }
+    .fc-a {
+      font-size: 14.5px; font-weight: 700; color: #065f46;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7;
+      border-radius: 12px; padding: 14px; margin-top: 14px; line-height: 1.45; display: none;
+    }
+
+    /* WRITTEN EXAM */
+    .written-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .written-q {
+      font-size: 15px;
+      font-weight: 800;
+      color: #291104;
+      line-height: 1.45;
+    }
+
+    .written-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      font-size: 14.5px;
+      outline: none;
+      background: #fffbf0;
+      color: #291104;
+      font-weight: 600;
+    }
+
+    .written-input:focus {
+      border-color: #b45309;
+      background: #fff;
+    }
+
+    .written-feedback {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .written-feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    .written-feedback.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* TEST */
+    .q-title { font-size: 15px; font-weight: 800; text-align: left; color: #291104; line-height: 1.45; margin-bottom: 8px; }
+    .options-grid { display: flex; flex-direction: column; gap: 10px; }
+    
+    .opt-btn {
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #291104;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .opt-btn.correct { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; font-weight: 700; }
+    .opt-btn.incorrect { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+    
+    .exp-box {
+      background: #fef3c7;
+      border-left: 4px solid #b45309;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.45;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(180, 83, 9, 0.4);
+      margin-top: 6px;
+    }
+
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fffbf0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid #b45309;
+      padding: 10px 16px 14px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .sticky-bottom-bar button {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .finish-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 0;
+    }
+
+    .finish-badge {
+      width: 75px; height: 75px; border-radius: 50%;
+      background: #fef3c7; border: 3px solid #b45309;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; color: #854d0e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+
+    <div class="palace-header">
+      <h1>9-mavzu. Arab xalifaligi: islom dunyosining barpo etilishi</h1>
+      <p>7-sinf Jahon tarixi (O'rta asrlar)</p>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tab-btn-match" onclick="switchTab('match')">🧩 Moslash</button>
+      <button class="tab-btn" id="tab-btn-cards" onclick="switchTab('cards')">🧠 Savol (40)</button>
+      <button class="tab-btn" id="tab-btn-written" onclick="switchTab('written')">✍️ Yozma (20)</button>
+      <button class="tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">📝 Test (40)</button>
+    </div>
+
+    <!-- 1. MOSLASH BO'LIMI -->
+    <div id="tab-match" class="tab-content active">
+      <div id="match-play-box">
+        <div class="header-bar">
+          <span class="topic-badge" id="match-stage-badge">Bosqich: 1 / 5</span>
+          <span id="match-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">Qoldi: 4 ta juftlik</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="match-progress"></div></div>
+        
+        <div class="match-grid">
+          <div class="match-column" id="match-col-left"></div>
+          <div class="match-column" id="match-col-right"></div>
+        </div>
+      </div>
+
+      <div id="match-finish-box" class="finish-state">
+        <div style="font-size: 45px;">📜</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha bosqichlar yakunlandi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          9-mavzuga oid atama va voqealarni mukammal mosladingiz. Endi Savol-javob yoki Yozma qismga o'ting!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('cards')">🧠 Savol-javob qismiga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch()">Qaytadan moslash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SAVOL-JAVOB TRENNAYOR (40 TA) -->
+    <div id="tab-cards" class="tab-content">
+      <div id="fc-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">9-mavzu Trenajyor</span>
+          <span id="fc-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
+
+        <div class="flashcard-area">
+          <div class="fc-q" id="fc-question">Yuklanmoqda...</div>
+          <div class="fc-a" id="fc-answer"></div>
+        </div>
+
+        <div>
+          <button class="action-btn" id="fc-toggle-btn" onclick="toggleAnswer()">👁 Javobni ko'rish</button>
+          <button class="action-btn" id="fc-next-btn" style="display:none;" onclick="nextFlashcard()">Keyingi savol ➔</button>
+        </div>
+      </div>
+
+      <div id="fc-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏰</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha savollar tugadi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Mavzuni to‘liq o‘rganib chiqdingiz. Endi yozma imtihon yoki test topshiring!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('written')">✍️ Yozma imtihonga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="restartCards()">Qaytadan takrorlash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. YOZMA JAVOB QISMI (20 TA) -->
+    <div id="tab-written" class="tab-content">
+      <div id="written-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">Yozma Imtihon (Atama va Sanalar)</span>
+          <span id="written-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 20</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="written-progress"></div></div>
+
+        <div class="written-area">
+          <div class="written-q" id="written-question">Yuklanmoqda...</div>
+          <input type="text" id="written-user-answer" class="written-input" placeholder="Javobingizni shu yerga yozing..." autocomplete="off">
+          <div class="written-feedback" id="written-feedback"></div>
+        </div>
+
+        <button class="action-btn" id="written-submit-btn" onclick="checkWrittenAnswer()">Javobni tekshirish 🔍</button>
+        <button class="action-btn" id="written-next-btn" style="display:none;" onclick="nextWrittenQuestion()">Keyingi savol ➔</button>
+      </div>
+
+      <div id="written-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏆</div>
+        <div class="finish-badge" id="written-score">0/20</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Yozma sinov yakunlandi!</h2>
+        <p id="written-feedback-final" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartWritten()">Qaytadan yozma ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="switchTab('quiz')">📝 Test sinoviga o'tish ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEST SINOVI (40 TA) -->
+    <div id="tab-quiz" class="tab-content">
+      <div id="quiz-body">
+        <div class="header-bar">
+          <span class="topic-badge">9-mavzu Test Tahlili</span>
+          <span id="q-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+
+        <div class="q-title" id="q-title">Yuklanmoqda...</div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="exp-box" id="q-explanation"></div>
+      </div>
+
+      <div id="quiz-result" class="finish-state">
+        <div style="font-size: 45px;">🌟</div>
+        <div class="finish-badge" id="q-score">0/40</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Test Sinovi Yakunlandi!</h2>
+        <p id="q-feedback" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartTest()">Qaytadan ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch(); switchTab('match');">🧩 Boshidan boshlash</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sticky-bottom-bar" id="sticky-bar" style="display: none;">
+    <button class="action-btn" id="q-next-btn" onclick="nextTestQuestion()">Keyingi savol ➔</button>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+      
+      const targetBtn = document.getElementById(`tab-btn-${tab}`);
+      const targetTab = document.getElementById(`tab-${tab}`);
+      if(targetBtn) targetBtn.classList.add('active');
+      if(targetTab) targetTab.classList.add('active');
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 1. MOSLASH (5 BOSQICH) ---
+    const matchStages = [
+      [
+        { id: 1, left: "Choryorlar", right: "forscha «to‘rt do‘st» ma'nosini bildiruvchi dastlabki to‘rt xalifa" },
+        { id: 2, left: "Abu Bakr (632–634)", right: "Islomiy davlat boshqaruvini olib borgan va qabilalarning isyonlarini bostirgan xalifa" },
+        { id: 3, left: "Umar ibn Xattob (634–644)", right: "Vizantiya, Suriya, Falastin va Misrni zabt etgan, hijriy taqvimni joriy etgan xalifa" },
+        { id: 4, left: "Maslahat kengashi", right: "Umar ibn Xattob davrida mamlakatni boshqarish uchun tuzilgan kengash" }
+      ],
+      [
+        { id: 5, left: "637-yil aprel", right: "Yangi musulmon yili — hijriy yil taqvimi joriy etilgan sana" },
+        { id: 6, left: "Usmon xalifaligi (644–656)", right: "Eron Sosoniylar davlatini tugatgan va Qur'oni karimni to‘plab bir kitob holiga keltirgan xalifa" },
+        { id: 7, left: "Ali ibn Abu Tolib (656–661)", right: "Xulafoi roshidinlarning so‘nggi vakili, raqiblari xorijiy deb atalgan davrdagi xalifa" },
+        { id: 8, left: "Muoviya I", right: "661-yilda hokimiyatni egallab, Umaviylar sulolasiga asos solgan shaxs" }
+      ],
+      [
+        { id: 9, left: "Umaviylar sulolasi", right: "Poytaxti Damashq shahri bo‘lgan, arab tilini davlat tili deb e'lon qilgan sulola" },
+        { id: 10, left: "Jabal-at-Tariq", right: "711–714-yillarda Pyiney yarimorolidagi Vestgot qirolligini bo‘ysundirgan qo‘shin sarkardasi yo‘li" },
+        { id: 11, left: "732-yil", right: "Puate jangida arablar shimolga siljishi to‘xtatilgan sana" },
+        { id: 12, left: "Abbosiylar sulolasi", right: "Muhammad (s.a.v.) ning amakisi Abbos avlodlariga tegishli bo‘lgan sulola" }
+      ],
+      [
+        { id: 13, left: "Horun ar-Rashid (786–809)", right: "Abbosiylar sulolasining eng mashhur va taniqli xalifasi" },
+        { id: 14, left: "Bag‘dod shahri", right: "Abbosiylar davrida xalifalikning qarorgohi va siyosiy markaziga aylangan shahar" },
+        { id: 15, left: "756-yil", right: "Ispaniyada xalifalikdan ilk mustaqil amirlik ajralib chiqqan sana" },
+        { id: 16, left: "Qurdoba (Kordova)", right: "X asrdan boshlab Ispaniyada mustaqil amirlik markaziga aylangan shahar" }
+      ],
+      [
+        { id: 17, left: "IX asr", right: "Misr, Eron, Movarounnahr va Xuroson mustaqillikka erishgan davr" },
+        { id: 18, left: "1055-yil", right: "Saljuqiy turklar Bag‘dodni egallab, xalifaning dunyoviy vazifalaridan chetlatgan sana" },
+        { id: 19, left: "Mo‘g‘ul xoni Huloku", right: "1258-yilda Bag‘dodni egallab, Arab xalifaligiga barham bergan sarkarda" },
+        { id: 20, left: "Xulafoi roshidinlar", right: "«To‘g‘ri yo‘ldan boruvchi xalifalar» ma'nosini bildiruvchi atama" }
+      ]
+    ];
+
+    let currentMatchStage = 0;
+    let selectedMatchBtn = null;
+    let matchesRemaining = 4;
+
+    function initMatch() {
+      currentMatchStage = 0;
+      const playBox = document.getElementById('match-play-box');
+      const finishBox = document.getElementById('match-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadMatchStage();
+    }
+
+    function loadMatchStage() {
+      if (currentMatchStage >= matchStages.length) return;
+      const pool = matchStages[currentMatchStage];
+      matchesRemaining = pool.length;
+      
+      const badge = document.getElementById('match-stage-badge');
+      const counter = document.getElementById('match-counter');
+      const progress = document.getElementById('match-progress');
+      
+      if(badge) badge.innerText = `Bosqich: ${currentMatchStage + 1} / ${matchStages.length}`;
+      if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+      if(progress) progress.style.width = `${((currentMatchStage) / matchStages.length) * 100}%`;
+      
+      let leftCards = pool.map(p => ({ id: p.id, text: p.left }));
+      let rightCards = pool.map(p => ({ id: p.id, text: p.right }));
+
+      leftCards.sort(() => 0.5 - Math.random());
+      rightCards.sort(() => 0.5 - Math.random());
+
+      const colLeft = document.getElementById('match-col-left');
+      const colRight = document.getElementById('match-col-right');
+      if(!colLeft || !colRight) return;
+
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      leftCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colLeft.appendChild(btn);
+      });
+
+      rightCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colRight.appendChild(btn);
+      });
+    }
+
+    function onMatchClick(btn) {
+      if (btn.classList.contains('matched') || btn === selectedMatchBtn) return;
+
+      if (!selectedMatchBtn) {
+        selectedMatchBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        if (selectedMatchBtn.dataset.id === btn.dataset.id) {
+          btn.classList.add('matched');
+          selectedMatchBtn.classList.add('matched');
+          selectedMatchBtn.classList.remove('selected');
+          selectedMatchBtn = null;
+          matchesRemaining--;
+          const counter = document.getElementById('match-counter');
+          if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+
+          if (matchesRemaining === 0) {
+            currentMatchStage++;
+            setTimeout(() => {
+              if (currentMatchStage < matchStages.length) {
+                loadMatchStage();
+              } else {
+                const prog = document.getElementById('match-progress');
+                const playBox = document.getElementById('match-play-box');
+                const finishBox = document.getElementById('match-finish-box');
+                if(prog) prog.style.width = '100%';
+                if(playBox) playBox.style.display = 'none';
+                if(finishBox) finishBox.style.display = 'flex';
+              }
+            }, 500);
+          }
+        } else {
+          btn.classList.add('wrong');
+          selectedMatchBtn.classList.add('wrong');
+          
+          setTimeout(() => {
+            btn.classList.remove('wrong', 'selected');
+            if (selectedMatchBtn) selectedMatchBtn.classList.remove('wrong', 'selected');
+            selectedMatchBtn = null;
+          }, 400);
+        }
+      }
+    }
+
+    // --- 2. SAVOL-JAVOB TRENNAYOR (40 TA) ---
+    const flashcards = [
+      { q: "1. Arab xalifaligi davlatining tashkil topishi qachon yakunlangan?", a: "VII–VIII asrlarda." },
+      { q: "2. Xulafoi roshidinlar so‘zining ma'nosi nima?", a: "«To‘g‘ri yo‘ldan boruvchi xalifalar»." },
+      { q: "3. Xalifalikni boshqargan dastlabki to‘rt xalifa qanday nomlangan?", a: "Choryorlar (forscha «to‘rt do‘st»)." },
+      { q: "4. Dastlabki xalifa etib kim saylangan?", a: "Abu Bakr (632–634)." },
+      { q: "5. Xalifa Abu Bakr davrida kimlarning isyonlari bostirilgan?", a: "Hokimiyatga qarshi ko‘tarilgan isyonlar." },
+      { q: "6. Xalifa Abu Bakr davrida islom davlati tarkibiga qaysi hududlar fath etilgan (zabt etilgan)?", a: "Iroq va Suriya." },
+      { q: "7. Mamlakatni boshqarish uchun Maslahat kengashini tashkil etgan xalifa kim edi?", a: "Umar ibn Xattob (634–644)." },
+      { q: "8. Xalifa Umar davrida qaysi yirik hududlar zabt etilgan?", a: "Suriya, Falastin, Misr va O‘rta Yer dengizining katta qismi." },
+      { q: "9. Yangi musulmon yili — hijriy yil taqvimi qachon joriy etilgan?", a: "637-yil aprelda." },
+      { q: "10. Xalifa Umar davri islom tarixida qanday nom bilan ta'riflangan?", a: "«Oltin asr»." },
+      { q: "11. Eron Sosoniylar davlatini tugatgan va Amudaryo sohillariga chiqishni ta'minlagan xalifa kim edi?", a: "Usmon (644–656)." },
+      { q: "12. Qur'oni karim matni to‘planib, bir butun kitob holiga keltirilishi qaysi xalifa davrida amalga oshirilgan?", a: "Usmon davrida." },
+      { q: "13. Xulafoi roshidinlarning so‘nggi vakili kim edi?", a: "Ali ibn Abu Tolib (656–661)." },
+      { q: "14. Xalifa Ali davrida uning raqiblari qanday nom bilan atalgan?", a: "Xorijiy (xavorijlar)." },
+      { q: "15. 661-yilda hokimiyatni egallab, Umaviylar sulolasiga asos solgan shaxs kim?", a: "Muoviya I." },
+      { q: "16. Umaviylar davrida xalifalikning poytaxti qaysi shahar bo‘lgan?", a: "Damashq shahri." },
+      { q: "17. Umaviylar davrida xalifa lavozimi qanday tartibga o‘tkazilgan edi?", a: "Nasldan-naslga o‘tadigan merosiy lavozimga." },
+      { q: "18. Umaviylar davrida davlat tili etib qaysi til e'lon qilingan?", a: "Arab tili." },
+      { q: "19. Arablar Pyiney yarimorolidagi Vestgot qirolligini qaysi yillarda bo‘ysundirganlar?", a: "711–714-yillarda (Jabal-at-Tariq boshchiligida)." },
+      { q: "20. Arablarning g‘arbga siljishi Puate jangida qachon to‘xtatilgan?", a: "732-yilda." },
+      { q: "21. Abbosiylar sulolasi kimning avlodlaridan bo‘lgan?", a: "Muhammad (s.a.v.) ning amakisi Abbosning." },
+      { q: "22. Abbosiylar davrida xalifalikning qarorgohi qaysi shaharga ko‘chirilgan?", a: "Bag‘dod shahriga." },
+      { q: "23. Abbosiylar sulolasining eng mashhur xalifasi kim edi?", a: "Horun ar-Rashid (786–809)." },
+      { q: "24. Xalifalikdan ilk mustaqil amirlik qayerda va qachon ajralib chiqqan?", a: "Ispaniyada 756-yilda." },
+      { q: "25. Ispaniyadagi mustaqil amirlik markazi X asrdan boshlab qanday atalgan?", a: "Qurdoba (Kordova) amirligi." },
+      { q: "26. Misr, Eron, Movarounnahr va Xuroson qachon mustaqillikka erishgan?", a: "IX asrda." },
+      { q: "27. Saljuqiy turklar Bag‘dodni qachon egallaganlar?", a: "1055-yilda." },
+      { q: "28. Saljuqiy turklar Bag‘dodni egallagach, xalifani nima qilganlar?", a: "Dunyoviy vazifalaridan chetlatganlar." },
+      { q: "29. Arab xalifaligiga barham bergan mo‘g‘ul sarkardasi kim edi?", a: "Huloku (1258-yilda Bag‘dodni egallagan)." },
+      { q: "30. Xalifalik davrida ilm-fan, adabiyot va san'at qanday darajada rivojlangan?", a: "Yuksak darajada rivojlangan." },
+      { q: "31. Abbosiylar davrida xalifalikdagi musulmon bo‘lmagan mahalliy aholi qanday yo‘l tutgan?", a: "Ularning ko‘pchiligi islomni qabul qilib, arab tilini o‘rgangan." },
+      { q: "32. Xalifa Umar davrida harbiylarning maoshini to‘lash uchun nima joriy etilgan?", a: "Devon yuritish va soliq tizimi." },
+      { q: "33. Xalifa Usmon davrida islom dini tarqalishi qaysi daryo sohillariga yetib borgan?", a: "Amudaryo sohillariga." },
+      { q: "34. Xalifa Ali ibn Abu Tolib qachon vafot etgan (o‘ldirilgan)?", a: "661-yilda." },
+      { q: "35. Umaviylar davrida davlat xazinasi va nima tashkil etilgan?", a: "Davlat arxivi." },
+      { q: "36. Xalifalikda musulmon bo‘lmaganlarga nisbatan soliq siyosati qanday bo‘lgan?", a: "Ular musulmonlarga qaraganda ko‘proq soliq to‘lashgan." },
+      { q: "37. Xalifalikning siyosiy inqirozini boshlab bergan asosiy omil nima edi?", a: "Xalq qo‘zg‘olonlari va hokimiyat uchun kurashlar." },
+      { q: "38. Choryorlar so‘zi forscha asl ma'nosi nima?", a: "«To‘rt do‘st»." },
+      { q: "39. Xalifa Umar ibn Xattob qaysi yillarda hukmronlik qilgan?", a: "634–644-yillarda." },
+      { q: "40. Horun ar-Rashid hukmronlik qilgan yillar qaysilar?", a: "786–809-yillarda." }
+    ];
+
+    let fcIdx = 0;
+    function loadFlashcard() {
+      const card = flashcards[fcIdx];
+      const counter = document.getElementById('fc-counter');
+      const progress = document.getElementById('fc-progress');
+      const question = document.getElementById('fc-question');
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+
+      if(counter) counter.innerText = `${fcIdx + 1} / ${flashcards.length}`;
+      if(progress) progress.style.width = `${((fcIdx + 1) / flashcards.length) * 100}%`;
+      if(question) question.innerText = card.q;
+      if(answer) {
+        answer.innerText = card.a;
+        answer.style.display = 'none';
+      }
+      if(toggleBtn) toggleBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function toggleAnswer() {
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+      if(answer) answer.style.display = 'block';
+      if(toggleBtn) toggleBtn.style.display = 'none';
+      if(nextBtn) nextBtn.style.display = 'block';
+    }
+
+    function nextFlashcard() {
+      fcIdx++;
+      if (fcIdx < flashcards.length) {
+        loadFlashcard();
+      } else {
+        const playBox = document.getElementById('fc-play-box');
+        const finishBox = document.getElementById('fc-finish-box');
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCards() {
+      fcIdx = 0;
+      const playBox = document.getElementById('fc-play-box');
+      const finishBox = document.getElementById('fc-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadFlashcard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 3. YOZMA JAVOB QISMI (20 TA) ---
+    const writtenQuestions = [
+      { q: "1. Choryorlardan ilk xalifa etib saylangan shaxs kim?", answers: ["abu bakr"], hint: "Abu Bakr" },
+      { q: "2. Hijriy yil taqvimi (yangi musulmon yili) qachon joriy etilgan?", answers: ["637", "637-yil", "637-yil aprel"], hint: "637-yil aprel" },
+      { q: "3. Qur'oni karim matni to‘planib, bir butun kitob holiga keltirilishi qaysi xalifa davrida bo‘lgan?", answers: ["usmon", "xalifa usmon"], hint: "Usmon" },
+      { q: "4. Xulafoi roshidinlarning so‘nggi vakili kim edi?", answers: ["ali", "ali ibn abu tolib"], hint: "Ali ibn Abu Tolib" },
+      { q: "5. 661-yilda hokimiyatni egallab, Umaviylar sulolasiga asos solgan xalifa kim?", answers: ["muoviya i", "muoviya 1", "muoviya"], hint: "Muoviya I" },
+      { q: "6. Umaviylar davrida xalifalikning poytaxti bo‘lgan shahar qaysi?", answers: ["damashq"], hint: "Damashq" },
+      { q: "7. Arablarning g‘arbga siljishi Puate jangida qachon to‘xtatilgan?", answers: ["732", "732-yil"], hint: "732-yil" },
+      { q: "8. Abbosiylar davrida xalifalikning qarorgohi ko‘chirilgan shahar qaysi?", answers: ["bag‘dod", "bagdod"], hint: "Bag‘dod" },
+      { q: "9. Abbosiylar sulolasining eng mashhur xalifasi kim edi?", answers: ["horun ar-rashid", "horun ar rashid", "horun"], hint: "Horun ar-Rashid" },
+      { q: "10. Xalifalikdan ilk mustaqil amirlik Ispaniyada qachon ajralib chiqqan?", answers: ["756", "756-yil"], hint: "756-yil" },
+      { q: "11. Saljuqiy turklar Bag‘dodni qachon egallaganlar?", answers: ["1055", "1055-yil"], hint: "1055-yil" },
+      { q: "12. Arab xalifaligiga barham bergan mo‘g‘ul sarkardasi kim edi?", answers: ["huloku", "xuloku", "mo‘g‘ul xoni huloku"], hint: "Huloku" },
+      { q: "13. Arab xalifaligiga barham berilgan yil qaysi?", answers: ["1258", "1258-yil"], hint: "1258-yil" },
+      { q: "14. Xalifa Umar ibn Xattob hukmronlik qilgan yillar qaysi?", answers: ["634-644", "634–644"], hint: "634–644-yillar" },
+      { q: "15. Xalifa Usmon hukmronlik qilgan yillar qaysi?", answers: ["644-656", "644–656"], hint: "644–656-yillar" },
+      { q: "16. Xalifa Ali hukmronlik qilgan yillar qaysi?", answers: ["656-661", "656–661"], hint: "656–661-yillar" },
+      { q: "17. Horun ar-Rashid hukmronlik qilgan yillar qaysi?", answers: ["786-809", "786–809"], hint: "786–809-yillar" },
+      { q: "18. Choryorlar so‘zi forscha qanday ma'noni bildiradi?", answers: ["to'rt do'st", "to'rt do'st"], hint: "«To‘rt do‘st»" },
+      { q: "19. Ispaniyadagi mustaqil amirlik markazi X asrdan boshlab qanday atalgan?", answers: ["qurdoba", "kordova", "qurdoba (kordova)"], hint: "Qurdoba (Kordova)" },
+      { q: "20. Xalifa Umar davri islom tarixida qanday nom bilan ta'riflangan?", answers: ["oltin asr"], hint: "«Oltin asr»" }
+    ];
+
+    let wIdx = 0, wScore = 0;
+
+    function loadWrittenQuestion() {
+      if (wIdx >= writtenQuestions.length) return;
+      const q = writtenQuestions[wIdx];
+      const counter = document.getElementById('written-counter');
+      const progress = document.getElementById('written-progress');
+      const question = document.getElementById('written-question');
+      const input = document.getElementById('written-user-answer');
+      const feedback = document.getElementById('written-feedback');
+      const submitBtn = document.getElementById('written-submit-btn');
+      const nextBtn = document.getElementById('written-next-btn');
+
+      if(counter) counter.innerText = `${wIdx + 1} / ${writtenQuestions.length}`;
+      if(progress) progress.style.width = `${((wIdx) / writtenQuestions.length) * 100}%`;
+      if(question) question.innerText = q.q;
+      if(input) {
+        input.value = '';
+        input.disabled = false;
+      }
+      if(feedback) {
+        feedback.style.display = 'none';
+        feedback.className = 'written-feedback';
+      }
+      if(submitBtn) submitBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function checkWrittenAnswer() {
+      const input = document.getElementById('written-user-answer');
+      if(!input) return;
+      const userVal = input.value.trim().toLowerCase().replace(/['‘’`]/g, "'");
+      if (!userVal) {
+        alert("Iltimos, javob kiriting!");
+        return;
+      }
+
+      const q = writtenQuestions[wIdx];
+      const isCorrect = q.answers.some(ans => {
+        const cleanAns = ans.toLowerCase().replace(/['‘’`]/g, "'");
+        return userVal === cleanAns || userVal.includes(cleanAns) || cleanAns.includes(userVal);
+      });
+
+      const fb = document.getElementById('written-feedback');
+      if(fb) {
+        fb.style.display = 'block';
+        if (isCorrect) {
+          wScore++;
+          fb.className = 'written-feedback correct';
+          fb.innerHTML = `✅ To‘g‘ri! Barakalla. (To‘g‘ri javob: <b>${q.hint}</b>)`;
+        } else {
+          fb.className = 'written-feedback incorrect';
+          fb.innerHTML = `❌ Noto‘g‘ri. To‘g‘ri javob: <b>${q.hint}</b> edi.`;
+        }
+      }
+
+      input.disabled = true;
+      const subBtn = document.getElementById('written-submit-btn');
+      const nxtBtn = document.getElementById('written-next-btn');
+      if(subBtn) subBtn.style.display = 'none';
+      if(nxtBtn) nxtBtn.style.display = 'block';
+    }
+
+    function nextWrittenQuestion() {
+      wIdx++;
+      if (wIdx < writtenQuestions.length) {
+        loadWrittenQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const playBox = document.getElementById('written-play-box');
+        const finishBox = document.getElementById('written-finish-box');
+        const scoreElem = document.getElementById('written-score');
+        const fbFinal = document.getElementById('written-feedback-final');
+
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+        if(scoreElem) scoreElem.innerText = `${wScore}/${writtenQuestions.length}`;
+        if(fbFinal) {
+          if(wScore >= 17) fbFinal.innerText = "Ajoyib! Mavzuni yozma ravishda mukammal o‘zlashtiribsiz 🌟";
+          else if(wScore >= 12) fbFinal.innerText = "Yaxshi natija, xatolar ustida ishlab takrorlang 👍";
+          else fbFinal.innerText = "Mavzu matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartWritten() {
+      wIdx = 0; wScore = 0;
+      const playBox = document.getElementById('written-play-box');
+      const finishBox = document.getElementById('written-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadWrittenQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 4. TEST SINOVI (40 TA - A, B, C, D TARTIBSIZ VA TENGLASHTIRILGAN TAQSIMOT) ---
+    const testQuestions = [
+      {
+        q: "1. Choryorlardan ilk xalifa etib saylangan shaxs kim?",
+        options: ["Abu Bakr", "Umar", "Usmon", "Ali"],
+        correct: 0, // A
+        exp: "Choryorlardan ilk xalifa etib Abu Bakr saylangan."
+      },
+      {
+        q: "2. Yangi musulmon yili — hijriy yil taqvimi qachon joriy etilgan?",
+        options: ["610-yil aprelda", "637-yil aprelda", "661-yil aprelda", "732-yil aprelda"],
+        correct: 1, // B
+        exp: "Hijriy yil taqvimi 637-yil aprelda joriy etilgan."
+      },
+      {
+        q: "3. Qur'oni karim matni to‘planib, bir butun kitob holiga keltirilishi qaysi xalifa davrida amalga oshirilgan?",
+        options: ["Abu Bakr davrida", "Umar davrida", "Usmon davrida", "Ali davrida"],
+        correct: 2, // C
+        exp: "Qur'oni karim Usmon davrida kitob holiga keltirilgan."
+      },
+      {
+        q: "4. Xulafoi roshidinlarning so‘nggi vakili kim edi?",
+        options: ["Muoviya I", "Horun ar-Rashid", "Abu Bakr", "Ali ibn Abu Tolib"],
+        correct: 3, // D
+        exp: "Ali ibn Abu Tolib xulafoi roshidinlarning so‘nggi vakili edi."
+      },
+      {
+        q: "5. 661-yilda hokimiyatni egallab, Umaviylar sulolasiga asos solgan shaxs kim?",
+        options: ["Muoviya I", "Abu Bakr", "Umar", "Usmon"],
+        correct: 0, // A
+        exp: "Muoviya I Umaviylar sulolasiga asos solgan."
+      },
+      {
+        q: "6. Umaviylar davrida xalifalikning poytaxti qaysi shahar bo‘lgan?",
+        options: ["Bag‘dod", "Damashq", "Makka", "Madina"],
+        correct: 1, // B
+        exp: "Umaviylar davrida poytaxt Damashq shahri bo‘lgan."
+      },
+      {
+        q: "7. Arablarning g‘arbga siljishi Puate jangida qachon to‘xtatilgan?",
+        options: ["661-yilda", "711-yilda", "732-yilda", "1258-yilda"],
+        correct: 2, // C
+        exp: "Arablarning g‘arbga siljishi 732-yilda Puate jangida to‘xtatilgan."
+      },
+      {
+        q: "8. Abbosiylar davrida xalifalikning qarorgohi ko‘chirilgan shahar qaysi?",
+        options: ["Damashq", "Qurdoba", "Makkai mukarrama", "Bag‘dod"],
+        correct: 3, // D
+        exp: "Abbosiylar qarorgohi Bag‘dod shahriga ko‘chirilgan."
+      },
+      {
+        q: "9. Abbosiylar sulolasining eng mashhur xalifasi kim edi?",
+        options: ["Horun ar-Rashid (786–809)", "Muoviya I", "Abu Bakr", "Umar"],
+        correct: 0, // A
+        exp: "Horun ar-Rashid Abbosiylarning eng mashhur xalifasi edi."
+      },
+      {
+        q: "10. Xalifalikdan ilk mustaqil amirlik qayerda va qachon ajralib chiqqan?",
+        options: ["Movarounnahrda 865-yilda", "Ispaniyada 756-yilda", "Misrda 909-yilda", "Xurosonda 821-yilda"],
+        correct: 1, // B
+        exp: "Xalifalikdan ilk mustaqil amirlik Ispaniyada 756-yilda ajralib chiqqan."
+      },
+      {
+        q: "11. Saljuqiy turklar Bag‘dodni qachon egallaganlar?",
+        options: ["732-yilda", "1176-yilda", "1055-yilda", "1258-yilda"],
+        correct: 2, // C
+        exp: "Saljuqiy turklar Bag‘dodni 1055-yilda egallaganlar."
+      },
+      {
+        q: "12. Arab xalifaligiga barham bergan mo‘g‘ul sarkardasi kim edi?",
+        options: ["Chingizxon", "Temur", "Botuxon", "Huloku"],
+        correct: 3, // D
+        exp: "Mo‘g‘ul xoni Huloku 1258-yilda xalifalikka barham bergan."
+      },
+      {
+        q: "13. Choryorlar so‘zi forscha qanday ma'noni bildiradi?",
+        options: ["«To‘rt do‘st»", "«To‘rt hukmdor»", "«To‘rt sarkarda»", "«To‘rt vazir»"],
+        correct: 0, // A
+        exp: "Choryorlar — forscha «to‘rt do‘st» demakdir."
+      },
+      {
+        q: "14. Xalifa Umar ibn Xattob qaysi yillarda hukmronlik qilgan?",
+        options: ["632–634-yillarda", "634–644-yillarda", "644–656-yillarda", "656–661-yillarda"],
+        correct: 1, // B
+        exp: "Umar ibn Xattob 634–644-yillarda hukmronlik qilgan."
+      },
+      {
+        q: "15. Xalifa Usmon qaysi yillarda hukmronlik qilgan?",
+        options: ["634–644-yillarda", "656–661-yillarda", "644–656-yillarda", "786–809-yillarda"],
+        correct: 2, // C
+        exp: "Usmon 644–656-yillarda hukmronlik qilgan."
+      },
+      {
+        q: "16. Xalifa Ali ibn Abu Tolib qaysi yillarda hukmronlik qilgan?",
+        options: ["632–634-yillarda", "634–644-yillarda", "644–656-yillarda", "656–661-yillarda"],
+        correct: 3, // D
+        exp: "Ali ibn Abu Tolib 656–661-yillarda hukmronlik qilgan."
+      },
+      {
+        q: "17. Xalifa Umar davri islom tarixida qanday nom bilan ta'riflangan?",
+        options: ["«Oltin asr»", "«Yuksalish davri»", "«Quyoshli davr»", "«Buyuk davr»"],
+        correct: 0, // A
+        exp: "Umar davri islomda «oltin asr» deb ta'riflangan."
+      },
+      {
+        q: "18. Ispaniyadagi mustaqil amirlik markazi X asrdan boshlab qanday atalgan?",
+        options: ["Damashq", "Qurdoba (Kordova)", "Bag‘dod", "Seviliya"],
+        correct: 1, // B
+        exp: "Ispaniyadagi markaz Qurdoba (Kordova) deb atalgan."
+      },
+      {
+        q: "19. Misr, Eron, Movarounnahr va Xuroson qachon mustaqillikka erishgan?",
+        options: ["VII asrda", "VIII asrda", "IX asrda", "X asrda"],
+        correct: 2, // C
+        exp: "Ushbu hududlar IX asrda mustaqillikka erishgan."
+      },
+      {
+        q: "20. Xalifalikda musulmon bo‘lmaganlar uchun qanday holat mavjud edi?",
+        options: ["Faqat harbiy xizmat o‘tashgan", "Davlatni boshqarishgan", "Umuman soliq to‘lashmagan", "Ko‘proq soliq to‘lashgan"],
+        correct: 3, // D
+        exp: "Musulmon bo‘lmaganlar ko‘proq soliq to‘lashgan."
+      },
+      {
+        q: "21. Abbosiylar sulolasi kimning avlodlariga tegishli edi?",
+        options: ["Muhammad (s.a.v.) ning amakisi Abbosning", "Abu Bakrning", "Umar ibn Xattobning", "Ali ibn Abu Tolibning"],
+        correct: 0, // A
+        exp: "Abbosiylar Abbos avlodlari edi."
+      },
+      {
+        q: "22. Arab xalifaligi davlatining tashkil topishi qaysi davrda yakunlangan?",
+        options: ["V–VI asrlarda", "VII–VIII asrlarda", "IX–X asrlarda", "XI–XII asrlarda"],
+        correct: 1, // B
+        exp: "Arab xalifaligi tashkil topishi VII–VIII asrlarda yakunlangan."
+      },
+      {
+        q: "23. Xalifa Umar davrida mamlakatni boshqarish uchun nima tashkil etilgan?",
+        options: ["Parlament", "Senat", "Maslahat kengashi", "Vazirlar mahkamasi"],
+        correct: 2, // C
+        exp: "Umar davrida Maslahat kengashi tashkil etilgan."
+      },
+      {
+        q: "24. Arablar Pyiney yarimorolidagi Vestgot qirolligini qaysi yillarda bo‘ysundirganlar?",
+        options: ["632–634-yillarda", "656–661-yillarda", "786–809-yillarda", "711–714-yillarda"],
+        correct: 3, // D
+        exp: "Vestgot qirolligi 711–714-yillarda bo‘ysundirilgan."
+      },
+      {
+        q: "25. Xalifa Usmon davrida islom dini tarqalishi qaysi daryo sohillariga yetib borgan?",
+        options: ["Amudaryo sohillariga", "Dunay daryosiga", "Nil daryosiga", "Tigris daryosiga"],
+        correct: 0, // A
+        exp: "Usmon davrida Amudaryo sohillariga chiqilgan."
+      },
+      {
+        q: "26. Xalifa Ali ibn Abu Tolib qachon vafot etgan (o‘ldirilgan)?",
+        options: ["634-yilda", "661-yilda", "756-yilda", "809-yilda"],
+        correct: 1, // B
+        exp: "Xalifa Ali 661-yilda vafot etgan."
+      },
+      {
+        q: "27. Umaviylar davrida davlat tili etib qaysi til e'lon qilingan?",
+        options: ["Fors tili", "Yunon tili", "Arab tili", "Lotin tili"],
+        correct: 2, // C
+        exp: "Umaviylar davrida arab tili davlat tili qilingan."
+      },
+      {
+        q: "28. Saljuqiy turklar Bag‘dodni egallagach, xalifani nima qilganlar?",
+        options: ["O‘ldirishgan", "Makkaga haydashgan", "Mamlakatdan chiqarib yuborishgan", "Dunyoviy vazifalaridan chetlatganlar"],
+        correct: 3, // D
+        exp: "Saljuqiylar xalifani dunyoviy vazifalaridan chetlatganlar."
+      },
+      {
+        q: "29. Horun ar-Rashid qaysi yillarda hukmronlik qilgan?",
+        options: ["786–809-yillarda", "634–644-yillarda", "644–656-yillarda", "1055–1258-yillarda"],
+        correct: 0, // A
+        exp: "Horun ar-Rashid 786–809-yillarda hukmronlik qilgan."
+      },
+      {
+        q: "30. Xalifalik hududlarida nimalar yuksak darajada rivojlangan?",
+        options: ["Faqat chorvachilik", "Ilm-fan, adabiyot va san'at", "Faqat dengizchilik", "Faqat tog‘-kon sanoati"],
+        correct: 1, // B
+        exp: "Xalifalik hududlarida ilm-fan, adabiyot va san'at yuksak rivojlangan."
+      },
+      {
+        q: "31. Xalifa Abu Bakr qaysi yillarda xalifalik qilgan?",
+        options: ["634–644-yillarda", "656–661-yillarda", "632–634-yillarda", "644–656-yillarda"],
+        correct: 2, // C
+        exp: "Abu Bakr 632–634-yillarda xalifalik qilgan."
+      },
+      {
+        q: "32. Xalifa Umar davrida harbiylarning maoshini to‘lash uchun nima joriy etilgan?",
+        options: ["Yangi oltin tangalar", "Majburiy soliqlar", "Maxsus yer taqsimoti", "Devon yuritish va soliq tizimi"],
+        correct: 3, // D
+        exp: "Umar davrida devon yuritish va soliq tizimi joriy etilgan."
+      },
+      {
+        q: "33. Xalifa Ali davrida uning raqiblari qanday nom bilan atalgan?",
+        options: ["Xorijiy (xavorijlar)", "Ansorlar", "Muhojirlar", "Umaviylar"],
+        correct: 0, // A
+        exp: "Alining raqiblari xorijiy (xavorijlar) deb atalgan."
+      },
+      {
+        q: "34. Xalifa Usmon qaysi yillarda hukmronlik qilgan?",
+        options: ["632–634-yillarda", "644–656-yillarda", "634–644-yillarda", "656–661-yillarda"],
+        correct: 1, // B
+        exp: "Usmon 644–656-yillarda hukmronlik qilgan."
+      },
+      {
+        q: "35. Arab xalifaligiga 1258-yilda qaysi shahar egallangandan so‘ng barham berilgan?",
+        options: ["Damashq", "Qurdoba", "Bag‘dod", "Makka"],
+        correct: 2, // C
+        exp: "Bag‘dod egallangandan so‘ng xalifalikka barham berilgan."
+      },
+      {
+        q: "36. Jabal-at-Tariq boshchiligidagi qo‘shin qaysi yarimorolni bo‘ysundirgan?",
+        options: ["Bolqon yarimorolini", "Kichik Osiyoni", "Arabiston yarimorolini", "Pyiney yarimorolini"],
+        correct: 3, // D
+        exp: "Pyiney yarimorolidagi Vestgot qirolligi bo‘ysundirilgan."
+      },
+      {
+        q: "37. Xulafoi roshidinlar xalifaligi davrida davlat rahbari qanday nomlangan?",
+        options: ["Xalifa («o‘rinbosar»)", "Podsho", "Sulton", "Amir"],
+        correct: 0, // A
+        exp: "Davlat rahbari xalifa («o‘rinbosar») deb atalgan."
+      },
+      {
+        q: "38. Abbosiylar davrida musulmon bo‘lmaganlar haqida qanday holat qayd etilgan?",
+        options: ["Mamlakatdan haydalgan", "Ko‘pchiligi islomni qabul qilib, arab tilini o‘rgangan", "Barcha huquqlardan mahrum bo‘lgan", "Faqat harbiy bo‘lgan"],
+        correct: 1, // B
+        exp: "Ko‘pchiligi islomni qabul qilib, arab tilini o‘rgangan."
+      },
+      {
+        q: "39. Xalifalikda davlat xazinasi va davlat arxivi qaysi sulola davrida tashkil etilgan?",
+        options: ["Abbosiylar davrida", "Xulafoi roshidinlar davrida", "Saljuqiylar davrida", "Umaviylar davrida"],
+        correct: 3, // D
+        exp: "Umaviylar davrida xazina va davlat arxivi tashkil etilgan."
+      },
+      {
+        q: "40. 756-yilda xalifalikdan ajralib chiqqan ilk mustaqil amirlik qayerda joylashgan edi?",
+        options: ["Ispaniyada", "Misrda", "Xurosonda", "Movarounnahrda"],
+        correct: 0, // A
+        exp: "Ilk mustaqil amirlik Ispaniyada joylashgan edi."
+      }
+    ];
+
+    let tIdx = 0, score = 0;
+
+    function loadTestQuestion() {
+      if (tIdx >= testQuestions.length) return;
+      const q = testQuestions[tIdx];
+      const counter = document.getElementById('q-counter');
+      const progress = document.getElementById('q-progress');
+      const qTitle = document.getElementById('q-title');
+      const optBox = document.getElementById('q-options');
+      const expBox = document.getElementById('q-explanation');
+      const stickyBar = document.getElementById('sticky-bar');
+
+      if(counter) counter.innerText = `${tIdx + 1} / ${testQuestions.length}`;
+      if(progress) progress.style.width = `${((tIdx) / testQuestions.length) * 100}%`;
+      if(qTitle) qTitle.innerText = q.q;
+
+      if(!optBox) return;
+      optBox.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectOpt(idx);
+        optBox.appendChild(btn);
+      });
+
+      if(expBox) expBox.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+    }
+
+    function selectOpt(selectedIdx) {
+      const q = testQuestions[tIdx];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.onclick = null;
+        if(idx === q.correct) btn.classList.add('correct');
+        else if(idx === selectedIdx) btn.classList.add('incorrect');
+      });
+
+      if(selectedIdx === q.correct) {
+        score++;
+      }
+
+      const exp = document.getElementById('q-explanation');
+      if(exp) {
+        exp.innerText = "💡 Izoh: " + q.exp;
+        exp.style.display = 'block';
+      }
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'flex';
+    }
+
+    function nextTestQuestion() {
+      tIdx++;
+      if (tIdx < testQuestions.length) {
+        loadTestQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const quizBody = document.getElementById('quiz-body');
+      const stickyBar = document.getElementById('sticky-bar');
+      const quizResult = document.getElementById('quiz-result');
+      const scoreElem = document.getElementById('q-score');
+      const fb = document.getElementById('q-feedback');
+
+      if(quizBody) quizBody.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+      if(quizResult) quizResult.style.display = 'flex';
+      if(scoreElem) scoreElem.innerText = `${score}/${testQuestions.length}`;
+      
+      if(fb) {
+        if(score >= 36) fb.innerText = "Ajoyib natija! Abituriyent uchun mukammal bilim 🌟";
+        else if(score >= 28) fb.innerText = "Yaxshi natija, xatolar ustida yana bir bor ishlab takrorlang 👍";
+        else fb.innerText = "Mavzuni matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      tIdx = 0; score = 0;
+      const quizBody = document.getElementById('quiz-body');
+      const quizResult = document.getElementById('quiz-result');
+      if(quizBody) quizBody.style.display = 'block';
+      if(quizResult) quizResult.style.display = 'none';
+      loadTestQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize all sections securely on load
+    initMatch();
+    loadFlashcard();
+    loadWrittenQuestion();
+    loadTestQuestion();
+  </script>
+</body>
+</html>

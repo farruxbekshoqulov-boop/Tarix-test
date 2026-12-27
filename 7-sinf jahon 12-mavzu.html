@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>O'rta asrlar Hindistoni tarixi</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #b45309;
+      --accent: #0284c7;
+      --gold: #f59e0b;
+      --card-bg: #fffbf0;
+      --text: #291104;
+      --text-muted: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: radial-gradient(circle at top, #3b1d0e 0%, #110904 70%, #050201 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 10px 10px 100px 10px;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border: 4px solid #b45309;
+      border-image: linear-gradient(to bottom, #f59e0b, #78350f, #f59e0b) 1;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(245, 158, 11, 0.15);
+      position: relative;
+    }
+
+    .palace-header {
+      text-align: center;
+      background: linear-gradient(135deg, #78350f, #b45309);
+      color: #fef3c7;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 15px rgba(120, 53, 15, 0.4);
+    }
+
+    .palace-header h1 {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+
+    .palace-header p {
+      font-size: 13px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fde68a;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 10px 2px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #78350f;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(133, 77, 14, 0.35);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active { display: flex; }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-badge {
+      background: rgba(180, 83, 9, 0.15);
+      color: #854d0e;
+      border: 1px solid rgba(180, 83, 9, 0.4);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+      border: 1px solid #f59e0b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #b45309);
+      transition: width 0.3s ease;
+    }
+
+    /* MATCH GAME */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      background: #ffffff;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: #291104;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+      line-height: 1.35;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .match-btn.selected {
+      border-color: #854d0e;
+      background: #fef08a;
+      transform: scale(0.97);
+    }
+
+    .match-btn.matched {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s;
+    }
+
+    .match-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* FLASHCARD */
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+      border: 2px dashed #b45309;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 4px 0;
+      text-align: center;
+      min-height: 200px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .fc-q { font-size: 16px; font-weight: 800; line-height: 1.45; color: #291104; }
+    .fc-a {
+      font-size: 15px; font-weight: 700; color: #065f46;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7;
+      border-radius: 12px; padding: 14px; margin-top: 14px; line-height: 1.45; display: none;
+    }
+
+    /* WRITTEN EXAM */
+    .written-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .written-q {
+      font-size: 16px;
+      font-weight: 800;
+      color: #291104;
+      line-height: 1.45;
+    }
+
+    .written-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      background: #fffbf0;
+      color: #291104;
+      font-weight: 600;
+    }
+
+    .written-input:focus {
+      border-color: #b45309;
+      background: #fff;
+    }
+
+    .written-feedback {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .written-feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .written-feedback.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+    }
+
+    /* TEST */
+    .q-title { font-size: 16px; font-weight: 800; text-align: left; color: #291104; line-height: 1.45; margin-bottom: 8px; }
+    .options-grid { display: flex; flex-direction: column; gap: 10px; }
+    
+    .opt-btn {
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #291104;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .opt-btn.correct { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; font-weight: 700; }
+    .opt-btn.incorrect { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+    
+    .exp-box {
+      background: #fef3c7;
+      border-left: 4px solid #b45309;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.45;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(180, 83, 9, 0.4);
+      margin-top: 6px;
+    }
+
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fffbf0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid #b45309;
+      padding: 10px 16px 14px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .sticky-bottom-bar button {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .finish-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 0;
+    }
+
+    .finish-badge {
+      width: 75px; height: 75px; border-radius: 50%;
+      background: #fef3c7; border: 3px solid #b45309;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; color: #854d0e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+
+    <div class="palace-header">
+      <h1>O'rta asrlar Hindistoni tarixi</h1>
+      <p>7-sinf Jahon tarixi (O'rta asrlar)</p>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tab-btn-match" onclick="switchTab('match')">🧩 Moslash</button>
+      <button class="tab-btn" id="tab-btn-cards" onclick="switchTab('cards')">🧠 Savol (40)</button>
+      <button class="tab-btn" id="tab-btn-written" onclick="switchTab('written')">✍️ Yozma (15)</button>
+      <button class="tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">📝 Test (40)</button>
+    </div>
+
+    <!-- 1. MOSLASH BO'LIMI -->
+    <div id="tab-match" class="tab-content active">
+      <div id="match-play-box">
+        <div class="header-bar">
+          <span class="topic-badge" id="match-stage-badge">Bosqich: 1 / 5</span>
+          <span id="match-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">Qoldi: 4 ta juftlik</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="match-progress"></div></div>
+        
+        <div class="match-grid">
+          <div class="match-column" id="match-col-left"></div>
+          <div class="match-column" id="match-col-right"></div>
+        </div>
+      </div>
+
+      <div id="match-finish-box" class="finish-state">
+        <div style="font-size: 45px;">📜</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha bosqichlar yakunlandi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Hindiston tarixi bo'yicha atama va voqealarni mukammal mosladingiz. Endi Savol-javob yoki Yozma qismga o'ting!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('cards')">🧠 Savol-javob qismiga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch()">Qaytadan moslash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SAVOL-JAVOB TRENNAYOR (40 TA) -->
+    <div id="tab-cards" class="tab-content">
+      <div id="fc-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">Hindiston Trenajyor</span>
+          <span id="fc-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
+
+        <div class="flashcard-area">
+          <div class="fc-q" id="fc-question">Yuklanmoqda...</div>
+          <div class="fc-a" id="fc-answer"></div>
+        </div>
+
+        <div>
+          <button class="action-btn" id="fc-toggle-btn" onclick="toggleAnswer()">👁 Javobni ko'rish</button>
+          <button class="action-btn" id="fc-next-btn" style="display:none;" onclick="nextFlashcard()">Keyingi savol ➔</button>
+        </div>
+      </div>
+
+      <div id="fc-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏰</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha savollar tugadi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Mavzuni to‘liq o‘rganib chiqdingiz. Endi yozma imtihon yoki test topshiring!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('written')">✍️ Yozma imtihonga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="restartCards()">Qaytadan takrorlash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. YOZMA JAVOB QISMI (15 TA) -->
+    <div id="tab-written" class="tab-content">
+      <div id="written-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">Yozma Imtihon (Atama va Sanalar)</span>
+          <span id="written-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 15</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="written-progress"></div></div>
+
+        <div class="written-area">
+          <div class="written-q" id="written-question">Yuklanmoqda...</div>
+          <input type="text" id="written-user-answer" class="written-input" placeholder="Javobingizni shu yerga yozing..." autocomplete="off">
+          <div class="written-feedback" id="written-feedback"></div>
+        </div>
+
+        <button class="action-btn" id="written-submit-btn" onclick="checkWrittenAnswer()">Javobni tekshirish 🔍</button>
+        <button class="action-btn" id="written-next-btn" style="display:none;" onclick="nextWrittenQuestion()">Keyingi savol ➔</button>
+      </div>
+
+      <div id="written-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏆</div>
+        <div class="finish-badge" id="written-score">0/15</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Yozma sinov yakunlandi!</h2>
+        <p id="written-feedback-final" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartWritten()">Qaytadan yozma ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="switchTab('quiz')">📝 Test sinoviga o'tish ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEST SINOVI (40 TA) -->
+    <div id="tab-quiz" class="tab-content">
+      <div id="quiz-body">
+        <div class="header-bar">
+          <span class="topic-badge">Hindiston Test Tahlili</span>
+          <span id="q-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+
+        <div class="q-title" id="q-title">Yuklanmoqda...</div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="exp-box" id="q-explanation"></div>
+      </div>
+
+      <div id="quiz-result" class="finish-state">
+        <div style="font-size: 45px;">🌟</div>
+        <div class="finish-badge" id="q-score">0/40</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Test Sinovi Yakunlandi!</h2>
+        <p id="q-feedback" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartTest()">Qaytadan ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch(); switchTab('match');">🧩 Boshidan boshlash</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sticky-bottom-bar" id="sticky-bar" style="display: none;">
+    <button class="action-btn" id="q-next-btn" onclick="nextTestQuestion()">Keyingi savol ➔</button>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+      
+      const targetBtn = document.getElementById(`tab-btn-${tab}`);
+      const targetTab = document.getElementById(`tab-${tab}`);
+      if(targetBtn) targetBtn.classList.add('active');
+      if(targetTab) targetTab.classList.add('active');
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 1. MOSLASHTIRISH O'YINI (matchStages)
+    // ==========================================
+    const matchStages = [
+      [
+        { id: 1, left: "Chandragupta (320–340)", right: "Guptalar sulolasiga asos solgan va feodal tuzumni shakllantirgan roja" },
+        { id: 2, left: "Xarsha (606–647)", right: "Kanudja rojasi, Udjayini shahrini madaniyat markaziga aylantirgan hukmdor" },
+        { id: 3, left: "Brahmanlar", right: "Donishmandlar, kohinlar, o'qituvchilar va shifokorlar (Brahmaning og'zidan)" },
+        { id: 4, left: "Kshatriylar", right: "Jangchilar, harbiylar va yirik yer egalari tabaqasi (Brahmaning qo'llaridan)" }
+      ],
+      [
+        { id: 5, left: "Vayshiylar", right: "Savdogarlar, dehqonlar va chorvadorlar – erkin jamoa (Brahmaning qovurg'asidan)" },
+        { id: 6, left: "Shudralar", right: "Xizmatkorlar, ko'nchilar, to'quvchilar va kulollar (Brahmaning tovonidan)" },
+        { id: 7, left: "Chandallar", right: "Kastalardan tashqaridagi 'hazar qilinganlar', alohida kiyim kiygan toifa" },
+        { id: 8, left: "Rajputlar", right: "'Podsholar o'g'illari' – eftaliylar va gujarotlar avlodidan bo'lgan ritsarlar" }
+      ],
+      [
+        { id: 9, left: "Grass", right: "Rajputlarga harbiy xizmat majburiyati evaziga berilgan yer ('qultum/bo'lak')" },
+        { id: 10, left: "Patta", right: "Amaldorlarga ma'lum xizmat muddatiga berilgan yorliqqa olingan yer" },
+        { id: 11, left: "Mahmud G'aznaviy", right: "XI asr boshlarida Hindiston shimoliga 17 marta harbiy yurish qilgan hukmdor" },
+        { id: 12, left: "Dehli sultonligi", right: "XIII asr boshlarida Hindiston shimolida musulmonlar tomonidan tuzilgan sultonlik" }
+      ],
+      [
+        { id: 13, left: "Ajanta ibodatxonasi", right: "Qoyalarga o'yib ishlangan 29 ta xonadan iborat buddaviylik ibodatxonasi" },
+        { id: 14, left: "Qutb Minor", right: "Dehli sultonligida barpo etilgan balandligi 70 metrlik muhtasham minora" },
+        { id: 15, left: "Kalidasa", right: "Sanskrit tilida asarlar yaratgan o'rta asrlar hind dramaturgi va shoiri" },
+        { id: 16, left: "Sanskrit", right: "'Mahabharata' va 'Ramayana' dostonlari yozilgan qadimgi hind adabiy tili" }
+      ],
+      [
+        { id: 17, left: "Eftaliylar", right: "VI asrda Guptalar imperiyasini parchalab yuborgan ko'chmanchi qabilalar" },
+        { id: 18, left: "Udjayini", right: "Xarsha imperiyasining madaniy va ilmiy markazga aylantirilgan poytaxti" },
+        { id: 19, left: "Sari", right: "Hind ayollarining tanasini yopib turuvchi uzun matoli an'anaviy o'rama kiyimi" },
+        { id: 20, left: "Shaxmat", right: "Hindistonda ixtiro qilingan va 'qo'shinlarning to'rt turi' deb atalgan o'yin" }
+      ]
+    ];
+
+    let currentMatchStage = 0;
+    let selectedMatchBtn = null;
+    let matchesRemaining = 4;
+
+    function initMatch() {
+      currentMatchStage = 0;
+      const playBox = document.getElementById('match-play-box');
+      const finishBox = document.getElementById('match-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadMatchStage();
+    }
+
+    function loadMatchStage() {
+      if (currentMatchStage >= matchStages.length) return;
+      const pool = matchStages[currentMatchStage];
+      matchesRemaining = pool.length;
+      
+      const badge = document.getElementById('match-stage-badge');
+      const counter = document.getElementById('match-counter');
+      const progress = document.getElementById('match-progress');
+      
+      if(badge) badge.innerText = `Bosqich: ${currentMatchStage + 1} / ${matchStages.length}`;
+      if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+      if(progress) progress.style.width = `${((currentMatchStage) / matchStages.length) * 100}%`;
+      
+      let leftCards = pool.map(p => ({ id: p.id, text: p.left }));
+      let rightCards = pool.map(p => ({ id: p.id, text: p.right }));
+
+      leftCards.sort(() => 0.5 - Math.random());
+      rightCards.sort(() => 0.5 - Math.random());
+
+      const colLeft = document.getElementById('match-col-left');
+      const colRight = document.getElementById('match-col-right');
+      if(!colLeft || !colRight) return;
+
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      leftCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colLeft.appendChild(btn);
+      });
+
+      rightCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colRight.appendChild(btn);
+      });
+    }
+
+    function onMatchClick(btn) {
+      if (btn.classList.contains('matched') || btn === selectedMatchBtn) return;
+
+      if (!selectedMatchBtn) {
+        selectedMatchBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        if (selectedMatchBtn.dataset.id === btn.dataset.id) {
+          btn.classList.add('matched');
+          selectedMatchBtn.classList.add('matched');
+          selectedMatchBtn.classList.remove('selected');
+          selectedMatchBtn = null;
+          matchesRemaining--;
+          const counter = document.getElementById('match-counter');
+          if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+
+          if (matchesRemaining === 0) {
+            currentMatchStage++;
+            setTimeout(() => {
+              if (currentMatchStage < matchStages.length) {
+                loadMatchStage();
+              } else {
+                const prog = document.getElementById('match-progress');
+                const playBox = document.getElementById('match-play-box');
+                const finishBox = document.getElementById('match-finish-box');
+                if(prog) prog.style.width = '100%';
+                if(playBox) playBox.style.display = 'none';
+                if(finishBox) finishBox.style.display = 'flex';
+              }
+            }, 500);
+          }
+        } else {
+          btn.classList.add('wrong');
+          selectedMatchBtn.classList.add('wrong');
+          
+          setTimeout(() => {
+            btn.classList.remove('wrong', 'selected');
+            if (selectedMatchBtn) selectedMatchBtn.classList.remove('wrong', 'selected');
+            selectedMatchBtn = null;
+          }, 400);
+        }
+      }
+    }
+
+    // ==========================================
+    // 2. SAVOL-JAVOB TRENAYORI (flashcards)
+    // ==========================================
+    const flashcards = [
+      { q: "1. Guptalar sulolasiga kim va qaysi yillarda asos solgan?", a: "Guptalar sulolasiga hind rojalaridan biri Chandragupta (320–340-yillar) asos solgan." },
+      { q: "2. Guptalar imperiyasi IV–V asrlarda qaysi hududlargacha kengaygan?", a: "Guptalar imperiyasi IV–V asrlarda Arabiston dengizigacha bo'lgan hududlarni birlashtirgan." },
+      { q: "3. Guptalar imperiyasining VI asrda parchalanib ketishiga nima sabab bo'lgan?", a: "Imperiya shimoli-g'arbdan kelgan ko'chmanchi eftaliylar hujumlari natijasida parchalanib ketgan." },
+      { q: "4. Xarsha imperiyasiga qachon va kim tomonidan asos solingan?", a: "VII asr boshlarida (606-yilda) Kanudja rojasi Xarsha (606–647) tomonidan asos solingan." },
+      { q: "5. Xarsha imperiyasining poytaxti qaysi shahar bo'lgan va u nima bilan mashhur edi?", a: "Poytaxti Udjayini shahri bo'lib, Xarsha u yerda rassom va shoirlarni to'plab, shaharni madaniyat markaziga aylantirgan." },
+      { q: "6. Xarsha qaysi dinni qabul qilgan va ibodatxonalar uchun nima ajratgan?", a: "Xarsha buddaviylik dinini qabul qilgan hamda ibodatxonalar qurish uchun katta ishchi kuchi va mablag' ajratgan." },
+      { q: "7. Xarsha imperiyasida nechta vassal roja bo'lgan?", a: "Xarsha imperiyasida 40 ga yaqin vassal rojalar bo'lgan." },
+      { q: "8. VII asrda Hindistonda bo'lgan xitoylik sayyoh-tarixchi kim edi?", a: "Xitoylik tarixchi Syuan Szyan bo'lib, u Hindistonda 70 ga yaqin katta-kichik knyazliklar borligini yozgan." },
+      { q: "9. Hindiston jamiyatida kastalarga ajratish tartibi nimalarga asoslangan?", a: "Kishilar me'rosiy kasb-kor, etnik va diniy mansublik hamda urf-odatlar xilma-xilligi asosida bo'lingan." },
+      { q: "10. Brahmanlar tabaqasiga kimlar kirgan va ular Brahmaning qaysi a'zosidan yaratilgan deb hisoblangan?", a: "Brahmanlar – kohinlar, amaldorlar, o'qituvchilar va shifokorlar bo'lib, Brahmaning og'zidan chiqqan deb hisoblangan." },
+      { q: "11. Kshatriylar tabaqasini kimlar tashkil etgan va u qaysi a'zodan yaratilgan deb ishonilgan?", a: "Kshatriylar – jangchilar, harbiylar va yirik yer egalari bo'lib, Brahmaning qo'llaridan yaratilgan deb hisoblangan." },
+      { q: "12. Vayshiylar tabaqasiga kimlar mansub bo'lgan?", a: "Vayshiylar – erkin jamoa a'zolari: savdogarlar, dehqonlar va chorvadorlar bo'lib, Brahmaning qovurg'asidan yaratilgan." },
+      { q: "13. Shudralar tabaqasiga kimlar kiritilgan?", a: "Shudralar – xizmatkorlar, ko'nchilar, to'quvchilar, cho'ponlar, kulollar va qullar bo'lib, Brahmaning tovonidan yaratilgan." },
+      { q: "14. Chandallar kimlar bo'lgan va ularning hayotida qanday cheklovlar bo'lgan?", a: "Chandallar – 'hazar qilinganlar' bo'lib, kastalarga kirmagan, alohida kiyim kiygan va boshqa kastalardan ajratilgan." },
+      { q: "15. Rajputlar kimlarning avlodlari hisoblangan?", a: "Rajputlar ('podsholar o'g'illari') – O'rta Osiyodan kelgan eftaliylar hamda mahalliy zodagon gujarotlarning avlodlari bo'lishgan." },
+      { q: "16. Rajputlar qaysi hududda yashagan va ularning asosiy mashg'uloti nima bo'lgan?", a: "Rajputlar aksar Rajputanda (hozirgi Rojaston) yashagan va faqat ov hamda harbiy ish bilan shug'ullangan." },
+      { q: "17. Rajput ritsarlarining harbiy or-nomus qoidalari nimani talab etgan?", a: "Or-nomus qoidalari rajputdan o'z sardoriga sadoqatli, jasur, saxiy va axloqli bo'lishni talab etgan." },
+      { q: "18. Hindistonda in'om etilgan 'grass' yer mulki nima bo'lgan?", a: "'Grass' ('qultum' yoki 'bo'lak') – rajputga harbiy xizmat majburiyati evaziga berilgan yer bo'lgan." },
+      { q: "19. 'Patta' yeri nimani anglatgan?", a: "'Patta' – amaldorlarga ma'lum xizmat muddatiga berilgan yorliqqa olingan yer mulki bo'lgan." },
+      { q: "20. Mahmud G'aznaviy Hindistonga qachon va necha marta harbiy yurish qilgan?", a: "Mahmud G'aznaviy XI asrning boshlarida Hindistonning shimoliga 17 marta harbiy yurish uyushtirgan." },
+      { q: "21. Dehli sultonligi qachon va qayerda tuzilgan?", a: "Dehli sultonligi XIII asr boshlarida Hindistonning shimolida musulmonlar tomonidan tuzilgan." },
+      { q: "22. Hindlar matematika sohasida qanday buyuk kashfiyot qilishgan?", a: "Hindlar hisobning o'nlik tizimini (hozirgi arab raqamlari) va nol tushunchasini yaratganlar." },
+      { q: "23. Shaxmat o'yini qadimda Hindistonda qanday atalgan?", a: "Shaxmat o'yini qadimda 'qo'shinlarning to'rt turi' deb atalgan." },
+      { q: "24. Sanskrit tili qanday dil bo'lgan?", a: "Sanskrit – qadimgi va o'rta asrlarda Hindistonda yaratilgan yangi adabiy til bo'lgan." },
+      { q: "25. Sanskrit tilida yozilgan qaysi mashhur dostonlar bizgacha yetib kelgan?", a: "'Mahabharata' va 'Ramayana' dostonlari sanskrit tilida yozilgan." },
+      { q: "26. O'rta asrlar Hindistonining buyuk dramaturgi va shoiri kim edi?", a: "Buyuk dramaturg Kalidasa bo'lib, uning pyesalari ko'plab dunyo tillariga tarjima qilingan." },
+      { q: "27. Ajanta buddaviylik ibodatxonasi necha yil davomida va nechta xonadan iborat qilib qurilgan?", a: "Ajanta ibodatxonasi 9 asr (mil. avv. II – milodiy VII asr) davomida qoyalarga o'yib ishlangan 29 ta xonadan iborat bo'lgan." },
+      { q: "28. Dehli sultonligida barpo etilgan mashhur minora nomi nima va uning balandligi qancha?", a: "U mashhur Qutb Minor minorasi bo'lib, balandligi 70 metrni tashkil etadi." },
+      { q: "29. Hind ayollarining an'anaviy kiyimi qanday atalgan?", a: "Ayollar tanasini yopib turuvchi bir necha metr uzunlikdagi matodan o'rama kiyim – 'sari' kiyishgan." },
+      { q: "30. Hindlar nima uchun mol go'shti va spirtli ichimliklarni iste'mol qilishmagan?", a: "Chunki sigir muqaddas hayvon hisoblangan, din taqiqlagani sababli mol go'shti va spirtli ichimliklar iste'mol qilinmagan." },
+      { q: "31. Dehli sultonligi saroyida braxmanlar qanday vazifalarni bajarganlar?", a: "Braxman-astrologlar xayrli kunlarni bashorat qilgan, braxman-tabiblar esa kasallarni davolagan." },
+      { q: "32. Hind raqs san'atining o'ziga xosligi nimada bo'lgan?", a: "Hind raqsida har bir tana harakati va imo-ishora (ayniqsa barmoqlar) orqali afsonalar, ilohlar va muhabbat hikoya qilingan." },
+      { q: "33. Guptalar imperiyasi davrida ibodatxonalarga yer ajratish qanday bo'lgan?", a: "Manbalarda rojalardan biri ibodatxonalarga 1400 ta qishloqni yer-mulk qilib in'om etgani yozilgan." },
+      { q: "34. Hindistonda qulchilik feodalizm davrida qanday ko'rinishda saqlangan?", a: "Qullar asosan uy xizmatkorlari bo'lgan, lekin hinduiylik aqidalariga ko'ra dehqonchilikda ham foydalanishga ruxsat berilgan." },
+      { q: "35. Xo'jayin o'z quliga nisbatan qanday majburiyatga ega bo'lgan?", a: "Xo'jayin qulini yegulik bilan ta'minlashdan tashqari, yiliga bir marta kiyim-bosh olib berishi talab qilingan." },
+      { q: "36. Rajput knyazliklarida hukmron din qaysi din bo'lgan?", a: "Rajput knyazliklarida hukmron din hinduiylik dini bo'lgan." },
+      { q: "37. Rajputlar nimani 'qo'rqoqlar quroli' deb hisoblab, ishlatishmagan?", a: "Rajputlar o'tochar qurollarni 'qo'rqoqlar quroli' deb bilib, faqat qilich, nayza va xanjarlar bilan jang qilishgan." },
+      { q: "38. Dehli sultonligida soliqlarni kimlar hisoblagan va tangalarni kimlar zarb qilgan?", a: "Soliqlarni hind mirzolari hisoblagan, tangalarni esa hind usta-zarbkorlari zarb qilganlar." },
+      { q: "39. O'rta asrlarda Hindistonda qaysi uchta din o'rtasida o'zaro ta'sir va kurash kechgan?", a: "Hinduiylik, buddaviylik va islom dinlari o'rtasidagi munosabatlarda hind sivilizatsiyasi shakllangan." },
+      { q: "40. Badavlat hindlarning uylarida polga nimalar to'shalgan?", a: "Polga bo'yra, gilamlar yoki hayvon terilari yopishgan, kambag'allar esa qamish kulbalarda yashagan." }
+    ];
+
+    let fcIdx = 0;
+    function loadFlashcard() {
+      const card = flashcards[fcIdx];
+      const counter = document.getElementById('fc-counter');
+      const progress = document.getElementById('fc-progress');
+      const question = document.getElementById('fc-question');
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+
+      if(counter) counter.innerText = `${fcIdx + 1} / ${flashcards.length}`;
+      if(progress) progress.style.width = `${((fcIdx + 1) / flashcards.length) * 100}%`;
+      if(question) question.innerText = card.q;
+      if(answer) {
+        answer.innerText = card.a;
+        answer.style.display = 'none';
+      }
+      if(toggleBtn) toggleBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function toggleAnswer() {
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+      if(answer) answer.style.display = 'block';
+      if(toggleBtn) toggleBtn.style.display = 'none';
+      if(nextBtn) nextBtn.style.display = 'block';
+    }
+
+    function nextFlashcard() {
+      fcIdx++;
+      if (fcIdx < flashcards.length) {
+        loadFlashcard();
+      } else {
+        const playBox = document.getElementById('fc-play-box');
+        const finishBox = document.getElementById('fc-finish-box');
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCards() {
+      fcIdx = 0;
+      const playBox = document.getElementById('fc-play-box');
+      const finishBox = document.getElementById('fc-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadFlashcard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 3. YOZMA IMTIHON (writtenQuestions)
+    // ==========================================
+    const writtenQuestions = [
+      { q: "1. Guptalar sulolasiga asos solgan va 320–340-yillarda hukmronlik qilgan roja kim?", answers: ["chandragupta"], hint: "Chandragupta" },
+      { q: "2. 606-yilda Hindiston shimolida imperiya tuzgan Kanudja rojasi kim?", answers: ["xarsha"], hint: "Xarsha" },
+      { q: "3. Xarsha imperiyasining madaniyat markaziga aylantirilgan poytaxti qaysi shahar?", answers: ["udjayini"], hint: "Udjayini" },
+      { q: "4. Eftaliylar va gujarotlar avlodidan bo'lgan hind ritsarlari-jangchilari qanday atalgan?", answers: ["rajputlar", "rajput"], hint: "Rajputlar" },
+      { q: "5. Rajputlarga harbiy xizmat evaziga beriladigan yer mulki qanday atalgan?", answers: ["grass"], hint: "Grass" },
+      { q: "6. Amaldorlarga ma'lum xizmat muddatiga berilgan yorliqqa olingan yer nima deb atalgan?", answers: ["patta"], hint: "Patta" },
+      { q: "7. Kastalardan tashqarida bo'lgan 'hazar qilinganlar' qanday nomlangan?", answers: ["chandallar", "chandal"], hint: "Chandallar" },
+      { q: "8. XI asr boshlarida Hindiston shimoliga 17 marta harbiy yurish qilgan G'azna hukmdori kim?", answers: ["mahmud g'aznaviy", "mahmud gaznaviy"], hint: "Mahmud G'aznaviy" },
+      { q: "9. XIII asr boshlarida Hindiston shimolida musulmonlar tomonidan tuzilgan davlat nomi nima?", answers: ["dehli sultonligi"], hint: "Dehli sultonligi" },
+      { q: "10. Hindistonda ixtiro qilingan 'qo'shinlarning to'rt turi' o'yini bugun qanday ataladi?", answers: ["shaxmat"], hint: "Shaxmat" },
+      { q: "11. 'Mahabharata' va 'Ramayana' dostonlari qaysi qadimgi adabiy tilda yozilgan?", answers: ["sanskrit"], hint: "Sanskrit" },
+      { q: "12. O'rta asrlar Hindistonining mashhur dramaturgi va shoiri kim?", answers: ["kalidasa"], hint: "Kalidasa" },
+      { q: "13. Qoyalarga o'yib ishlangan 29 ta xonadan iborat g'or-ibodatxonasi qaysi shaharda joylashgan?", answers: ["ajanta"], hint: "Ajanta" },
+      { q: "14. Dehli sultonligida barpo etilgan balandligi 70 metrlik minora nomi nima?", answers: ["qutb minor"], hint: "Qutb Minor" },
+      { q: "15. Hind ayollarining tanasini yopib turuvchi an'anaviy mato kiyimi nima deyiladi?", answers: ["sari"], hint: "Sari" }
+    ];
+
+    let wIdx = 0, wScore = 0;
+
+    function loadWrittenQuestion() {
+      if (wIdx >= writtenQuestions.length) return;
+      const q = writtenQuestions[wIdx];
+      const counter = document.getElementById('written-counter');
+      const progress = document.getElementById('written-progress');
+      const question = document.getElementById('written-question');
+      const input = document.getElementById('written-user-answer');
+      const feedback = document.getElementById('written-feedback');
+      const submitBtn = document.getElementById('written-submit-btn');
+      const nextBtn = document.getElementById('written-next-btn');
+
+      if(counter) counter.innerText = `${wIdx + 1} / ${writtenQuestions.length}`;
+      if(progress) progress.style.width = `${((wIdx) / writtenQuestions.length) * 100}%`;
+      if(question) question.innerText = q.q;
+      if(input) {
+        input.value = '';
+        input.disabled = false;
+      }
+      if(feedback) {
+        feedback.style.display = 'none';
+        feedback.className = 'written-feedback';
+      }
+      if(submitBtn) submitBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function checkWrittenAnswer() {
+      const input = document.getElementById('written-user-answer');
+      if(!input) return;
+      let userVal = input.value.trim().toLowerCase().replace(/['‘’`]/g, "'");
+      if (!userVal) {
+        alert("Iltimos, javob kiriting!");
+        return;
+      }
+
+      const q = writtenQuestions[wIdx];
+      
+      const isCorrect = q.answers.some(ans => {
+        const cleanAns = ans.toLowerCase().replace(/['‘’`]/g, "'");
+        return userVal === cleanAns || userVal.includes(cleanAns);
+      });
+
+      showWrittenFeedback(isCorrect, q.hint);
+    }
+
+    function showWrittenFeedback(isCorrect, hint) {
+      const fb = document.getElementById('written-feedback');
+      const input = document.getElementById('written-user-answer');
+      if(fb) {
+        fb.style.display = 'block';
+        if (isCorrect) {
+          wScore++;
+          fb.className = 'written-feedback correct';
+          fb.innerHTML = `✅ To‘g‘ri! Barakalla. (Javob kaliti: <b>${hint}</b>)`;
+        } else {
+          fb.className = 'written-feedback incorrect';
+          fb.innerHTML = `❌ Noto‘g‘ri. To‘g‘ri javob: <b>${hint}</b> edi.`;
+        }
+      }
+      if(input) input.disabled = true;
+      const subBtn = document.getElementById('written-submit-btn');
+      const nxtBtn = document.getElementById('written-next-btn');
+      if(subBtn) subBtn.style.display = 'none';
+      if(nxtBtn) nxtBtn.style.display = 'block';
+    }
+
+    function nextWrittenQuestion() {
+      wIdx++;
+      if (wIdx < writtenQuestions.length) {
+        loadWrittenQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const playBox = document.getElementById('written-play-box');
+        const finishBox = document.getElementById('written-finish-box');
+        const scoreElem = document.getElementById('written-score');
+        const fbFinal = document.getElementById('written-feedback-final');
+
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+        if(scoreElem) scoreElem.innerText = `${wScore}/${writtenQuestions.length}`;
+        if(fbFinal) {
+          if(wScore >= 13) fbFinal.innerText = "Ajoyib! Mavzuni yozma ravishda mukammal o‘zlashtiribsiz 🌟";
+          else if(wScore >= 10) fbFinal.innerText = "Yaxshi natija, xatolar ustida ishlab takrorlang 👍";
+          else fbFinal.innerText = "Mavzu matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartWritten() {
+      wIdx = 0; wScore = 0;
+      const playBox = document.getElementById('written-play-box');
+      const finishBox = document.getElementById('written-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadWrittenQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 4. TEST SINOVI (testQuestions)
+    // ==========================================
+    const testQuestions = [
+      {
+        q: "1. Hindistonda Guptalar sulolasiga nechanchi yillarda kim asos solgan?",
+        options: ["A) 320–340-yillarda Chandragupta", "B) 606–647-yillarda Xarsha", "C) 320–340-yillarda Samudragupta", "D) IV–V asrlarda Kanishka"],
+        correct: 0,
+        exp: "💡 Izoh: Guptalar sulolasiga 320–340-yillarda hind rojalaridan biri Chandragupta asos solgan."
+      },
+      {
+        q: "2. Guptalar imperiyasi IV–V asrlarda qaysi hududlargacha bo'lgan yerlarni o'z ichiga birlashtirgan?",
+        options: ["A) Bengal ko'rfazigacha", "B) Arabiston dengizigacha", "C) Qizil dengizgacha", "D) Orol dengizigacha"],
+        correct: 1,
+        exp: "💡 Izoh: Guptalar imperiyasi IV–V asrlarda Arabiston dengizigacha bo'lgan hududlarni birlashtirgan."
+      },
+      {
+        q: "3. Guptalar imperiyasining VI asrda parchalanib ketishiga qaysi kuchlarning hujumi sabab bo'lgan?",
+        options: ["A) Somoniylar", "B) Arab xalifaligi", "C) Ko'chmanchi eftaliylar", "D) Saljuqiylar"],
+        correct: 2,
+        exp: "💡 Izoh: Imperiya VI asrda shimoli-g'arbdan kelgan eftaliylar hujumlari natijasida parchalanib ketgan."
+      },
+      {
+        q: "4. VII asr boshlarida (606–647-yillar) Hindiston shimolida tashkil topgan imperiyani kim boshqargan?",
+        options: ["A) Kanudja rojasi Xarsha", "B) Magadha rojasi Chandragupta", "C) Mahmud G'aznaviy", "D) Shoh Jahon"],
+        correct: 0,
+        exp: "💡 Izoh: Xarsha imperiyasiga Kanudja rojasi Xarsha (606–647) asos solgan."
+      },
+      {
+        q: "5. Xarsha imperiyasining poytaxti va madaniyat markaziga aylantirilgan shahar qaysi edi?",
+        options: ["A) Pataliputra", "B) Dehli", "C) Udjayini", "D) Agra"],
+        correct: 2,
+        exp: "💡 Izoh: Xarsha o'z poytaxti Udjayini shahrida shoir va rassomlarni to'plab, madaniy markazga aylantirgan."
+      },
+      {
+        q: "6. Xarsha ajdodlari hinduiy bo'lishiga qaramay, shaxsan o'zi qaysi dinni qabul qilgan?",
+        options: ["A) Zardushtiylik", "B) Buddaviylik", "C) Islom", "D) Xristianlik"],
+        correct: 1,
+        exp: "💡 Izoh: Xarsha buddaviylikni qabul qilgan va ibodatxonalar qurishga katta mablag' ajratgan."
+      },
+      {
+        q: "7. Xarsha imperiyasi tarkibida nechta vassal rojalar bo'lgan?",
+        options: ["A) 70 ga yaqin", "B) 40 ga yaqin", "C) 20 dan ortiq", "D) 100 dan ortiq"],
+        correct: 1,
+        exp: "💡 Izoh: Xarsha imperiyasida Markaziy Hindiston rojalari ham bo'ysundirilib, 40 ga yaqin vassal rojalar bo'lgan."
+      },
+      {
+        q: "8. VII asrda Hindistonda 70 ga yaqin knyazliklar borligini yozib qoldirgan xitoylik sayyoh kim?",
+        options: ["A) Sima Syan", "B) Ban Gu", "C) Syuan Szyan", "D) Chjan Tsyan"],
+        correct: 2,
+        exp: "💡 Izoh: VII asrda Hindistonda bo'lgan xitoylik tarixchi Syuan Szyan 70 ga yaqin knyazliklarni qayd etgan."
+      },
+      {
+        q: "9. Hind e'tiqodiga ko'ra, kohinlar – brahmanlar tabaqasi ma'bud Brahmaning qaysi a'zosidan yaratilgan?",
+        options: ["A) Og'zidan", "B) Qo'llaridan", "C) Qovurg'asidan", "D) Tovonidan"],
+        correct: 0,
+        exp: "💡 Izoh: Kohin-brahmanlar oliy ma'bud Brahmaning og'zidan chiqqan deb hisoblangan."
+      },
+      {
+        q: "10. Jangchilar va harbiylar – kshatriylar tabaqasi Brahmaning qaysi a'zosidan dunyoga kelgan deb ishonilgan?",
+        options: ["A) Og'zidan", "B) Qo'llaridan", "C) Qovurg'asidan", "D) Tovonidan"],
+        correct: 1,
+        exp: "💡 Izoh: Jangchilar – kshatriylar Brahmaning qo'llaridan yaratilgan deb hisoblangan."
+      },
+      {
+        q: "11. Dehqonlar, savdogarlar va chorvadorlardan iborat erkin jamoa – vayshiylar qaysi a'zodan yaratilgan?",
+        options: ["A) Og'zidan", "B) Qo'llaridan", "C) Qovurg'asidan", "D) Tovonidan"],
+        correct: 2,
+        exp: "💡 Izoh: Vayshiylar (savdogar, dehqon, chorvador) Brahmaning qovurg'asidan yaratilgan."
+      },
+      {
+        q: "12. Xizmatkorlar va hunarmandlar – shudralar tabaqasi Brahmaning qaysi a'zosidan yaratilgan deb bilinadi?",
+        options: ["A) Og'zidan", "B) Qo'llaridan", "C) Qovurg'asidan", "D) Tovonidan"],
+        correct: 3,
+        exp: "💡 Izoh: Xizmatkorlar va qullar – shudralar Brahmaning tovonidan yaratilgan deb hisoblangan."
+      },
+      {
+        q: "13. Hindistonda kastalarga mansub bo'lmagan, 'hazar qilinganlar' deb atalgan toifa qanday nomlangan?",
+        options: ["A) Kshatriy", "B) Chandal", "C) Rajput", "D) Vayshiy"],
+        correct: 1,
+        exp: "💡 Izoh: Kastalarga kirmaydigan alohida toifa 'chandal' (hazar qilinganlar) deb atalgan."
+      },
+      {
+        q: "14. Chandallarga nisbatan qo'llanilgan qat'iy cheklov qaysi javobda to'g'ri ko'rsatilgan?",
+        options: ["A) Ular faqat ibodatxonada yashashi shart edi", "B) Ularga alohida kiyim kiyish va kastalilar bilan birga yashamaslik yuklatilgan", "C) Ularga shaxmat o'ynash taqiqlangan", "D) Ularga savdo qilish taqiqlangan"],
+        correct: 1,
+        exp: "💡 Izoh: Chandallarga tasodifan tegib ketmaslik uchun uzoqdan ko'rinadigan alohida kiyim kiyish va birga yashamaslik shart bo'lgan."
+      },
+      {
+        q: "15. Eftaliylar va mahalliy gujarotlar aralashuvidan shakllangan 'podsholar o'g'illari' kastasi qaysi?",
+        options: ["A) Rajputlar", "B) Brahmanlar", "C) Shudralar", "D) Vayshiylar"],
+        correct: 0,
+        exp: "💡 Izoh: Eftaliylar va gujarotlar avlodlari aralashib 'rajputlar' ('podsholar o'g'illari') kastasini tuzishgan."
+      },
+      {
+        q: "16. Rajput ritsarlari jang paytida qaysi qurollardan foydalanishni rad etishgan?",
+        options: ["A) Qilich va nayzadan", "B) Xanjardan", "C) O'tochar qurollardan", "D) Kamondan"],
+        correct: 2,
+        exp: "💡 Izoh: Rajputlar o'tochar qurollarni 'qo'rqoqlar quroli' deb bilib, faqat qilich, nayza va xanjarlar ishlatishgan."
+      },
+      {
+        q: "17. Hindistonda rajput jangchisiga harbiy xizmat majburiyati evaziga berilgan yer qanday atalgan?",
+        options: ["A) Patta", "B) Grass", "C) Iqta", "D) Soyurg'ol"],
+        correct: 1,
+        exp: "💡 Izoh: Rajputga berilgan in'om yer 'grass' ('qultum' yoki 'bo'lak') deb atalgan."
+      },
+      {
+        q: "18. Amaldorlarga ma'lum xizmat muddatiga berilgan yorliqqa olingan yer mulki nima deb atalgan?",
+        options: ["A) Patta", "B) Grass", "C) Vaqf", "D) Suyurg'ol"],
+        correct: 0,
+        exp: "💡 Izoh: Amaldorlarga ma'lum xizmat muddatiga berilgan yer 'patta' ('yorliqqa olingan yer') deyilgan."
+      },
+      {
+        q: "19. Guptalar imperiyasida rojalardan biri ibodatxonalarga nechta qishloqni yer-mulk qilib bergani manbalarda qayd etilgan?",
+        options: ["A) 500 ta", "B) 1400 ta", "C) 70 ta", "D) 200 ta"],
+        correct: 1,
+        exp: "💡 Izoh: Manbalarda rojalardan biri ibodatxonalarga 1400 ta qishloqni in'om etgani yozilgan."
+      },
+      {
+        q: "20. XI asr boshlarida Hindistonning shimoliga 17 marta harbiy yurish uyushtirgan hukmdor kim?",
+        options: ["A) Mahmud G'aznaviy", "B) Muizziddin G'uriy", "C) Bobur", "D) Chingizxon"],
+        correct: 0,
+        exp: "💡 Izoh: G'azna hukmdori Mahmud XI asr boshlarida Hindiston shimoliga 17 marta yurish qilgan."
+      },
+      {
+        q: "21. Hindiston shimolida Dehli sultonligi qachon barpo etilgan?",
+        options: ["A) VII asr boshida", "B) XI asr o'rtalarida", "C) XIII asr boshida", "D) XV asr oxirida"],
+        correct: 2,
+        exp: "💡 Izoh: Musulmonlar istilo qilgan hududlarda XIII asr boshlarida Dehli sultonligi tuzilgan."
+      },
+      {
+        q: "22. Hindistonda kashf etilgan va hozirda 'arab raqamlari' deb ataladigan hisob tizimi qaysi?",
+        options: ["A) O'nlik hisob tizimi", "B) O altilik tizim", "C) Rim raqamlari tizimi", "D) Ikkilik koddash tizimi"],
+        correct: 0,
+        exp: "💡 Izoh: Hindlar hozirgi arab raqamlari deb ataluvchi hisobning o'nlik tizimini va nolni yaratganlar."
+      },
+      {
+        q: "23. Qadimgi Hindistonda 'qo'shinlarning to'rt turi' deb atalgan mashhur o'yin bu – ...",
+        options: ["A) Nard", "B) Shaxmat", "C) Oshiq o'yini", "D) Polo"],
+        correct: 1,
+        exp: "💡 Izoh: Hindlar 'qo'shinlarning to'rt turi' deb atagan o'yin butun jahonda shaxmat nomi bilan mashhur."
+      },
+      {
+        q: "24. 'Mahabharata' va 'Ramayana' dostonlari qaysi dilda yozilgan?",
+        options: ["A) Pahlaviy", "B) Sanskrit", "C) Uyg'ur", "D) Lotin"],
+        correct: 1,
+        exp: "💡 Izoh: Qadimiy hind tillari asosida ishlab chiqilgan sanskrit adabiy tilda ushbu dostonlar yozilgan."
+      },
+      {
+        q: "25. O'rta asrlar Hindistonining mashhur dramaturqi Kalidasa asarlari qaysi tilda yaratilgan?",
+        options: ["A) Sanskrit", "B) Arab", "C) Xitoy", "D) Yunon"],
+        correct: 0,
+        exp: "💡 Izoh: Kalidasa pyesalari sanskrit tilida yozilgan bo'lib, jahon tillariga tarjima qilingan."
+      },
+      {
+        q: "26. Ajanta buddaviylik g'or-ibodatxonasi necha yil davomida qurib bitkazilgan?",
+        options: ["A) 3 asr", "B) 9 asr (mil. avv. II – milodiy VII asr)", "C) 1 asr", "D) 12 asr"],
+        correct: 1,
+        exp: "💡 Izoh: Ajanta ibodatxonasi 9 asr (mil. avv. II – milodiy VII asr) davomida qurilgan."
+      },
+      {
+        q: "27. Ajanta g'or-ibodatxonasi qoyalarga o'yib ishlangan nechta xonadan iborat?",
+        options: ["A) 12 ta", "B) 29 ta", "C) 40 ta", "D) 70 ta"],
+        correct: 1,
+        exp: "💡 Izoh: Ajanta ibodatxonasi qoyalarga o'yib ishlangan 29 ta xonadan iborat."
+      },
+      {
+        q: "28. Dehli sultonligi davrida poytaxtda qurilgan balandligi 70 metrlik mashhur minora nomi nima?",
+        options: ["A) Qutb Minor", "B) Kalon minorasi", "C) Taj Mahal", "D) Oltin Pavilion"],
+        correct: 0,
+        exp: "💡 Izoh: Poytaxt Dehlida balandligi 70 metrlik Qutb Minor minorasi barpo etilgan."
+      },
+      {
+        q: "29. Hind ayollarining tanani yopib turuvchi an'anaviy bir necha metrli o'rama kiyimi qanday ataladi?",
+        options: ["A) Sari", "B) Kimono", "C) Chodra", "D) Toga"],
+        correct: 0,
+        exp: "💡 Izoh: Hind ayollari tanalarini yopib turuvchi matoli o'rama kiyim (sari) kiyganlar."
+      },
+      {
+        q: "30. Hindlar din taqiqlagani sababli qaysi go'sht turini va ichimlikni deyarli iste'mol qilishmagan?",
+        options: ["A) Qo'y go'shti va sharbat", "B) Mol go'shti va spirtli ichimlik", "C) Parranda go'shti va sut", "D) Baliq va choy"],
+        correct: 1,
+        exp: "💡 Izoh: Sigir muqaddas saylangani sababli mol go'shti va spirtli ichimliklar din tomonidan taqiqlangan."
+      },
+      {
+        q: "31. Dehli sultonligi saroyida braxman-astrologlar va braxman-tabiblar qanday vazifani bajarganlar?",
+        options: ["A) Qo'shinni boshqarganlar", "B) Xayrli kunlarni bashorat qilgan va kasallarni davolaganlar", "C) Soliqlarni undirganlar", "D) Qal'a qurganlar"],
+        correct: 1,
+        exp: "💡 Izoh: Braxman-astrologlar xayrli kunlarni bashorat qilgan, braxman-tabiblar kasallarni davolagan."
+      },
+      {
+        q: "32. Dehli sultonligida soliqlarni hisoblash va tangalarni zarb etish kimlarga topshirilgan?",
+        options: ["A) Arab lashkarboshilariga", "B) Hind mirzolari va hind usta-zarbkorlariga", "C) Fors elchilariga", "D) Turkiy amaldorlarga"],
+        correct: 1,
+        exp: "💡 Izoh: Soliqlarni hind mirzolari hisoblab, tangalarni ham hind usta-zarbkorlari zarb qilishgan."
+      },
+      {
+        q: "33. Hind raqs san'atida asosiy ma'no-mazmun va hikoya nimalar orqali ifoda etilgan?",
+        options: ["A) Faqat niqoblar orqali", "B) Tana harakatlari va imo-ishoralar (barmoqlar) orqali", "C) So'zli qo'shiqlar orqali", "D) Qilich o'yinlari orqali"],
+        correct: 1,
+        exp: "💡 Izoh: Raqsda har bir tana harakati va har bir imo-ishora (barmoqlar) orqali mazmun ifodalangan."
+      },
+      {
+        q: "34. Rajput knyazliklarida qaysi din hukmron din sanalgan?",
+        options: ["A) Buddaviylik", "B) Hinduiylik", "C) Islom", "D) Xristianlik"],
+        correct: 1,
+        exp: "💡 Izoh: Rajput davlatlarida hukmron din hinduiylik dini bo'lgan."
+      },
+      {
+        q: "35. Rajputlarda or-nomus qoidalariga muvofiq qanday xatti-harakat qattiq masxara qilingan?",
+        options: ["A) Kitob o'qish", "B) Qo'rqoqlik ko'rsatish", "C) Ovga chiqish", "D) Shaxmat o'ynash"],
+        correct: 1,
+        exp: "💡 Izoh: Rajputlar 'qo'rqoqning jasadiga kalxat ham qaramaydi' deb hisoblab, qo'rqoqlikni inkor etishgan."
+      },
+      {
+        q: "36. O'rta asr Hindistonida qullarga nisbatan qaysi qoida amal qilgan?",
+        options: ["A) Qullarni faqat urushda ishlatish mumkin edi", "B) Xo'jayin yegulikdan tashqari yiliga 1 marta kiyim-bosh berishi talab qilingan", "C) Qullar kastalarga tenglashtirilgan", "D) Qullik mutlaqo taqiqlangan edi"],
+        correct: 1,
+        exp: "💡 Izoh: Xo'jayin qulni yegulik bilan ta'minlashdan tashqari yiliga bir marta kiyim berishi talab etilgan."
+      },
+      {
+        q: "37. Muslim hukmdorlar kelishi bilan Shimoliy Hindiston me'morchiligida qanday yangi xususiyatlar paydo bo'ldi?",
+        options: ["A) Pleyada ustunlari", "B) Geometrik naqshlar va arab yozuvli gumbazlar", "C) Yog'och pagodalar", "D) Qoya haykallari"],
+        correct: 1,
+        exp: "💡 Izoh: Musulmonlar davrida geometrik naqshlar va arab yozuvli gumbaz hamda minoralar qad ko'tardi."
+      },
+      {
+        q: "38. Hindistonda badavlat kishilarning uy jihozlari orasida qanday buyumlar bo'lgan?",
+        options: ["A) Mermer taxtlar", "B) Suyanchiqli yumshoq kursilar va karavotlar", "C) Tosh skameykalar", "D) Yig'ma palatkalar"],
+        correct: 1,
+        exp: "💡 Izoh: Badavlat hindlar uylarida suyanchiqli yumshoq kursilar hamda karavotlar bo'lgan."
+      },
+      {
+        q: "39. Rajput ayollari jamiyatda qanday timsol sifatida qadrlangan?",
+        options: ["A) Tijoratchilar", "B) Jasurlik timsoli", "C) Siyosatchilar", "D) Rohibalar"],
+        correct: 1,
+        exp: "💡 Izoh: Rajputlarning ayollari ham erlari kabi jasurlik va arjumandlik timsoli sanalganlar."
+      },
+      {
+        q: "40. O'rta asrlarda Janubiy va Janubiy-Sharqiy Osiyoda qaysi dinlar kurashida hind sivilizatsiyasi shakllandi?",
+        options: ["A) Hinduiylik, buddaviylik va islom", "B) Xristianlik va iudaizm", "C) Daosiylik va konfutsiylik", "D) Shintoizm va zardushtiylik"],
+        correct: 0,
+        exp: "💡 Izoh: O'rta asrlarda hinduiylik, buddaviylik va islom dinlari o'rtasidagi munosabatlarda hind sivilizatsiyasi shakllangan."
+      }
+    ];
+
+    let tIdx = 0, score = 0;
+
+    function loadTestQuestion() {
+      if (tIdx >= testQuestions.length) return;
+      const q = testQuestions[tIdx];
+      const counter = document.getElementById('q-counter');
+      const progress = document.getElementById('q-progress');
+      const qTitle = document.getElementById('q-title');
+      const optBox = document.getElementById('q-options');
+      const expBox = document.getElementById('q-explanation');
+      const stickyBar = document.getElementById('sticky-bar');
+
+      if(counter) counter.innerText = `${tIdx + 1} / ${testQuestions.length}`;
+      if(progress) progress.style.width = `${((tIdx) / testQuestions.length) * 100}%`;
+      if(qTitle) qTitle.innerText = q.q;
+
+      if(!optBox) return;
+      optBox.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectOpt(idx);
+        optBox.appendChild(btn);
+      });
+
+      if(expBox) expBox.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+    }
+
+    function selectOpt(selectedIdx) {
+      const q = testQuestions[tIdx];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.onclick = null;
+        if(idx === q.correct) btn.classList.add('correct');
+        else if(idx === selectedIdx) btn.classList.add('incorrect');
+      });
+
+      if(selectedIdx === q.correct) {
+        score++;
+      }
+
+      const exp = document.getElementById('q-explanation');
+      if(exp) {
+        exp.innerText = "💡 Izoh: " + q.exp;
+        exp.style.display = 'block';
+      }
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'flex';
+    }
+
+    function nextTestQuestion() {
+      tIdx++;
+      if (tIdx < testQuestions.length) {
+        loadTestQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const quizBody = document.getElementById('quiz-body');
+      const stickyBar = document.getElementById('sticky-bar');
+      const quizResult = document.getElementById('quiz-result');
+      const scoreElem = document.getElementById('q-score');
+      const fb = document.getElementById('q-feedback');
+
+      if(quizBody) quizBody.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+      if(quizResult) quizResult.style.display = 'flex';
+      if(scoreElem) scoreElem.innerText = `${score}/${testQuestions.length}`;
+      
+      if(fb) {
+        if(score >= 36) fb.innerText = "Ajoyib natija! Abituriyent uchun mukammal bilim 🌟";
+        else if(score >= 28) fb.innerText = "Yaxshi natija, xatolar ustida yana bir bor ishlab takrorlang 👍";
+        else fb.innerText = "Mavzuni matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      tIdx = 0; score = 0;
+      const quizBody = document.getElementById('quiz-body');
+      const quizResult = document.getElementById('quiz-result');
+      if(quizBody) quizBody.style.display = 'block';
+      if(quizResult) quizResult.style.display = 'none';
+      loadTestQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize all sections securely on load
+    initMatch();
+    loadFlashcard();
+    loadWrittenQuestion();
+    loadTestQuestion();
+  </script>
+</body>
+</html>

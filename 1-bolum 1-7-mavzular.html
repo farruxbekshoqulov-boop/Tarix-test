@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>1-bo‘lim yuzasidan umumiy takrorlash (1–7-mavzular)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #b45309;
+      --accent: #0284c7;
+      --gold: #f59e0b;
+      --card-bg: #fffbf0;
+      --text: #291104;
+      --text-muted: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: radial-gradient(circle at top, #3b1d0e 0%, #110904 70%, #050201 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 10px 10px 100px 10px;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border: 4px solid #b45309;
+      border-image: linear-gradient(to bottom, #f59e0b, #78350f, #f59e0b) 1;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(245, 158, 11, 0.15);
+      position: relative;
+    }
+
+    .palace-header {
+      text-align: center;
+      background: linear-gradient(135deg, #78350f, #b45309);
+      color: #fef3c7;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 15px rgba(120, 53, 15, 0.4);
+    }
+
+    .palace-header h1 {
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+
+    .palace-header p {
+      font-size: 12px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fde68a;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 10px 2px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #78350f;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(133, 77, 14, 0.35);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active { display: flex; }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-badge {
+      background: rgba(180, 83, 9, 0.15);
+      color: #854d0e;
+      border: 1px solid rgba(180, 83, 9, 0.4);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+      border: 1px solid #f59e0b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #b45309);
+      transition: width 0.3s ease;
+    }
+
+    /* MATCH GAME */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      background: #ffffff;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: #291104;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 75px;
+      line-height: 1.35;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .match-btn.selected {
+      border-color: #854d0e;
+      background: #fef08a;
+      transform: scale(0.97);
+    }
+
+    .match-btn.matched {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s;
+    }
+
+    .match-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* FLASHCARD */
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+      border: 2px dashed #b45309;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 4px 0;
+      text-align: center;
+      min-height: 190px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .fc-q { font-size: 15.5px; font-weight: 800; line-height: 1.45; color: #291104; }
+    .fc-a {
+      font-size: 14.5px; font-weight: 700; color: #065f46;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7;
+      border-radius: 12px; padding: 14px; margin-top: 14px; line-height: 1.45; display: none;
+    }
+
+    /* WRITTEN EXAM */
+    .written-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .written-q {
+      font-size: 15px;
+      font-weight: 800;
+      color: #291104;
+      line-height: 1.45;
+    }
+
+    .written-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      font-size: 14.5px;
+      outline: none;
+      background: #fffbf0;
+      color: #291104;
+      font-weight: 600;
+    }
+
+    .written-input:focus {
+      border-color: #b45309;
+      background: #fff;
+    }
+
+    .written-feedback {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .written-feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    .written-feedback.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* TEST */
+    .q-title { font-size: 15px; font-weight: 800; text-align: left; color: #291104; line-height: 1.45; margin-bottom: 8px; }
+    .options-grid { display: flex; flex-direction: column; gap: 10px; }
+    
+    .opt-btn {
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #291104;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .opt-btn.correct { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; font-weight: 700; }
+    .opt-btn.incorrect { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+    
+    .exp-box {
+      background: #fef3c7;
+      border-left: 4px solid #b45309;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.45;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(180, 83, 9, 0.4);
+      margin-top: 6px;
+    }
+
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fffbf0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid #b45309;
+      padding: 10px 16px 14px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .sticky-bottom-bar button {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .finish-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 0;
+    }
+
+    .finish-badge {
+      width: 75px; height: 75px; border-radius: 50%;
+      background: #fef3c7; border: 3px solid #b45309;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; color: #854d0e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+
+    <div class="palace-header">
+      <h1>1-bo‘lim yuzasidan umumiy takrorlash</h1>
+      <p>7-sinf Jahon tarixi (1–7-mavzular)</p>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tab-btn-match" onclick="switchTab('match')">🧩 Moslash</button>
+      <button class="tab-btn" id="tab-btn-cards" onclick="switchTab('cards')">🧠 Savol (45)</button>
+      <button class="tab-btn" id="tab-btn-written" onclick="switchTab('written')">✍️ Yozma (20)</button>
+      <button class="tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">📝 Test (45)</button>
+    </div>
+
+    <!-- 1. MOSLASH BO'LIMI -->
+    <div id="tab-match" class="tab-content active">
+      <div id="match-play-box">
+        <div class="header-bar">
+          <span class="topic-badge" id="match-stage-badge">Bosqich: 1 / 5</span>
+          <span id="match-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">Qoldi: 4 ta juftlik</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="match-progress"></div></div>
+        
+        <div class="match-grid">
+          <div class="match-column" id="match-col-left"></div>
+          <div class="match-column" id="match-col-right"></div>
+        </div>
+      </div>
+
+      <div id="match-finish-box" class="finish-state">
+        <div style="font-size: 45px;">📜</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">1-bo‘lim bosqichlari yakunlandi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Barcha 1–7-mavzularga oid atama va sanalarni muvaffaqiyatli takrorlab chiqdingiz. Endi sinov testiga o‘ting!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('quiz')">📝 Sinov testiga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch()">Qaytadan moslash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SAVOL-JAVOB TRENNAYOR (45 TA) -->
+    <div id="tab-cards" class="tab-content">
+      <div id="fc-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">1-bo'lim Trenajyor</span>
+          <span id="fc-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 45</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
+
+        <div class="flashcard-area">
+          <div class="fc-q" id="fc-question">Yuklanmoqda...</div>
+          <div class="fc-a" id="fc-answer"></div>
+        </div>
+
+        <div>
+          <button class="action-btn" id="fc-toggle-btn" onclick="toggleAnswer()">👁 Javobni ko'rish</button>
+          <button class="action-btn" id="fc-next-btn" style="display:none;" onclick="nextFlashcard()">Keyingi savol ➔</button>
+        </div>
+      </div>
+
+      <div id="fc-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏰</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha takrorlash savollari tugadi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Bo‘limni mukammal o‘zlashtirdingiz. Endi yozma yoki test sinovini topshiring!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('quiz')">📝 Sinov testiga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="restartCards()">Qaytadan takrorlash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. YOZMA JAVOB QISMI (20 TA) -->
+    <div id="tab-written" class="tab-content">
+      <div id="written-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">1-bo'lim Yozma Imtihon</span>
+          <span id="written-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 20</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="written-progress"></div></div>
+
+        <div class="written-area">
+          <div class="written-q" id="written-question">Yuklanmoqda...</div>
+          <input type="text" id="written-user-answer" class="written-input" placeholder="Javobingizni shu yerga yozing..." autocomplete="off">
+          <div class="written-feedback" id="written-feedback"></div>
+        </div>
+
+        <button class="action-btn" id="written-submit-btn" onclick="checkWrittenAnswer()">Javobni tekshirish 🔍</button>
+        <button class="action-btn" id="written-next-btn" style="display:none;" onclick="nextWrittenQuestion()">Keyingi savol ➔</button>
+      </div>
+
+      <div id="written-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏆</div>
+        <div class="finish-badge" id="written-score">0/20</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Yozma sinov yakunlandi!</h2>
+        <p id="written-feedback-final" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartWritten()">Qaytadan yozma ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="switchTab('quiz')">📝 Test sinoviga o'tish ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEST SINOVI (45 TA - TARTIBSIZ VA TENGLASHTIRILGAN A, B, C, D) -->
+    <div id="tab-quiz" class="tab-content">
+      <div id="quiz-body">
+        <div class="header-bar">
+          <span class="topic-badge">1-bo'lim Test Sinovi</span>
+          <span id="q-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 45</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+
+        <div class="q-title" id="q-title">Yuklanmoqda...</div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="exp-box" id="q-explanation"></div>
+      </div>
+
+      <div id="quiz-result" class="finish-state">
+        <div style="font-size: 45px;">🌟</div>
+        <div class="finish-badge" id="q-score">0/45</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Bo‘lim Testi Yakunlandi!</h2>
+        <p id="q-feedback" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartTest()">Qaytadan ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch(); switchTab('match');">🧩 Boshidan boshlash</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sticky-bottom-bar" id="sticky-bar" style="display: none;">
+    <button class="action-btn" id="q-next-btn" onclick="nextTestQuestion()">Keyingi savol ➔</button>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    function switchTab(tab) {
+      ['match', 'cards', 'written', 'quiz'].forEach(t => {
+        const btnElem = document.getElementById(`tab-btn-${t}`);
+        const tabElem = document.getElementById(`tab-${t}`);
+        if(btnElem) btnElem.classList.remove('active');
+        if(tabElem) tabElem.classList.remove('active');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      const activeTab = document.getElementById(`tab-${tab}`);
+      if(activeBtn) activeBtn.classList.add('active');
+      if(activeTab) activeTab.classList.add('active');
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 1. MOSLASH (5 BOSQICH - 1-7 MAVZULAR BO'YICHA) ---
+    const matchStages = [
+      [
+        { id: 1, left: "Buyuk Karl imperiyasi", right: "843-yilda Verdun shartnomasiga ko‘ra uchta qirollikka bo‘lingan davlat" },
+        { id: 2, left: "962-yil", right: "Otton I ning Rimda imperator deb e'lon qilinishi va Muqaddas Rim imperiyasining boshlanishi" },
+        { id: 3, left: "395-yil", right: "Rim imperiyasining G‘arbiy va Sharqiy qismlarga bo‘linib ketishi" },
+        { id: 4, left: "Vasilevs", right: "Yunoncha «podsho» ma'nosini bildiruvchi Vizantiya imperatori unvoni" }
+      ],
+      [
+        { id: 5, left: "Yustinian I (527–565)", right: "Vizantiya o‘z qudrati cho‘qqisiga erishgan davrdagi imperator" },
+        { id: 6, left: "Fridrix I Barbarossa", right: "1152–1190-yillarda hukmronlik qilgan Shtaufenlar sulolasining eng taniqli vakili" },
+        { id: 7, left: "Genrix I", right: "919-yilda Saksoniya gersogidan Sharqiy Frank davlati hukmdori etib saylangani" },
+        { id: 8, left: "Ayo Sofiya", right: "Konstantinopolda Yustinian davrida bunyod etilgan me'morchilik obidasi" }
+      ],
+      [
+        { id: 9, left: "863-yil", right: "Kirill va Mefodiy tomonidan slavyan alifbosining yaratilishi" },
+        { id: 10, left: "681-yil", right: "Podsho Asparux tomonidan Bolgariya podsholigiga asos solingan sana" },
+        { id: 11, left: "966-yil", right: "Polsha knyazi Meshko I xristianlikni qabul qilgan yil" },
+        { id: 12, left: "882-yil", right: "Knyaz Oleg Kiyevni egallab, Kiyev Rusi davlatiga asos solgan sana" }
+      ],
+      [
+        { id: 13, left: "Knyaz Vladimir (988)", right: "Vizantiyadan xristianlikni qabul qilib, rus aholisiga ham kiritgan knyaz" },
+        { id: 14, left: "Yaroslav Donishmand", right: "«Rus haqiqati» qonunlari tuzilgan va Ayo Sofiya qurilgan davrdagi knyaz" },
+        { id: 15, left: "Podsho Simeon", right: "Bolgariya davlati eng kuchaygan davrda (893–927) hukmronlik qilgan podsho" },
+        { id: 16, left: "Genrix IV (1085)", right: "Chexiya knyaziga qirollik tojini in'om etgan Muqaddas Rim imperatori" }
+      ],
+      [
+        { id: 17, left: "Numisma", right: "Vizantiyaning asrlar davomida ishonchli xalqaro puli bo‘lgan oltin tangasi" },
+        { id: 18, left: "Burlg‘alar (qal'alar)", right: "Genrix I buyrug‘i bilan qishloqlardagi har 9 xo‘jalikdan bitta kishi jangchilikka tayyorlangan joy" },
+        { id: 19, left: "Skriptoriya", right: "Otton Uyg‘onish davrida qo‘lyozmalar tayyorlanadigan markazlar" },
+        { id: 20, left: "Poloveslar (qipchoqlar)", right: "Kiyev Rusining XI asrdagi asosiy tashqi dushmanlari" }
+      ]
+    ];
+
+    let currentMatchStage = 0;
+    let selectedMatchBtn = null;
+    let matchesRemaining = 4;
+
+    function initMatch() {
+      currentMatchStage = 0;
+      const playBox = document.getElementById('match-play-box');
+      const finishBox = document.getElementById('match-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadMatchStage();
+    }
+
+    function loadMatchStage() {
+      if (currentMatchStage >= matchStages.length) return;
+      const pool = matchStages[currentMatchStage];
+      matchesRemaining = pool.length;
+      
+      const badge = document.getElementById('match-stage-badge');
+      const counter = document.getElementById('match-counter');
+      const progress = document.getElementById('match-progress');
+      
+      if(badge) badge.innerText = `Bosqich: ${currentMatchStage + 1} / ${matchStages.length}`;
+      if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+      if(progress) progress.style.width = `${((currentMatchStage) / matchStages.length) * 100}%`;
+      
+      let leftCards = pool.map(p => ({ id: p.id, text: p.left }));
+      let rightCards = pool.map(p => ({ id: p.id, text: p.right }));
+
+      leftCards.sort(() => 0.5 - Math.random());
+      rightCards.sort(() => 0.5 - Math.random());
+
+      const colLeft = document.getElementById('match-col-left');
+      const colRight = document.getElementById('match-col-right');
+      if(!colLeft || !colRight) return;
+
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      leftCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colLeft.appendChild(btn);
+      });
+
+      rightCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colRight.appendChild(btn);
+      });
+    }
+
+    function onMatchClick(btn) {
+      if (btn.classList.contains('matched') || btn === selectedMatchBtn) return;
+
+      if (!selectedMatchBtn) {
+        selectedMatchBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        if (selectedMatchBtn.dataset.id === btn.dataset.id) {
+          btn.classList.add('matched');
+          selectedMatchBtn.classList.add('matched');
+          selectedMatchBtn.classList.remove('selected');
+          selectedMatchBtn = null;
+          matchesRemaining--;
+          const counter = document.getElementById('match-counter');
+          if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+
+          if (matchesRemaining === 0) {
+            currentMatchStage++;
+            setTimeout(() => {
+              if (currentMatchStage < matchStages.length) {
+                loadMatchStage();
+              } else {
+                const prog = document.getElementById('match-progress');
+                const playBox = document.getElementById('match-play-box');
+                const finishBox = document.getElementById('match-finish-box');
+                if(prog) prog.style.width = '100%';
+                if(playBox) playBox.style.display = 'none';
+                if(finishBox) finishBox.style.display = 'flex';
+              }
+            }, 500);
+          }
+        } else {
+          btn.classList.add('wrong');
+          selectedMatchBtn.classList.add('wrong');
+          
+          setTimeout(() => {
+            btn.classList.remove('wrong', 'selected');
+            if (selectedMatchBtn) selectedMatchBtn.classList.remove('wrong', 'selected');
+            selectedMatchBtn = null;
+          }, 400);
+        }
+      }
+    }
+
+    // --- 2. SAVOL-JAVOB TRENNAYOR (45 TA - 1-7 MAVZULAR) ---
+    const flashcards = [
+      { q: "1. Franklar davlatida Buyuk Karl imperiyasi qachon uchta qirollikka bo‘lingan?", a: "843-yilda (Verdun shartnomasiga ko‘ra)." },
+      { q: "2. Muqaddas Rim imperiyasi qaysi yillarda hukm surgan?", a: "962–1806-yillarda." },
+      { q: "3. Otton I Rim papasi Ioann XII tomonidan qachon imperator deb e'lon qilingan?", a: "962-yilda." },
+      { q: "4. Shtaufenlar sulolasining eng taniqli vakili va imperator kim edi?", a: "Fridrix I Barbarossa (1152–1190)." },
+      { q: "5. Rim imperiyasi ikkita mustaqil davlatga qachon bo‘lib yuborilgan?", a: "395-yilda." },
+      { q: "6. Vizantiya o‘z qudrati cho‘qqisiga qaysi imperator davrida erishgan?", a: "Yustinian I (527–565)." },
+      { q: "7. Vasilevs so‘zi yunonchadan tarjima qilinganda nimani anglatadi?", a: "«Podsho»." },
+      { q: "8. Vizantiyaning ishonchli xalqaro puli bo‘lgan oltin tanga qanday nomlangan?", a: "Numisma." },
+      { q: "9. Yustinian davrida Konstantinopolda bunyod etilgan jahonga mashhur obida qanday atalgan?", a: "Ayo Sofiya (Avliyo Sofiya)." },
+      { q: "10. Slavyan qabilalari qaysi asosiy guruhlarga bo‘lingan?", a: "G‘arbiy, sharqiy va janubiy slavyanlarga." },
+      { q: "11. Kirill va Mefodiy slavyan alifbosini qachon yaratganlar?", a: "863-yilda." },
+      { q: "12. Bolgariya podsholigiga qachon va kim tomonidan asos solingan?", a: "681-yilda podsho Asparux tomonidan." },
+      { q: "13. Bolgariya eng kuchaygan davrda qaysi hukmdor hukmronlik qilgan?", a: "Podsho Simeon (893–927)." },
+      { q: "14. Polsha knyazi Meshko I xristianlikni qachon qabul qilgan?", a: "966-yilda." },
+      { q: "15. Kiyev Rusi davlatiga qachon va kim asos solgan?", a: "882-yilda Knyaz Oleg tomonidan." },
+      { q: "16. Knyaz Vladimir xristianlikni qachon qabul qilgan?", a: "988-yilda." },
+      { q: "17. Rus Yaroslav Donishmand davrida qanday qonunlar to‘plami tuzilgan?", a: "«Rus haqiqati»." },
+      { q: "18. Kiyev Rusining XI asrdagi asosiy ko‘chmanchi dushmanlari kimlar edi?", a: "Poloveslar (qipchoqlar)." },
+      { q: "19. Sharqiy Frank davlati hukmdori etib Saksoniya gersogi Genrix qachon saylangan?", a: "919-yilda." },
+      { q: "20. Vengerlarning otliq qo‘shinini 955-yilda Lex daryosi solihidagi jangda tor-mor etgan hukmdor kim?", a: "Otton I." },
+      { q: "21. Rimni imperiyaning doimiy poytaxtiga aylantirishga harakat qilgan imperator kim edi?", a: "Otton III." },
+      { q: "22. Otton III ga ustozlik qilgan, keyinchalik Rim papasi bo‘lgan olim ruhoniy kim edi?", a: "Gerbert (Silvester II)." },
+      { q: "23. Germaniyada 1137-yilda hokimiyat tepasiga kelgan sulola qanday nomlangan?", a: "Shtaufenlar sulolasi." },
+      { q: "24. Fridrix I qo‘shini italiyaliklardan qaysi yilda Lenyano jangida mag‘lubiyatga uchragan?", a: "1176-yilda." },
+      { q: "25. Fridrix I o‘g‘li Genrixni kimga uylantirib Sitsiliya qirolligini qo‘lga kiritgan?", a: "Sitsiliya malikasi Konstansiyaga." },
+      { q: "26. Genrix I otliq qo‘shinni kuchaytirish uchun qishloqlardagi har nechta xo‘jalikdan bitta kishini jangchilikka tayyorlagan?", a: "Har 9 xo‘jalikdan." },
+      { q: "27. 395-yilda Sharqiy Rim imperiyasining birinchi hukmdori bo‘lgan imperator kim edi?", a: "Arkadiy." },
+      { q: "28. Vizantiyada aholi o‘zini qanday nom bilan atagan?", a: "Romeylar (rimliklar)." },
+      { q: "29. Konstantinopolni G‘arbni Sharq bilan bog‘laydigan yo‘l sifatida qanday atashgan?", a: "«Oltin ko‘prik»." },
+      { q: "30. Yustinianni saroyga keltirib yaxshi ta'lim olishini ta'minlagan uning amakisi kim edi?", a: "Yustin." },
+      { q: "31. Yustinian vafotidan so‘ng Vizantiya hududlarini tortib olgan german qabilasi kim edi?", a: "Langobardlar." },
+      { q: "32. Eronga qarshi kurashib, imperiyani zaiflashtirgan va arablar hujumiga duch kelgan imperator kim edi?", a: "Irakliy." },
+      { q: "33. Vizantiya tashqi siyosatda muhim ahamiyat bergan tizim qanday atalgan?", a: "«Diplomatiya san'ati»." },
+      { q: "34. Rus, ukrain va belarus xalqlarining ajdodlari kimlar hisoblanadi?", a: "Sharqiy slavyanlar." },
+      { q: "35. Slavyanlar o‘zlarini dastlab qanday ataganlar va ma'nosi nima?", a: "Sloven («tushunarli bir tilda so‘zlashuvchilar»)." },
+      { q: "36. Muqaddas Rim imperatori Genrix IV chex knyaziga qirollik tojini qachon in'om etgan?", a: "1085-yilda." },
+      { q: "37. Polsha cherkovi qachon arxiyepiskoplik rutbasini olib mustaqillikka erishgan?", a: "1000-yilda." },
+      { q: "38. Meshko I ning vorisi kim bo‘lgan?", a: "Boleslav I Jasur." },
+      { q: "39. Kiyev Rusida boshqaruvni qo‘lga olish uchun qaysi xonadondan knyaz chaqirilgan?", a: "Ryuriklar xonadonidan." },
+      { q: "40. Ryurikning o‘g‘li kichik bo‘lgani sababli Kiyev Rusida hokimiyatni boshqargan vorisi kim edi?", a: "Knyaz Oleg." },
+      { q: "41. Vladimir Monomax qachon hukmronlik qilgan va urushni qayerga ko‘chirgan?", a: "1113–1125-yillarda hukmronlik qilgan, urushni poloveslar yerlariga ko‘chirgan." },
+      { q: "42. Genrix II (1014–1024) qanday siyosat yuritgan?", a: "Italiyadagi yirik feodallar bilan kifoyalanib, Germaniyada yashab islohot qilgan." },
+      { q: "43. Vizantiya imperatori saroyida qizil rangli kiyimlarni kiyish kimga ruxsat etilgan edi?", a: "Faqat imperatorning o‘ziga." },
+      { q: "44. Kiyev Rusida monastirlar huzurida nimalar ochilgan?", a: "Maktablar." },
+      { q: "45. Muqaddas Rim imperiyasiga nima uchun «muqaddas» degan nom berilgan?", a: "Xristian katolik cherkovi homiyligi ostida bo‘lgani uchun." }
+    ];
+
+    let fcIdx = 0;
+    function loadFlashcard() {
+      const card = flashcards[fcIdx];
+      const counter = document.getElementById('fc-counter');
+      const progress = document.getElementById('fc-progress');
+      const question = document.getElementById('fc-question');
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+
+      if(counter) counter.innerText = `${fcIdx + 1} / ${flashcards.length}`;
+      if(progress) progress.style.width = `${((fcIdx + 1) / flashcards.length) * 100}%`;
+      if(question) question.innerText = card.q;
+      if(answer) {
+        answer.innerText = card.a;
+        answer.style.display = 'none';
+      }
+      if(toggleBtn) toggleBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function toggleAnswer() {
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+      if(answer) answer.style.display = 'block';
+      if(toggleBtn) toggleBtn.style.display = 'none';
+      if(nextBtn) nextBtn.style.display = 'block';
+    }
+
+    function nextFlashcard() {
+      fcIdx++;
+      if (fcIdx < flashcards.length) {
+        loadFlashcard();
+      } else {
+        const playBox = document.getElementById('fc-play-box');
+        const finishBox = document.getElementById('fc-finish-box');
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCards() {
+      fcIdx = 0;
+      const playBox = document.getElementById('fc-play-box');
+      const finishBox = document.getElementById('fc-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadFlashcard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 3. YOZMA JAVOB QISMI (20 TA) ---
+    const writtenQuestions = [
+      { q: "1. Franklar davlatida Buyuk Karl imperiyasi qachon uchta qirollikka bo‘lingan?", answers: ["843", "843-yil"], hint: "843-yil" },
+      { q: "2. Muqaddas Rim imperiyasi qaysi yillarda hukm surgan?", answers: ["962-1806", "962–1806"], hint: "962–1806-yillar" },
+      { q: "3. Otton I Rim papasi Ioann XII tomonidan qachon imperator deb e'lon qilingan?", answers: ["962", "962-yil"], hint: "962-yil" },
+      { q: "4. Rim imperiyasi ikkita mustaqil davlatga qachon bo‘lib yuborilgan?", answers: ["395", "395-yil"], hint: "395-yil" },
+      { q: "5. Vizantiya o‘z qudrati cho‘qqisiga qaysi imperator davrida erishgan?", answers: ["yustinian i", "yustinian 1", "yustinian"], hint: "Yustinian I" },
+      { q: "6. Yustinian I hukmronlik qilgan yillar qaysi?", answers: ["527-565", "527–565"], hint: "527–565-yillar" },
+      { q: "7. Kirill va Mefodiy slavyan alifbosini qachon yaratganlar?", answers: ["863", "863-yil"], hint: "863-yil" },
+      { q: "8. Bolgariya podsholigiga qachon asos solingan?", answers: ["681", "681-yil"], hint: "681-yil" },
+      { q: "9. Polsha knyazi Meshko I nemis papalaridan xristianlikni qachon qabul qilgan?", answers: ["966", "966-yil"], hint: "966-yil" },
+      { q: "10. Knyaz Oleg Kiyevni egallab, Kiyev Rusi davlatiga qachon asos solgan?", answers: ["882", "882-yil"], hint: "882-yil" },
+      { q: "11. Knyaz Vladimir xristianlikni qachon qabul qilgan?", answers: ["988", "988-yil"], hint: "988-yil" },
+      { q: "12. Yaroslav Donishmand hukmronlik qilgan yillar qaysi?", answers: ["1019-1054", "1019–1054"], hint: "1019–1054-yillar" },
+      { q: "13. Vladimir Monomax hukmronlik qilgan yillar qaysi?", answers: ["1113-1125", "1113–1125"], hint: "1113–1125-yillar" },
+      { q: "14. Fridrix I Barbarossa hukmronlik qilgan yillar qaysi?", answers: ["1152-1190", "1152–1190"], hint: "1152–1190-yillar" },
+      { q: "15. Genrix I vengerlar bilan qancha muddatga tinchlik sulhini tuzgan?", answers: ["9 yil", "9-yil", "to‘qqiz yil"], hint: "9 yil" },
+      { q: "16. Polsha cherkovi qachon arxiyepiskoplik rutbasini olgan?", answers: ["1000", "1000-yil"], hint: "1000-yil" },
+      { q: "17. Muqaddas Rim imperatori Genrix IV chex knyaziga qirollik tojini qachon in'om etgan?", answers: ["1085", "1085-yil"], hint: "1085-yil" },
+      { q: "18. Yustinian davrida Konstantinopolda bunyod etilgan me'morchilik obidasi qanday atalgan?", answers: ["ayo sofiya", "avliyo sofiya"], hint: "Ayo Sofiya (Avliyo Sofiya)" },
+      { q: "19. Vizantiyaning ishonchli xalqaro puli bo‘lgan oltin tanga qanday nomlangan?", answers: ["numisma"], hint: "Numisma" },
+      { q: "20. Buyuk Moraviya parchalangach, uning hududida qaysi davlat tashkil topdi?", answers: ["chexiya", "chexiya davlati"], hint: "Chexiya davlati" }
+    ];
+
+    let wIdx = 0, wScore = 0;
+
+    function loadWrittenQuestion() {
+      if (wIdx >= writtenQuestions.length) return;
+      const q = writtenQuestions[wIdx];
+      const counter = document.getElementById('written-counter');
+      const progress = document.getElementById('written-progress');
+      const question = document.getElementById('written-question');
+      const input = document.getElementById('written-user-answer');
+      const feedback = document.getElementById('written-feedback');
+      const submitBtn = document.getElementById('written-submit-btn');
+      const nextBtn = document.getElementById('written-next-btn');
+
+      if(counter) counter.innerText = `${wIdx + 1} / ${writtenQuestions.length}`;
+      if(progress) progress.style.width = `${((wIdx) / writtenQuestions.length) * 100}%`;
+      if(question) question.innerText = q.q;
+      if(input) {
+        input.value = '';
+        input.disabled = false;
+      }
+      if(feedback) {
+        feedback.style.display = 'none';
+        feedback.className = 'written-feedback';
+      }
+      if(submitBtn) submitBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function checkWrittenAnswer() {
+      const input = document.getElementById('written-user-answer');
+      if(!input) return;
+      const userVal = input.value.trim().toLowerCase().replace(/['‘’`]/g, "'");
+      if (!userVal) {
+        alert("Iltimos, javob kiriting!");
+        return;
+      }
+
+      const q = writtenQuestions[wIdx];
+      const isCorrect = q.answers.some(ans => {
+        const cleanAns = ans.toLowerCase().replace(/['‘’`]/g, "'");
+        return userVal === cleanAns || userVal.includes(cleanAns);
+      });
+
+      const fb = document.getElementById('written-feedback');
+      if(fb) {
+        fb.style.display = 'block';
+        if (isCorrect) {
+          wScore++;
+          fb.className = 'written-feedback correct';
+          fb.innerHTML = `✅ To‘g‘ri! Barakalla. (To‘g‘ri javob: <b>${q.hint}</b>)`;
+        } else {
+          fb.className = 'written-feedback incorrect';
+          fb.innerHTML = `❌ Noto‘g‘ri. To‘g‘ri javob: <b>${q.hint}</b> edi.`;
+        }
+      }
+
+      input.disabled = true;
+      const subBtn = document.getElementById('written-submit-btn');
+      const nxtBtn = document.getElementById('written-next-btn');
+      if(subBtn) subBtn.style.display = 'none';
+      if(nxtBtn) nxtBtn.style.display = 'block';
+    }
+
+    function nextWrittenQuestion() {
+      wIdx++;
+      if (wIdx < writtenQuestions.length) {
+        loadWrittenQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const playBox = document.getElementById('written-play-box');
+        const finishBox = document.getElementById('written-finish-box');
+        const scoreElem = document.getElementById('written-score');
+        const fbFinal = document.getElementById('written-feedback-final');
+
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+        if(scoreElem) scoreElem.innerText = `${wScore}/${writtenQuestions.length}`;
+        if(fbFinal) {
+          if(wScore >= 17) fbFinal.innerText = "Ajoyib! Bo‘limni yozma ravishda mukammal o‘zlashtiribsiz 🌟";
+          else if(wScore >= 12) fbFinal.innerText = "Yaxshi natija, xatolar ustida ishlab takrorlang 👍";
+          else fbFinal.innerText = "Bo‘lim matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartWritten() {
+      wIdx = 0; wScore = 0;
+      const playBox = document.getElementById('written-play-box');
+      const finishBox = document.getElementById('written-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadWrittenQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 4. TEST SINOVI (45 TA - A, B, C, D TARTIBSIZ VA MUKAMMAL TENGLASHTIRILGAN TAQSIMOT) ---
+    const testQuestions = [
+      {
+        q: "1. Franklar davlatida Buyuk Karl imperiyasi qachon uchta qirollikka bo‘lingan?",
+        options: ["843-yilda", "911-yilda", "962-yilda", "395-yilda"],
+        correct: 0, // A
+        exp: "Buyuk Karl imperiyasi 843-yilda Verdun shartnomasiga ko‘ra bo‘lingan."
+      },
+      {
+        q: "2. Muqaddas Rim imperiyasi qaysi yillarda hukm surgan?",
+        options: ["751–987-yillarda", "962–1806-yillarda", "1152–1190-yillarda", "1014–1024-yillarda"],
+        correct: 1, // B
+        exp: "Muqaddas Rim imperiyasi 962–1806-yillarda hukm surgan."
+      },
+      {
+        q: "3. Otton I Rim papasi Ioann XII tomonidan qachon imperator deb e'lon qilingan?",
+        options: ["911-yilda", "955-yilda", "962-yilda", "1155-yilda"],
+        correct: 2, // C
+        exp: "Otton I 962-yilda imperator deb e'lon qilingan."
+      },
+      {
+        q: "4. Shtaufenlar sulolasining eng taniqli va yorqin vakili bo‘lgan imperator kim edi?",
+        options: ["Otton I", "Genrix II", "Otton III", "Fridrix I Barbarossa"],
+        correct: 3, // D
+        exp: "Fridrix I Barbarossa sulolaning eng taniqli vakili edi."
+      },
+      {
+        q: "5. Rim imperiyasi ikkita mustaqil davlatga qachon bo‘lib yuborilgan?",
+        options: ["407-yilda", "527-yilda", "395-yilda", "962-yilda"],
+        correct: 2, // C
+        exp: "Rim imperiyasi 395-yilda G‘arbiy va Sharqiy qismlarga bo‘lingan."
+      },
+      {
+        q: "6. Vizantiya o‘z qudrati cho‘qqisiga qaysi imperator davrida erishgan?",
+        options: ["Arkadiy", "Yustinian I (527–565)", "Irakliy", "Yustin"],
+        correct: 1, // B
+        exp: "Vizantiya Yustinian I davrida o‘z qudrati cho‘qqisiga chiqqan."
+      },
+      {
+        q: "7. Vasilevs so‘zi yunonchadan tarjima qilinganda nimani anglatadi?",
+        options: ["«Sarkarda»", "«Podsho»", "«Imperator»", "«Hokim»"],
+        correct: 1, // B
+        exp: "Vasilevs — yunoncha «podsho» ma'nosini bildirgan."
+      },
+      {
+        q: "8. Vizantiyaning ishonchli xalqaro puli bo‘lgan oltin tanga qanday nomlangan?",
+        options: ["Dinor", "Solid", "Mark", "Numisma"],
+        correct: 3, // D
+        exp: "Vizantiyaning oltin tangasi numisma deb atalgan."
+      },
+      {
+        q: "9. Yustinian davrida Konstantinopolda bunyod etilgan jahonga mashhur ibodatxona qanday atalgan?",
+        options: ["San-Vitale", "Ayo Sofiya (Avliyo Sofiya)", "Notr-Dam", "Pyotr ibodatxonasi"],
+        correct: 1, // B
+        exp: "Ayo Sofiya ibodatxonasi bunyod etilgan."
+      },
+      {
+        q: "10. Slavyan qabilalari qaysi guruhlarga bo‘lingan?",
+        options: ["G‘arbiy, sharqiy va janubiy slavyanlarga", "Faqat shimoliy va janubiy", "Faqat g‘arbiy va sharqiy", "Markiz va slavyanlar"],
+        correct: 0, // A
+        exp: "Slavyan qabilalari g‘arbiy, sharqiy va janubiy guruhlarga bo‘lingan."
+      },
+      {
+        q: "11. Kirill va Mefodiy slavyan alifbosini qachon yaratganlar?",
+        options: ["842-yilda", "863-yilda", "911-yilda", "988-yilda"],
+        correct: 1, // B
+        exp: "Kirill va Mefodiy 863-yilda alifbo yaratganlar."
+      },
+      {
+        q: "12. Bolgariya podsholigiga qachon va kim asos solgan?",
+        options: ["829-yilda Simeon", "966-yilda Meshko", "681-yilda podsho Asparux", "1014-yilda Vizantiya"],
+        correct: 2, // C
+        exp: "Bolgariya podsholigiga 681-yilda podsho Asparux asos solgan."
+      },
+      {
+        q: "13. Bolgariya davlati eng kuchaygan davrda qaysi hukmdor hukmronlik qilgan?",
+        options: ["Knyaz Vladimir", "Knyaz Oleg", "Boleslav I", "Podsho Simeon (893–927)"],
+        correct: 3, // D
+        exp: "Bolgariya podsho Simeon davrida eng kuchaygan davriga erishdi."
+      },
+      {
+        q: "14. Polsha knyazi Meshko I xristianlikni qachon qabul qilgan?",
+        options: ["911-yilda", "1000-yilda", "966-yilda", "1085-yilda"],
+        correct: 2, // C
+        exp: "Meshko I 966-yilda xristianlikni qabul qilgan."
+      },
+      {
+        q: "15. Kiyev Rusi davlatiga qachon va kim asos solgan?",
+        options: ["Knyaz Oleg 882-yilda", "Ryurik 863-yilda", "Vladimir 988-yilda", "Yaroslav 1019-yilda"],
+        correct: 0, // A
+        exp: "Knyaz Oleg 882-yilda Kiyevni egallab, davlatga asos solgan."
+      },
+      {
+        q: "16. Knyaz Vladimir xristianlikni qachon qabul qilgan?",
+        options: ["966-yilda", "1019-yilda", "988-yilda", "1113-yilda"],
+        correct: 2, // C
+        exp: "Knyaz Vladimir 988-yilda xristianlikni qabul qilgan."
+      },
+      {
+        q: "17. Rus Yaroslav Donishmand davrida (1019–1054) qanday qonunlar to‘plami tuzilgan?",
+        options: ["«Sali haqiqati»", "«Anglosakson solnoma»", "«Rus haqiqati»", "«Rim huquqi»"],
+        correct: 2, // C
+        exp: "Yaroslav davrida «Rus haqiqati» qonunlari tuzilgan."
+      },
+      {
+        q: "18. Kiyev Rusining XI asrdagi asosiy ko‘chmanchi tashqi dushmanlari kimlar edi?",
+        options: ["Vengerlar", "Pecheneglar", "Avarlar", "Poloveslar (qipchoqlar)"],
+        correct: 3, // D
+        exp: "Poloveslar (qipchoqlar) Kiyev Rusining asosiy dushmani bo‘lgan."
+      },
+      {
+        q: "19. Sharqiy Frank davlati hukmdori etib Saksoniya gersogi Genrix qachon saylangan?",
+        options: ["919-yilda", "955-yilda", "962-yilda", "1137-yilda"],
+        correct: 0, // A
+        exp: "Genrix 919-yilda Sharqiy Frank davlati hukmdori etib saylangan."
+      },
+      {
+        q: "20. Vengerlarning otliq qo‘shinini 955-yilda Lex daryosi solihidagi jangda tor-mor etgan hukmdor kim?",
+        options: ["Genrix I", "Otton I", "Otton III", "Genrix II"],
+        correct: 1, // B
+        exp: "Otton I vengerlarni Lex daryosi solihida yenggan."
+      },
+      {
+        q: "21. Rimni imperiyaning doimiy poytaxtiga aylantirishga harakat qilgan imperator kim edi?",
+        options: ["Otton I", "Fridrix I Barbarossa", "Otton III", "Genrix II"],
+        correct: 2, // C
+        exp: "Otton III Rimni poytaxt qilishga harakat qilgan."
+      },
+      {
+        q: "22. Germaniyada 1137-yilda hokimiyat tepasiga kelgan sulola qanday nomlangan?",
+        options: ["Shtaufenlar sulolasi", "Karolinglar", "Saksonlar", "Ruriklar"],
+        correct: 0, // A
+        exp: "1137-yilda Shtaufenlar sulolasi hokimiyat tepasiga kelgan."
+      },
+      {
+        q: "23. Fridrix I qo‘shini italiyaliklardan qaysi yilda Lenyano jangida mag‘lubiyatga uchragan?",
+        options: ["1137-yilda", "1155-yilda", "1176-yilda", "1190-yilda"],
+        correct: 2, // C
+        exp: "Lenyano jangi 1176-yilda bo‘lib o‘tgan."
+      },
+      {
+        q: "24. Genrix I otliq qo‘shinni kuchaytirish uchun qishloqlardagi har nechta xo‘jalikdan bitta kishini jangchilikka tayyorlagan?",
+        options: ["Har 3 xo‘jalikdan", "Har 5 xo‘jalikdan", "Har 9 xo‘jalikdan", "Har 10 xo‘jalikdan"],
+        correct: 2, // C
+        exp: "Genrix I buyrug‘i bilan har 9 xo‘jalikdan bitta kishi tayyorlangan."
+      },
+      {
+        q: "25. 395-yilda Sharqiy Rim imperiyasining birinchi hukmdori bo‘lgan imperator kim edi?",
+        options: ["Yustinian", "Irakliy", "Yustin", "Arkadiy"],
+        correct: 3, // D
+        exp: "Katta o‘g‘il Arkadiy Sharqiy Rim imperiyasining hukmdori bo‘lgan."
+      },
+      {
+        q: "26. Vizantiyada aholi o‘zini qanday nom bilan atagan?",
+        options: ["Vizantiyaliklar", "Romeylar (rimliklar)", "Greclar", "Yunonlar"],
+        correct: 1, // B
+        exp: "Vizantiya aholisi o‘zini romeylar deb atagan."
+      },
+      {
+        q: "27. Yustinian vafotidan so‘ng Vizantiya hududlarini tortib olgan german qabilasi kim edi?",
+        options: ["Franklar", "Langobardlar", "Vandallar", "Ostgotlar"],
+        correct: 1, // B
+        exp: "Langobardlar Yustinian vafotidan so‘ng Ispaniyani egallagan."
+      },
+      {
+        q: "28. Eronga qarshi kurashib, imperiyani zaiflashtirgan va arablar hujumiga duch kelgan imperator kim edi?",
+        options: ["Yustinian I", "Arkadiy", "Irakliy", "Yustin"],
+        correct: 2, // C
+        exp: "Irakliy Eron bilan urushib imperiyani zaiflashtirgan."
+      },
+      {
+        q: "29. Rus, ukrain va belarus xalqlarining ajdodlari kimlar hisoblanadi?",
+        options: ["Sharqiy slavyanlar", "G‘arbiy slavyanlar", "Janubiy slavyanlar", "Vengerlar"],
+        correct: 0, // A
+        exp: "Sharqiy slavyanlar rus, ukrain va belaruslarning ajdodidir."
+      },
+      {
+        q: "30. Slavyanlar o‘zlarini dastlab qanday ataganlar va uning ma'nosi nima?",
+        options: ["Ruslar — jangchilar", "Sloven — «tushunarli bir tilda so‘zlashuvchilar»", "Polyaklar — yer egalari", "Chexlar — knyazlar"],
+        correct: 1, // B
+        exp: "Slovenlar — «tushunarli bir tilda so‘zlashuvchilar» degan ma'noni anglatadi."
+      },
+      {
+        q: "31. Muqaddas Rim imperatori Genrix IV chex knyaziga qirollik tojini qachon in'om etgan?",
+        options: ["966-yilda", "1000-yilda", "1137-yilda", "1085-yilda"],
+        correct: 3, // D
+        exp: "Genrix IV 1085-yilda chex knyaziga qirollik toji bergan."
+      },
+      {
+        q: "32. Polsha cherkovi qachon arxiyepiskoplik rutbasini olib mustaqillikka erishgan?",
+        options: ["966-yilda", "1000-yilda", "1085-yilda", "1137-yilda"],
+        correct: 1, // B
+        exp: "Polsha cherkovi 1000-yilda arxiyepiskoplik rutbasini olgan."
+      },
+      {
+        q: "33. Meshko I ning vorisi kim bo‘lgan?",
+        options: ["Vladimir Monomax", "Yaroslav Donishmand", "Svyatoslav", "Boleslav I Jasur"],
+        correct: 3, // D
+        exp: "Meshko I ning vorisi Boleslav I Jasur edi."
+      },
+      {
+        q: "34. Kiyev Rusida boshqaruvni qo‘lga olish uchun qaysi xonadondan knyaz chaqirilgan?",
+        options: ["Karolinglar", "Shtaufenlar", "Ryuriklar", "Makiyavellar"],
+        correct: 2, // C
+        exp: "Kiyev Rusida boshqaruv uchun Ryuriklar xonadoni chaqirilgan."
+      },
+      {
+        q: "35. Ryurikning o‘g‘li kichik bo‘lgani sababli Kiyev Rusida hokimiyatni boshqargan vorisi kim edi?",
+        options: ["Knyaz Oleg", "Knyaz Igor", "Svyatoslav", "Vladimir"],
+        correct: 0, // A
+        exp: "Knyaz Oleg Ryurikning vorisi sifatida hokimiyatni boshqargan."
+      },
+      {
+        q: "36. Vladimir Monomax qachon hukmronlik qilgan va urushni qayerga ko‘chirgan?",
+        options: ["1019–1054, Vizantiyaga", "1113–1125, poloveslar yerlariga", "988–1015, Polshaga", "882–912, Bolgariyaga"],
+        correct: 1, // B
+        exp: "Vladimir Monomax 1113–1125-yillarda hukmronlik qilib, urushni poloveslar yerlariga ko‘chirgan."
+      },
+      {
+        q: "37. Genrix II (1014–1024) qanday siyosat yuritgan?",
+        options: ["Italiyada qolib hukmronlik qilgan", "Italiyadagi yirik feodallar bilan kifoyalanib, Germaniyada yashab islohot qilgan", "Vizantiyani bosib olgan", "Slavyanlarni bo‘ysundirgan"],
+        correct: 1, // B
+        exp: "Genrix II Italiya bilan cheklanib, asosan Germaniyada siyosat yuritgan."
+      },
+      {
+        q: "38. Vizantiya imperatori saroyida qizil rangli kiyimlarni kiyish kimga ruxsat etilgan edi?",
+        options: ["Barcha saroy amaldorlariga", "Faqat Rim papasiga", "Faqat imperatorning o‘ziga", "Xorijiy elchilarga"],
+        correct: 2, // C
+        exp: "Qizil rang faqat imperatorning o‘z libosida bo‘lishi mumkin edi."
+      },
+      {
+        q: "39. Kiyev Rusida monastirlar huzurida nimalar ochilgan?",
+        options: ["Savdo rastalari", "Harbiy qarorgohlar", "Teatrlar", "Maktablar"],
+        correct: 3, // D
+        exp: "Monastirlar huzurida maktablar ochilgan."
+      },
+      {
+        q: "40. Muqaddas Rim imperiyasiga nima uchun «muqaddas» degan nom berilgan?",
+        options: ["Xristian katolik cherkovi homiyligi ostida bo‘lgani uchun", "Parijda joylashgani uchun", "Faqat ruhoniylar boshqargani uchun", "Rim papasi asos solgani uchun"],
+        correct: 0, // A
+        exp: "Xristian katolik cherkovi homiyligi ostida bo‘lgani uchun «muqaddas» atalgan."
+      },
+      {
+        q: "41. Buyuk Moraviya parchalangach, uning hududida qaysi davlat asos solindi?",
+        options: ["Polsha", "Serbiya", "Chexiya", "Xorvatiya"],
+        correct: 2, // C
+        exp: "Buyuk Moraviya o‘rnida Chexiya davlati asos solindi."
+      },
+      {
+        q: "42. Xorvatiyada qaysi yozuv turi ustun bo‘lgan?",
+        options: ["Kirill yozuvi", "Grechcha", "Lotin yozuvi", "Slavyan run yozuvi"],
+        correct: 2, // C
+        exp: "Xorvatiyada Rim ta'siri bilan lotin yozuvi ustun bo‘lgan."
+      },
+      {
+        q: "43. Bolgariyada esa qaysi alifbo yetakchilik qilgan?",
+        options: ["Lotin alifbosi", "Alohida run alifbosi", "Kirill alifbosi", "Faqat yunon yozuvi"],
+        correct: 2, // C
+        exp: "Bolgariyada Konstantinopol ta'siri bilan kirill alifbosi yetakchilik qilgan."
+      },
+      {
+        q: "44. VI asrda slavyanlarning bir qismi qayerga siljigan edi?",
+        options: ["Volga bo‘yiga", "Skandinaviyaga", "Dunay daryosi solihiga", "Italiya yarim oroliga"],
+        correct: 2, // C
+        exp: "VI asrda slavyanlar Dunay daryosi solihiga siljiganlar."
+      },
+      {
+        q: "45. VI asrda Dunay daryosi solihiga siljib borgan slavyan qabilalari qanday sharoitda muloqot qilganlar?",
+        options: ["Grechcha gaplashganlar", "O‘zaro tushunarli bir tilda so‘zlashganlar", "Faqat ishoralar bilan tushunganlar", "Venger tilida so‘zlashganlar"],
+        correct: 1, // B
+        exp: "Ular o‘zaro tushunarli bir tilda so‘zlashganlar."
+      }
+    ];
+
+    let tIdx = 0, score = 0;
+
+    function loadTestQuestion() {
+      if (tIdx >= testQuestions.length) return;
+      const q = testQuestions[tIdx];
+      const counter = document.getElementById('q-counter');
+      const progress = document.getElementById('q-progress');
+      const qTitle = document.getElementById('q-title');
+      const optBox = document.getElementById('q-options');
+      const expBox = document.getElementById('q-explanation');
+      const stickyBar = document.getElementById('sticky-bar');
+
+      if(counter) counter.innerText = `${tIdx + 1} / ${testQuestions.length}`;
+      if(progress) progress.style.width = `${((tIdx) / testQuestions.length) * 100}%`;
+      if(qTitle) qTitle.innerText = q.q;
+
+      if(!optBox) return;
+      optBox.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectOpt(idx);
+        optBox.appendChild(btn);
+      });
+
+      if(expBox) expBox.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+    }
+
+    function selectOpt(selectedIdx) {
+      const q = testQuestions[tIdx];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.onclick = null;
+        if(idx === q.correct) btn.classList.add('correct');
+        else if(idx === selectedIdx) btn.classList.add('incorrect');
+      });
+
+      if(selectedIdx === q.correct) {
+        score++;
+      }
+
+      const exp = document.getElementById('q-explanation');
+      if(exp) {
+        exp.innerText = "💡 Izoh: " + q.exp;
+        exp.style.display = 'block';
+      }
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'flex';
+    }
+
+    function nextTestQuestion() {
+      tIdx++;
+      if (tIdx < testQuestions.length) {
+        loadTestQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const quizBody = document.getElementById('quiz-body');
+      const stickyBar = document.getElementById('sticky-bar');
+      const quizResult = document.getElementById('quiz-result');
+      const scoreElem = document.getElementById('q-score');
+      const fb = document.getElementById('q-feedback');
+
+      if(quizBody) quizBody.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+      if(quizResult) quizResult.style.display = 'flex';
+      if(scoreElem) scoreElem.innerText = `${score}/${testQuestions.length}`;
+      
+      if(fb) {
+        if(score >= 40) fb.innerText = "Ajoyib natija! 1-bo‘limni mukammal o‘zlashtiribsiz 🌟";
+        else if(score >= 32) fb.innerText = "Yaxshi natija, xatolar ustida yana bir bor ishlab takrorlang 👍";
+        else fb.innerText = "Bo‘lim matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      tIdx = 0; score = 0;
+      const quizBody = document.getElementById('quiz-body');
+      const quizResult = document.getElementById('quiz-result');
+      if(quizBody) quizBody.style.display = 'block';
+      if(quizResult) quizResult.style.display = 'none';
+      loadTestQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize all sections securely on load
+    initMatch();
+    loadFlashcard();
+    loadWrittenQuestion();
+    loadTestQuestion();
+  </script>
+</body>
+</html>

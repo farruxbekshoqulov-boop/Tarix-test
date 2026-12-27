@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>18-mavzu. Salib yurishlari</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --primary: #b45309;
+      --accent: #0284c7;
+      --gold: #f59e0b;
+      --card-bg: #fffbf0;
+      --text: #291104;
+      --text-muted: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: radial-gradient(circle at top, #3b1d0e 0%, #110904 70%, #050201 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 10px 10px 100px 10px;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border: 4px solid #b45309;
+      border-image: linear-gradient(to bottom, #f59e0b, #78350f, #f59e0b) 1;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(245, 158, 11, 0.15);
+      position: relative;
+    }
+
+    .palace-header {
+      text-align: center;
+      background: linear-gradient(135deg, #78350f, #b45309);
+      color: #fef3c7;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 15px rgba(120, 53, 15, 0.4);
+    }
+
+    .palace-header h1 {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+
+    .palace-header p {
+      font-size: 13px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fde68a;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1.5px solid #d97706;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 10px 2px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #78350f;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(133, 77, 14, 0.35);
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active { display: flex; }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topic-badge {
+      background: rgba(180, 83, 9, 0.15);
+      color: #854d0e;
+      border: 1px solid rgba(180, 83, 9, 0.4);
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px 0;
+      border: 1px solid #f59e0b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #b45309);
+      transition: width 0.3s ease;
+    }
+
+    /* MATCH GAME */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      background: #ffffff;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: #291104;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+      line-height: 1.35;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .match-btn.selected {
+      border-color: #854d0e;
+      background: #fef08a;
+      transform: scale(0.97);
+    }
+
+    .match-btn.matched {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s;
+    }
+
+    .match-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* FLASHCARD */
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+      border: 2px dashed #b45309;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 4px 0;
+      text-align: center;
+      min-height: 200px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .fc-q { font-size: 16px; font-weight: 800; line-height: 1.45; color: #291104; }
+    .fc-a {
+      font-size: 15px; font-weight: 700; color: #065f46;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7;
+      border-radius: 12px; padding: 14px; margin-top: 14px; line-height: 1.45; display: none;
+    }
+
+    /* WRITTEN EXAM */
+    .written-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .written-q {
+      font-size: 16px;
+      font-weight: 800;
+      color: #291104;
+      line-height: 1.45;
+    }
+
+    .written-input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      background: #fffbf0;
+      color: #291104;
+      font-weight: 600;
+    }
+
+    .written-input:focus {
+      border-color: #b45309;
+      background: #fff;
+    }
+
+    .written-feedback {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .written-feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .written-feedback.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+    }
+
+    /* TEST */
+    .q-title { font-size: 16px; font-weight: 800; text-align: left; color: #291104; line-height: 1.45; margin-bottom: 8px; }
+    .options-grid { display: flex; flex-direction: column; gap: 10px; }
+    
+    .opt-btn {
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #291104;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .opt-btn.correct { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; font-weight: 700; }
+    .opt-btn.incorrect { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+    
+    .exp-box {
+      background: #fef3c7;
+      border-left: 4px solid #b45309;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.45;
+      display: none;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #b45309, #854d0e);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(180, 83, 9, 0.4);
+      margin-top: 6px;
+    }
+
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fffbf0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 2px solid #b45309;
+      padding: 10px 16px 14px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .sticky-bottom-bar button {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .finish-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 0;
+    }
+
+    .finish-badge {
+      width: 75px; height: 75px; border-radius: 50%;
+      background: #fef3c7; border: 3px solid #b45309;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; color: #854d0e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-card">
+
+    <div class="palace-header">
+      <h1>18-mavzu. Salib yurishlari</h1>
+      <p>7-sinf Jahon tarixi (O'rta asrlar)</p>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tab-btn-match" onclick="switchTab('match')">🧩 Moslash</button>
+      <button class="tab-btn" id="tab-btn-cards" onclick="switchTab('cards')">🧠 Savol (40)</button>
+      <button class="tab-btn" id="tab-btn-written" onclick="switchTab('written')">✍️ Yozma (15)</button>
+      <button class="tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">📝 Test (40)</button>
+    </div>
+
+    <!-- 1. MOSLASH BO'LIMI -->
+    <div id="tab-match" class="tab-content active">
+      <div id="match-play-box">
+        <div class="header-bar">
+          <span class="topic-badge" id="match-stage-badge">Bosqich: 1 / 5</span>
+          <span id="match-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">Qoldi: 4 ta juftlik</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="match-progress"></div></div>
+        
+        <div class="match-grid">
+          <div class="match-column" id="match-col-left"></div>
+          <div class="match-column" id="match-col-right"></div>
+        </div>
+      </div>
+
+      <div id="match-finish-box" class="finish-state">
+        <div style="font-size: 45px;">📜</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha bosqichlar yakunlandi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          18-mavzuga oid atama va voqealarni mukammal mosladingiz. Endi Savol-javob yoki Yozma qismga o'ting!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('cards')">🧠 Savol-javob qismiga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch()">Qaytadan moslash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SAVOL-JAVOB TRENNAYOR (40 TA) -->
+    <div id="tab-cards" class="tab-content">
+      <div id="fc-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">18-mavzu Trenajyor</span>
+          <span id="fc-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="fc-progress"></div></div>
+
+        <div class="flashcard-area">
+          <div class="fc-q" id="fc-question">Yuklanmoqda...</div>
+          <div class="fc-a" id="fc-answer"></div>
+        </div>
+
+        <div>
+          <button class="action-btn" id="fc-toggle-btn" onclick="toggleAnswer()">👁 Javobni ko'rish</button>
+          <button class="action-btn" id="fc-next-btn" style="display:none;" onclick="nextFlashcard()">Keyingi savol ➔</button>
+        </div>
+      </div>
+
+      <div id="fc-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏰</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Barcha savollar tugadi!</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;">
+          Mavzuni to‘liq o‘rganib chiqdingiz. Endi yozma imtihon yoki test topshiring!
+        </p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="switchTab('written')">✍️ Yozma imtihonga o'tish ➔</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="restartCards()">Qaytadan takrorlash 🔄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. YOZMA JAVOB QISMI (15 TA) -->
+    <div id="tab-written" class="tab-content">
+      <div id="written-play-box">
+        <div class="header-bar">
+          <span class="topic-badge">Yozma Imtihon (Atama va Sanalar)</span>
+          <span id="written-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 15</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="written-progress"></div></div>
+
+        <div class="written-area">
+          <div class="written-q" id="written-question">Yuklanmoqda...</div>
+          <input type="text" id="written-user-answer" class="written-input" placeholder="Javobingizni shu yerga yozing..." autocomplete="off">
+          <div class="written-feedback" id="written-feedback"></div>
+        </div>
+
+        <button class="action-btn" id="written-submit-btn" onclick="checkWrittenAnswer()">Javobni tekshirish 🔍</button>
+        <button class="action-btn" id="written-next-btn" style="display:none;" onclick="nextWrittenQuestion()">Keyingi savol ➔</button>
+      </div>
+
+      <div id="written-finish-box" class="finish-state">
+        <div style="font-size: 45px;">🏆</div>
+        <div class="finish-badge" id="written-score">0/15</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Yozma sinov yakunlandi!</h2>
+        <p id="written-feedback-final" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartWritten()">Qaytadan yozma ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="switchTab('quiz')">📝 Test sinoviga o'tish ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEST SINOVI (40 TA) -->
+    <div id="tab-quiz" class="tab-content">
+      <div id="quiz-body">
+        <div class="header-bar">
+          <span class="topic-badge">18-mavzu Test Tahlili</span>
+          <span id="q-counter" style="font-size: 13px; font-weight: 800; color: var(--text-muted);">1 / 40</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="q-progress"></div></div>
+
+        <div class="q-title" id="q-title">Yuklanmoqda...</div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="exp-box" id="q-explanation"></div>
+      </div>
+
+      <div id="quiz-result" class="finish-state">
+        <div style="font-size: 45px;">🌟</div>
+        <div class="finish-badge" id="q-score">0/40</div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #291104;">Test Sinovi Yakunlandi!</h2>
+        <p id="q-feedback" style="font-size: 14.5px; color: var(--text-muted); max-width: 320px;"></p>
+        <div style="width: 100%; margin-top: 8px; display:flex; flex-direction:column; gap:8px;">
+          <button class="action-btn" onclick="restartTest()">Qaytadan ishlash 🔄</button>
+          <button class="action-btn" style="background: #fde68a; color: #78350f; box-shadow:none;" onclick="initMatch(); switchTab('match');">🧩 Boshidan boshlash</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sticky-bottom-bar" id="sticky-bar" style="display: none;">
+    <button class="action-btn" id="q-next-btn" onclick="nextTestQuestion()">Keyingi savol ➔</button>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+      
+      const targetBtn = document.getElementById(`tab-btn-${tab}`);
+      const targetTab = document.getElementById(`tab-${tab}`);
+      if(targetBtn) targetBtn.classList.add('active');
+      if(targetTab) targetTab.classList.add('active');
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 1. MOSLASHTIRISH O'YINI (matchStages)
+    // ==========================================
+    const matchStages = [
+      [
+        { id: 1, left: "1096–1270-yillar", right: "G'arbiy Yevropa feodallarining Yaqin Sharqqa uyushtirgan salib yurishlari davri" },
+        { id: 2, left: "1095-yil", right: "Papa Urban II Klermon shahrida salib yurishiga chaqiriq nutqini so'zlagan yil" },
+        { id: 3, left: "Quddus qirolligi", right: "Birinchi salib yurishi natijasida Yaqin Sharqda tuzilgan salibchilarning asosiy davlati" },
+        { id: 4, left: "Mayorat tizimi", right: "Ota-onadan qoladigan merosning faqat katta o'g'ilga berilish tartibi" }
+      ],
+      [
+        { id: 5, left: "Tampliyerlar", right: "Oq matoda qizil but tasviri tushirilgan libos kiygan diniy-ritsarlik ordeni" },
+        { id: 6, left: "Gospitalyerlar", right: "Qizil matoda oq but tasviri tushirilgan libos kiygan diniy-ritsarlik ordeni" },
+        { id: 7, left: "Tevton ritsarlari", right: "Oq matoda qora but tasviri tushirilgan libos kiygan diniy-ritsarlik ordeni" },
+        { id: 8, left: "1/3 qism", right: "Salibchilar Yaqin Sharqda bo'ysundirilgan dehqonlardan soliq sifatida olgan hosil ulushi" }
+      ],
+      [
+        { id: 9, left: "Imomiddin Zangiy", right: "Mosul va Halab oralig'idagi yerlarni egallab salibchilarga dastlabki ketma-ket zarbalarni bergan hukmdor" },
+        { id: 10, left: "1147–1149-yillar", right: "Fransiya va Germaniya qirollari boshchiligidagi Ikkinchi salib yurishi bo'lib o'tgan yillar" },
+        { id: 11, left: "Salohiddin Ayyubiy", right: "1187-yilda salibchilarni mag'lub etib, Quddusni qaytarib olgan Ayyubiylar davlati asoschisi" },
+        { id: 12, left: "1189–1192-yillar", right: "German imperatori, Fransiya va Angliya qirollari ishtirok etgan Uchinchi salib yurishi" }
+      ],
+      [
+        { id: 13, left: "Innokentiy III", right: "XII asr oxirida To'rtinchi salib yurishini tashkil etishga kirishgan Rim papasi" },
+        { id: 14, left: "1202–1204-yillar", right: "Salibchilar Konstantinopolni egallab Lotin imperiyasiga asos solgan To'rtinchi salib yurishi" },
+        { id: 15, left: "Isaak II Angel", right: "Ko'ziga mil tortilib taxtdan tushirilgan, salibchilarning Vizantiyaga hujumiga bahona bo'lgan imperator" },
+        { id: 16, left: "Stefan", right: "1212-yilda fransiyalik bolalarni fojiali yakun topगत Bolalar salib yurishiga boshlagan cho'pon bola" }
+      ],
+      [
+        { id: 17, left: "Lyudovik IX", right: "1269–1270-yillardagi sakkizinchi va so'nggi salib yurishiga boshchilik qilgan Fransiya qiroli" },
+        { id: 18, left: "Arbalet", right: "Salib yurishlari davomida yevropaliklar Sharqdan o'zlashtirgan takomillashgan kamon quroli" },
+        { id: 19, left: "Shamol tegirmoni", right: "Salibchilar Suriyada ko'rib, XII asrdan Yevropada ham qura boshlagan texnik inshoot" },
+        { id: 20, left: "Sinagoga", right: "Yahudiylarning Quddus egallanganda salibchilar tomonidan ichidagi odamlar bilan birga yoqib yuborilgan ibodatxonasi" }
+      ]
+    ];
+
+    let currentMatchStage = 0;
+    let selectedMatchBtn = null;
+    let matchesRemaining = 4;
+
+    function initMatch() {
+      currentMatchStage = 0;
+      const playBox = document.getElementById('match-play-box');
+      const finishBox = document.getElementById('match-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadMatchStage();
+    }
+
+    function loadMatchStage() {
+      if (currentMatchStage >= matchStages.length) return;
+      const pool = matchStages[currentMatchStage];
+      matchesRemaining = pool.length;
+      
+      const badge = document.getElementById('match-stage-badge');
+      const counter = document.getElementById('match-counter');
+      const progress = document.getElementById('match-progress');
+      
+      if(badge) badge.innerText = `Bosqich: ${currentMatchStage + 1} / ${matchStages.length}`;
+      if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+      if(progress) progress.style.width = `${((currentMatchStage) / matchStages.length) * 100}%`;
+      
+      let leftCards = pool.map(p => ({ id: p.id, text: p.left }));
+      let rightCards = pool.map(p => ({ id: p.id, text: p.right }));
+
+      leftCards.sort(() => 0.5 - Math.random());
+      rightCards.sort(() => 0.5 - Math.random());
+
+      const colLeft = document.getElementById('match-col-left');
+      const colRight = document.getElementById('match-col-right');
+      if(!colLeft || !colRight) return;
+
+      colLeft.innerHTML = '';
+      colRight.innerHTML = '';
+
+      leftCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colLeft.appendChild(btn);
+      });
+
+      rightCards.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'match-btn';
+        btn.innerText = c.text;
+        btn.dataset.id = c.id;
+        btn.onclick = () => onMatchClick(btn);
+        colRight.appendChild(btn);
+      });
+    }
+
+    function onMatchClick(btn) {
+      if (btn.classList.contains('matched') || btn === selectedMatchBtn) return;
+
+      if (!selectedMatchBtn) {
+        selectedMatchBtn = btn;
+        btn.classList.add('selected');
+      } else {
+        if (selectedMatchBtn.dataset.id === btn.dataset.id) {
+          btn.classList.add('matched');
+          selectedMatchBtn.classList.add('matched');
+          selectedMatchBtn.classList.remove('selected');
+          selectedMatchBtn = null;
+          matchesRemaining--;
+          const counter = document.getElementById('match-counter');
+          if(counter) counter.innerText = `Qoldi: ${matchesRemaining} ta juftlik`;
+
+          if (matchesRemaining === 0) {
+            currentMatchStage++;
+            setTimeout(() => {
+              if (currentMatchStage < matchStages.length) {
+                loadMatchStage();
+              } else {
+                const prog = document.getElementById('match-progress');
+                const playBox = document.getElementById('match-play-box');
+                const finishBox = document.getElementById('match-finish-box');
+                if(prog) prog.style.width = '100%';
+                if(playBox) playBox.style.display = 'none';
+                if(finishBox) finishBox.style.display = 'flex';
+              }
+            }, 500);
+          }
+        } else {
+          btn.classList.add('wrong');
+          selectedMatchBtn.classList.add('wrong');
+          
+          setTimeout(() => {
+            btn.classList.remove('wrong', 'selected');
+            if (selectedMatchBtn) selectedMatchBtn.classList.remove('wrong', 'selected');
+            selectedMatchBtn = null;
+          }, 400);
+        }
+      }
+    }
+
+    // ==========================================
+    // 2. SAVOL-JAVOB TRENAYORI (flashcards)
+    // ==========================================
+    const flashcards = [
+      { q: "1. Salib yurishlari nima va u nechanchi yillar oralig'ida bo'lib o'tgan?", a: "Salib yurishlari – G'arbiy Yevropa feodallarining Yaqin Sharqqa uyushtirgan bosqinchilik va talonchilik urushlari bo'lib, 1096–1270-yillar oralig'ida bo'lib o'tgan." },
+      { q: "2. XI asr oxirida Yaqin Sharqdagi qaysi siyosiy vaziyat salib yurishlari uchun qulay sharoit yaratdi?", a: "Kichik Osiyo yarimoroli saljuqiy turklar qo'lida edi va musulmon hukmdorlarning o'zaro urushlari xristian ziyoratchilariga xavf tug'dira boshlagan edi." },
+      { q: "3. Papa Urban II nechanchi yili va qaysi shahrida salib yurishiga chaqiriq nutqini so'zladi?", a: "1095-yilda Fransiyaning janubidagi Klermon shahrida to'plangan minglab kishilar huzurida nutq so'zlagan." },
+      { q: "4. Papa Urban II Klermon yig'inida qaysi muqaddas joyni ozod etishga chaqirdi va ishtirokchilarga nimani va'da qildi?", a: "Quddusdagi 'payg'ambar qabri'ni ozod etishga chaqirdi hamda qatnashchilarning gunohlari kechirilishini, halok bo'lganlar ruhining jannatga tushishini va'da qildi." },
+      { q: "5. Nima uchun ushbu bosqinchilik yurishlari ishtirokchilari 'salibchilar' deb atalgan?", a: "Xaloyiq matodan xoch (salib) kelsib, o'z kiyimlariga tikib olganliklari sababli 'salibchilar' nomini olganlar." },
+      { q: "6. Mayorat tizimi nima va u ritsarlarning salib yurishlarida qatnashishiga qanday ta'sir ko'rsatdi?", a: "Mayorat – merosning faqat katta o'g'ilga qoldirilishi tizimi bo'lib, merossiz qolgan kichik o'g'il-ritsarlar Sharqqa shon-shuhrat va boylik istab yo'l olganlar." },
+      { q: "7. Salib yurishlarida dehqonlar qanday umid bilan ishtirok etishgan?", a: "Dehqonlar og'ir hayot va qarzlardan qutulib, Sharqda yer-mulk hamda baxtli hayotga erishish umidida qatnashganlar." },
+      { q: "8. Salib yurishlarida gersoglar, graflar va qirollarning asosiy maqsadi nima edi?", a: "Yangi hududlar va fuqarolarni bo'ysundirib, o'z yer-mulklarini yanada kengaytirib olish." },
+      { q: "9. Birinchi salib yurishida ritsarlar qachondan va qaysi shahrida to'plana boshladilar?", a: "1096-yilning kuzidan Vizantiya poytaxti Konstantinopolda to'plana boshladilar." },
+      { q: "10. Vizantiya imperatori Aleksey I salibchilarni Kichik Osiyoga o'tkazishdan oldin ularga qanday shart qo'ydi?", a: "Yaqin Sharqda tuzilajak xristian davlatlari Vizantiyaga siyosiy qaram bo'lishi haqida vassallik qasamyodini qabul qildirdi." },
+      { q: "11. Birinchi salib yurishi natijasida salibchilar Yaqin Sharqda qaysi asosiy davlatni barpo etishdi?", a: "Asosiy davlat sifatida Quddus qirolligini barpo etishdi." },
+      { q: "12. Salibchilar Quddusni egallash chog'ida qanday xunrezliklarni amalga oshirdilar?", a: "Birgina jome masjidda 10 ming musulmonni qirib tashladilar, yahudiylarni sinagogada yoqib yubordilar." },
+      { q: "13. Salibchilar egallagan shaharlarda eshikka qalqon osib qo'yilishi nimani anglatardi?", a: "Bu uy barcha jihozlari bilan yangi ritsar-xo'jayinga o'tganligini bildirar edi." },
+      { q: "14. Yaqin Sharqda salibchilar mahalliy dehqonlardan qancha miqdorda soliq undirishgan?", a: "Hosilning 1/3 qismini soliqqa olishgan, shuningdek qirol va cherkovga ham soliq to'latishgan." },
+      { q: "15. Diniy-ritsarlik ordenlari qanday tashkilotlar edi?", a: "Yarim harbiy, yarim rohiblar birlashmalari bo'lib, xristian yerlarini qo'riqlash va kengaytirish uchun tuzilgan." },
+      { q: "16. Tampliyerlar, gospitalyerlar va tevton ritsarlarining liboslarida qanday but (xoch) belgilari bo'lgan?", a: "Tampliyerlarda – oq matoda qizil but, gospitalyerlarda – qizil matoda oq but, tevtonlarda – oq matoda qora but tasviri bo'lgan." },
+      { q: "17. XII asrdan salibchilarga qarshi birinchi bo'lib muvaffaqiyatli zarba bergan musulmon hukmdor kim edi?", a: "Saljuqiylar hukmdori Malikshohning ishonchli vakili Imomiddin Zangiy edi." },
+      { q: "18. Ikkinchi salib yurishi nechanchi yillarda sodir bo'ldi va kimlar boshchilik qildi?", a: "1147–1149-yillarda Fransiya va Germaniya qirollari boshchiligida sodir bo'ldi." },
+      { q: "19. Ikkinchi salib yurishining oqibati qanday tugadi?", a: "Yurish muvaffaqiyatsiz tugadi: nemislar Kichik Osiyoda tor-mor etildi, fransuzlar esa Damashqni egallay olmay orqaga qaytdilar." },
+      { q: "20. Salohiddin Ayyubiy nechanchi yili salibchilardan Quddusni qaytarib oldi?", a: "1187-yilda Quddusni salibchilardan qaytarib oldi." },
+      { q: "21. Uchinchi salib yurishi (1189–1192) nima sababdan tashkil etildi va unda kimlar qatnashdi?", a: "Salohiddin Ayyubiy Quddusni olgach tashkil etildi; unda German imperatori, Fransiya va Angliya qirollari qatnashdi, ammo u ham muvaffaqiyatsiz tugadi." },
+      { q: "22. To'rtinchi salib yurishi (1202–1204) qaysi Rim papasi tashabbusi bilan boshlandi?", a: "Papa Innokentiy III tashabbusi bilan boshlandi." },
+      { q: "23. To'rtinchi salib yurishida salibchilar Venetsiya shahriga kema uchun qancha pul to'lashlari kerak edi?", a: "85 ming kumush marka to'lashlari kerak edi." },
+      { q: "24. Pulning 1/3 qismini to'lay olmagan salibchilar Venetsiya talabi bilan qaysi xristian davlatiga hujum qilishdi?", a: "Venetsiyaning savdodagi raqibi bo'lgan Vizantiya imperiyasiga hujum qilishdi." },
+      { q: "25. Salibchilarning Vizantiyaga hujum qilishiga qanday rasmiy bahona ko'rsatildi?", a: "Ukasi tomonidan taxtdan tushirilib, ko'ziga mil tortilgan Isaak II Angelga taxtni qaytarish bahona qilindi." },
+      { q: "26. 1204-yilda salibchilar Konstantinopolni egallagach, uning xarobalarida qanday davlat tuzishdi?", a: "Lotin imperiyasi deb atalgan davlatni tuzishdi." },
+      { q: "27. Bolalar salib yurishi qaysi yili va qanday fojia bilan yakun topdi?", a: "1212-yilda sodir bo'ldi; Marselga kelgan bolalarni ikkita qulfurush savdogar Misrga olib borib, qul sifatida sotib yubordi." },
+      { q: "28. Qulfurush savdogarlarni keyinchalik kim qo'lga olib qatl ettirdi hamda bolalarni qaytardi?", a: "Germaniya imperatori Fridrix II ularni qatl ettirdi va Misr sultoni bilan bitim tuzib bolalarning bir qismini qaytardi." },
+      { q: "29. Sakkizinchi va so'nggi salib yurishiga nechanchi yillarda kim rahbarlik qildi?", a: "1269–1270-yillarda Fransiya qiroli Lyudovik IX rahbarlik qildi." },
+      { q: "30. XIII asr oxiridan G'arbiy Yevropada sodir bo'lgan qaysi o'zgarishlar salib yurishlarining to'xtashiga olib keldi?", a: "Ishlab chiqarish va dehqonchilik yuksalishi, shaharlar rivoji, qirol hokimiyatining markazlashuvi va Rim papalarining siyosiy mavqeyi tushishi." },
+      { q: "31. Salib yurishlari natijasida yevropaliklar Sharqdan qaysi yangi ekinlar va mevalarni o'zlashtirishdi?", a: "Limon, o'rik, sholi, grechixa, tarvuz va shakarqamish kabi ekinlarni keltirib ekishdi." },
+      { q: "32. Salib yurishlari davrida texnika va harbiy sohada Yevropaga Sharqdan nimalar kirib keldi?", a: "Arbalet, temirni toblash, gazlama to'qish usullari, shamol tegirmonlari va aloqa kaptarlari." },
+      { q: "33. Yevropaliklar Suriyada ko'rib, XII asrdan Yevropada ham qura boshlagan texnik inshoot nima?", a: "Shamol tegirmoni." },
+      { q: "34. Yevropaliklarning shaxsiy gigiyena va turmush tarzida Sharqdan o'rgangan eng katta ijobiy o'zgarishi nima bo'ldi?", a: "Pokiza va issiq hammomlardan foydalanishni hamda tez-tez kiyim almashtirishni o'rgandilar." },
+      { q: "35. Salibchilarning Sharqda o'z oldiga qo'ygan asosiy siyosiy maqsadi amalga oshdimi?", a: "Yo'q, Sharqda kuchli xristian davlatini yaratish maqsadi amalga oshmadi, barcha egallangan yerlar musulmonlarga qaytdi." },
+      { q: "36. Salib yurishlarida xristianlikning asosiy timsoli bo'lgan xochga sig'inish nechanchi asrda rasmiy tus olgan edi?", a: "IV asrda rasmiy tus olgan edi." },
+      { q: "37. Imomiddin Zangiyning o'g'li Nuriddin Zangiy nechanchi yili taxtga o'tirib salibchilarga qarshi urush boshladi?", a: "1146-yilda taxtga o'tirib urush boshlagan." },
+      { q: "38. To'rtinchi salib yurishi uchun salibchilar Venetsiyaga va'da qilgan pulning qancha qismini to'lay olishmadi?", a: "Deyarli 1/3 (uchdan bir) qismini to'lay olishmadi." },
+      { q: "39. Xristianlar rivoyatiga ko'ra Iso payg'ambar qayerda dafn etilgan deb hisoblangan?", a: "Falastinning Quddus (Iyerusalim) shahrida dafn etilgan deb hisoblangan." },
+      { q: "40. Vizantiyadagi Lotin imperiyasi nima sababdan uzoq yashamay bo'linib ketdi?", a: "Mahalliy yunonlarning mardonavor qarshiligi tufayli yerlarni to'liq bo'ysundira olmadi va mayda knyazliklarga bo'linib ketdi." }
+    ];
+
+    let fcIdx = 0;
+    function loadFlashcard() {
+      const card = flashcards[fcIdx];
+      const counter = document.getElementById('fc-counter');
+      const progress = document.getElementById('fc-progress');
+      const question = document.getElementById('fc-question');
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+
+      if(counter) counter.innerText = `${fcIdx + 1} / ${flashcards.length}`;
+      if(progress) progress.style.width = `${((fcIdx + 1) / flashcards.length) * 100}%`;
+      if(question) question.innerText = card.q;
+      if(answer) {
+        answer.innerText = card.a;
+        answer.style.display = 'none';
+      }
+      if(toggleBtn) toggleBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function toggleAnswer() {
+      const answer = document.getElementById('fc-answer');
+      const toggleBtn = document.getElementById('fc-toggle-btn');
+      const nextBtn = document.getElementById('fc-next-btn');
+      if(answer) answer.style.display = 'block';
+      if(toggleBtn) toggleBtn.style.display = 'none';
+      if(nextBtn) nextBtn.style.display = 'block';
+    }
+
+    function nextFlashcard() {
+      fcIdx++;
+      if (fcIdx < flashcards.length) {
+        loadFlashcard();
+      } else {
+        const playBox = document.getElementById('fc-play-box');
+        const finishBox = document.getElementById('fc-finish-box');
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCards() {
+      fcIdx = 0;
+      const playBox = document.getElementById('fc-play-box');
+      const finishBox = document.getElementById('fc-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadFlashcard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 3. YOZMA IMTIHON (writtenQuestions)
+    // ==========================================
+    const writtenQuestions = [
+      { q: "1. G'arbiy Yevropa feodallarining Yaqin Sharqqa bosqinchilik yurishlari bo'lib o'tgan yillar oralig'i qaysi?", answers: ["1096-1270", "1096–1270-yillar"], hint: "1096–1270-yillar" },
+      { q: "2. 1095-yilda Klermon shahrida salib yurishiga chaqiriq nutqi so'zlagan Rim papasi kim?", answers: ["urban ii", "urban 2"], hint: "Urban II" },
+      { q: "3. Klermon ibodat yig'ini bo'lib o'tgan mamlakat qaysi?", answers: ["fransiya"], hint: "Fransiya" },
+      { q: "4. Merosning faqat katta o'g'ilga qoldirilishi tartibi qanday ataladi?", answers: ["mayorat"], hint: "Mayorat" },
+      { q: "5. Birinchi salib yurishi natijasida Yaqin Sharqda tuzilgan salibchilarning bosh davlati qaysi?", answers: ["quddus qirolligi"], hint: "Quddus qirolligi" },
+      { q: "6. Salibchilar Quddusni egallaganda yahudiylarni ichida yoqib yuborgan ibodatxona qanday ataladi?", answers: ["sinagoga"], hint: "Sinagoga" },
+      { q: "7. Salibchilar Yaqin Sharqdagi mahalliy dehqonlardan hosilning qancha qismini soliqqa olganlar?", answers: ["1/3", "uchdan bir"], hint: "1/3 qismini" },
+      { q: "8. Oq matoda qizil but tasvirli kiyim kiygan diniy-ritsarlik ordeni nomi nima?", answers: ["tampliyerlar", "tampliyer"], hint: "Tampliyerlar" },
+      { q: "9. 1187-yilda salibchilarni mag'lub etib Quddusni ozod qilgan musulmon hukmdori kim?", answers: ["salohiddin ayyubiy"], hint: "Salohiddin Ayyubiy" },
+      { q: "10. To'rtinchi salib yurishini tashkil etgan va boshqargan Rim papasi kim?", answers: ["innokentiy iii", "innokentiy 3"], hint: "Innokentiy III" },
+      { q: "11. 1204-yilda salibchilar Vizantiya xarobalarida tuzgan davlat nomi nima?", answers: ["lotin imperiyasi"], hint: "Lotin imperiyasi" },
+      { q: "12. 1212-yilda fojiali yakun topgan yurishga rahbarlik qilgan fransiyalik cho'pon bola kim?", answers: ["stefan"], hint: "Stefan" },
+      { q: "13. 1269–1270-yillardagi sakkizinchi salib yurishiga rahbarlik qilgan Fransiya qiroli kim?", answers: ["lyudovik ix", "lyudovik 9"], hint: "Lyudovik IX" },
+      { q: "14. Yevropaliklar Suriyada ko'rib, XII asrdan Yevropada qura boshlagan texnik inshoot nima?", answers: ["shamol tegirmoni"], hint: "Shamol tegirmoni" },
+      { q: "15. Xristianlikda xochga sig'inish nechanchi asrda rasmiy tus olgan edi?", answers: ["iv asr", "iv"], hint: "IV asr" }
+    ];
+
+    let wIdx = 0, wScore = 0;
+
+    function loadWrittenQuestion() {
+      if (wIdx >= writtenQuestions.length) return;
+      const q = writtenQuestions[wIdx];
+      const counter = document.getElementById('written-counter');
+      const progress = document.getElementById('written-progress');
+      const question = document.getElementById('written-question');
+      const input = document.getElementById('written-user-answer');
+      const feedback = document.getElementById('written-feedback');
+      const submitBtn = document.getElementById('written-submit-btn');
+      const nextBtn = document.getElementById('written-next-btn');
+
+      if(counter) counter.innerText = `${wIdx + 1} / ${writtenQuestions.length}`;
+      if(progress) progress.style.width = `${((wIdx) / writtenQuestions.length) * 100}%`;
+      if(question) question.innerText = q.q;
+      if(input) {
+        input.value = '';
+        input.disabled = false;
+      }
+      if(feedback) {
+        feedback.style.display = 'none';
+        feedback.className = 'written-feedback';
+      }
+      if(submitBtn) submitBtn.style.display = 'block';
+      if(nextBtn) nextBtn.style.display = 'none';
+    }
+
+    function checkWrittenAnswer() {
+      const input = document.getElementById('written-user-answer');
+      if(!input) return;
+      let userVal = input.value.trim().toLowerCase().replace(/['‘’`]/g, "'");
+      if (!userVal) {
+        alert("Iltimos, javob kiriting!");
+        return;
+      }
+
+      const q = writtenQuestions[wIdx];
+      
+      const isCorrect = q.answers.some(ans => {
+        const cleanAns = ans.toLowerCase().replace(/['‘’`]/g, "'");
+        return userVal === cleanAns || userVal.includes(cleanAns);
+      });
+
+      showWrittenFeedback(isCorrect, q.hint);
+    }
+
+    function showWrittenFeedback(isCorrect, hint) {
+      const fb = document.getElementById('written-feedback');
+      const input = document.getElementById('written-user-answer');
+      if(fb) {
+        fb.style.display = 'block';
+        if (isCorrect) {
+          wScore++;
+          fb.className = 'written-feedback correct';
+          fb.innerHTML = `✅ To‘g‘ri! Barakalla. (Javob kaliti: <b>${hint}</b>)`;
+        } else {
+          fb.className = 'written-feedback incorrect';
+          fb.innerHTML = `❌ Noto‘g‘ri. To‘g‘ri javob: <b>${hint}</b> edi.`;
+        }
+      }
+      if(input) input.disabled = true;
+      const subBtn = document.getElementById('written-submit-btn');
+      const nxtBtn = document.getElementById('written-next-btn');
+      if(subBtn) subBtn.style.display = 'none';
+      if(nxtBtn) nxtBtn.style.display = 'block';
+    }
+
+    function nextWrittenQuestion() {
+      wIdx++;
+      if (wIdx < writtenQuestions.length) {
+        loadWrittenQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const playBox = document.getElementById('written-play-box');
+        const finishBox = document.getElementById('written-finish-box');
+        const scoreElem = document.getElementById('written-score');
+        const fbFinal = document.getElementById('written-feedback-final');
+
+        if(playBox) playBox.style.display = 'none';
+        if(finishBox) finishBox.style.display = 'flex';
+        if(scoreElem) scoreElem.innerText = `${wScore}/${writtenQuestions.length}`;
+        if(fbFinal) {
+          if(wScore >= 13) fbFinal.innerText = "Ajoyib! Mavzuni yozma ravishda mukammal o‘zlashtiribsiz 🌟";
+          else if(wScore >= 10) fbFinal.innerText = "Yaxshi natija, xatolar ustida ishlab takrorlang 👍";
+          else fbFinal.innerText = "Mavzu matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartWritten() {
+      wIdx = 0; wScore = 0;
+      const playBox = document.getElementById('written-play-box');
+      const finishBox = document.getElementById('written-finish-box');
+      if(playBox) playBox.style.display = 'block';
+      if(finishBox) finishBox.style.display = 'none';
+      loadWrittenQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 4. TEST SINOVI (testQuestions)
+    // ==========================================
+    const testQuestions = [
+      {
+        q: "1. Salib yurishlari Yevropa tarixida qanday xarakterdagi urushlar bo'lgan va u nechanchi yillarni o'z ichiga oladi?",
+        options: [
+          "A) Sharqiy Yevropani mo'g'ullardan himoya qilish urushlari; 1200–1350-yillar",
+          "B) Vizantiyani Usmoniylarga qarshi qutqarish urushlari; 1000–1150-yillar",
+          "C) G'arbiy Yevropa feodallarining Yaqin Sharqqa bosqinchilik va talonchilik urushlari; 1096–1270-yillar",
+          "D) Rim papasining yeretiklarga qarshi ichki cherkov urushlari; 1150–1290-yillar"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Salib yurishlari G'arbiy Yevropa feodallarining Yaqin Sharqqa bosqinchilik urushlari bo'lib, 1096–1270-yillarda kechgan."
+      },
+      {
+        q: "2. Papa Urban II 1095-yilda salib yurishiga chaqiriq nutqini qaysi mamlakatning qaysi shahrida so'zlagan edi?",
+        options: [
+          "A) Fransiyaning Klermon shahrida",
+          "B) Germaniyaning Maynts shahrida",
+          "C) Italiyaning Rim shahrida",
+          "D) Angliyaning London shahrida"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Papa Urban II 1095-yilda Fransiyaning janubidagi Klermon shahrida to'planganlar oldida nutq so'zlaydi."
+      },
+      {
+        q: "3. Mayorat tizimi sharoitida ritsarlarning salib yurishlarida ommaviy ishtirok etish sababi qaysi javobda to'g'ri ko'rsatilgan?",
+        options: [
+          "A) Meros faqat kichik o'g'ilga tegishli bo'lgani uchun katta o'g'illar qatnashgan",
+          "B) Mayorat bo'yicha barcha o'g'illar teng ulush olgani sababli pul yig'ishgan",
+          "C) Ritsarlar faqat Rim papasining majburiy harbiy chaqiruv qonuniga bo'ysunishgan",
+          "D) Meros faqat katta o'g'ilga qolishi sababli, merossiz kichik o'g'illar Sharqda boylik va shon-shuhrat izlashgan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Mayorat bo'yicha meros katta o'g'ilga qolgani sababli, kichik o'g'illar Sharqqa boylik va shon-shuhrat istab kelganlar."
+      },
+      {
+        q: "4. Birinchi salib yurishi qatnashchilari 1096-yilning kuzida qaysi shahrida to'plana boshladilar va ulardan kim vassallik qasamyodini qabul qildirdi?",
+        options: [
+          "A) Klermonda – Papa Urban II",
+          "B) Konstantinopolda – Vizantiya imperatori Aleksey I",
+          "C) Venetsiyada – knyaz Isaak II Angel",
+          "D) Rimda – Papa Innokentiy III"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Ular Konstantinopolda to'plandilar va imperator Aleksey I ularga vassallik qasamyodini qabul qildirdi."
+      },
+      {
+        q: "5. Birinchi salib yurishi natijasida salibchilar egallagan asosiy hududda barpo etilgan markaziy salibchi davlati qaysi edi?",
+        options: [
+          "A) Antioxiya knyazligi",
+          "B) Edessa grafiyligi",
+          "C) Lotin imperiyasi",
+          "D) Quddus qirolligi"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Salibchilar barpo etgan davlatlar orasida Quddus qirolligi ularning asosiy davlati edi."
+      },
+      {
+        q: "6. Salibchilar Yaqin Sharqda mahalliy dehqonlarni bo'ysundirgach, ulardan soliq sifatida hosilning qancha qismini undira boshladilar?",
+        options: [
+          "A) Hosilning 1/3 qismini",
+          "B) Hosilning 1/10 qismini",
+          "C) Hosilning teng yarmini (1/2)",
+          "D) Hosilning 1/5 qismini"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Yangi salibchi-xo'jayinlar mahalliy dehqonlardan hosilning 1/3 qismini soliqqa ola boshlaydi."
+      },
+      {
+        q: "7. Salib yurishlari davrida tashkil etilgan diniy-ritsarlik ordenlarining liboslaridagi farqli belgilari qaysi javobda to'liq va to'g'ri ko'rsatilgan?",
+        options: [
+          "A) Tampliyerlar – qizil matoda oq but; Gospitalyerlar – oq matoda qora but; Tevtonlar – oq matoda qizil but",
+          "B) Tampliyerlar – oq matoda sariq but; Gospitalyerlar – ko'k matoda oq but; Tevtonlar – qizil matoda qora but",
+          "C) Tampliyerlar – oq matoda qizil but; Gospitalyerlar – qizil matoda oq but; Tevtonlar – oq matoda qora but",
+          "D) Tampliyerlar – qora matoda oq but; Gospitalyerlar – oq matoda qizil but; Tevtonlar – ko'k matoda sariq but"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Tampliyerlarda – oq matoda qizil but, Gospitalyerlarda – qizil matoda oq but, Tevtonlarda – oq matoda qora but bo'lgan."
+      },
+      {
+        q: "8. XII asrda saljuqiylar hukmdori Malikshohning ishonchli vakili Imomiddin Zangiy va uning o'g'li Nuriddin Zangiy qaysi hududlarda salibchilarga dastlabki og'ir zarbalarni berishdi?",
+        options: [
+          "A) Qohira va Aleksandriya oralig'ida",
+          "B) Mosul va Halab oralig'idagi yerlarda",
+          "C) Konstantinopol va Nikiya sohillarida",
+          "D) Bag'dod va Sheroz viloyatlarida"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Imomiddin Zangiy Mosul va Halab oralig'idagi yerlarni egallab salibchilarga zarba berdi."
+      },
+      {
+        q: "9. 1147–1149-yillardagi Ikkinchi salib yurishida qaysi Yevropa mamlakatlarining qirollari qatnashgan va u qanday yakunlangan?",
+        options: [
+          "A) Angliya va Ispaniya qirollari; Quddusni qaytarib olishgan",
+          "B) Italiya va Vengriya qirollari; Vizantiyani bo'ysundirishgan",
+          "C) Polsha va Chexiya qirollari; Misrni egallashgan",
+          "D) Fransiya va Germaniya qirollari; mag'lubiyat va muvaffaqiyatsizlik bilan tugagan"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Fransiya va Germaniya qirollari boshchiligidagi Ikkinchi salib yurishi muvaffaqiyatsizlikka uchragan."
+      },
+      {
+        q: "10. 1187-yilda salibchilarga qat'iy zarba berib, Quddusni ulardan ozod qilgan mashhur musulmon hukmdori kim edi?",
+        options: [
+          "A) Salohiddin Ayyubiy",
+          "B) Imomiddin Zangiy",
+          "C) Nuriddin Zangiy",
+          "D) Sayfuddin Qutuz"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Salohiddin Ayyubiy 1187-yilda salibchilardan Quddusni tortib oldi."
+      },
+      {
+        q: "11. 1189–1192-yillardagi Uchinchi salib yurishida ishtirok etgan Yevropa hukmdorlari tarkibi qaysi javobda to'g'ri berilgan?",
+        options: [
+          "A) Ispaniya qiroli, Rim papasi va Vizantiya imperatori",
+          "B) Vengriya qiroli, Polsha knyazi va Shvetsiya qiroli",
+          "C) German imperatori, Fransiya va Angliya qirollari",
+          "D) Rossiya knyazi, Daniya va Norvegiya qirollari"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Uchinchi salib yurishida German imperatori, Fransiya va Angliya qirollari ishtirok etishgan."
+      },
+      {
+        q: "12. To'rtinchi salib yurishida (1202–1204) salibchilar Venetsiya shahriga kemalar uchun qancha haq to'lashni zimmalariga olgan edilar?",
+        options: [
+          "A) 50 ming oltin dinor",
+          "B) 85 ming kumush marka",
+          "C) 100 ming florin",
+          "D) 30 ming kumush tanga"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Salibchilar Venetsiyaga 85 ming kumush marka pul to'lashni zimmalariga olgan edilar."
+      },
+      {
+        q: "13. To'rtinchi salib yurishida salibchilar va'da qilingan pulning deyarli 1/3 qismini to'lay olmagach, Venetsiya ularni qaysi shahar va davlatga qarshi urushga boshladi?",
+        options: [
+          "A) Venetsiyaning savdodagi raqibi – Vizantiyaning Konstantinopol shahriga qarshi",
+          "B) Fotimiylar xalifaligining Qohira shahriga qarshi",
+          "C) Saljuqiylar davlatining Konya shahriga qarshi",
+          "D) Ayyubiylar davlatining Damashq shahriga qarshi"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Salibchilar Venetsiyaning savdodagi raqibi Vizantiyaga qarshi urush boshlashga majbur bo'lishgan."
+      },
+      {
+        q: "14. 1204-yilda salibchilar Konstantinopolni bosib olgach, uning xarobalarida qanday davlat barpo etishdi?",
+        options: [
+          "A) Quddus qirolligi",
+          "B) Vizantiya respublikasi",
+          "C) Venetsiya imperiyasi",
+          "D) Lotin imperiyasi"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Salibchilar Vizantiya xarobalarida Lotin imperiyasi deb atalgan davlat tuzadilar."
+      },
+      {
+        q: "15. 1212-yildagi Bolalar salib yurishida fransiyalik Stefan boshchiligidagi olomon Marselga kelgach, ularga nisbatan qanday fojiali voqea sodir bo'ldi?",
+        options: [
+          "A) Ularni Vizantiya imperatori o'z armiyasiga yollab oldi",
+          "B) Ikki qulfurush savdogar ularni kemada Misrga olib borib, qul qilib sotib yubordi",
+          "C) Ular O'rtayer dengizida to'fonga yo'liqib barchasi halok bo'ldi",
+          "D) Ular Quddusga yetib borib tinchlik shartnomasini imzoladilar"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Ikki qulfurush savdogar bolalarni Misrga olib borib, qul sifatida sotib yuboradi."
+      },
+      {
+        q: "16. Bolalarni Misrga olib borib qullikka sotgan jinoyatchi qulfurushlarni keyinchalik kim qo'lga olib qatl ettirgan edi?",
+        options: [
+          "A) Fransiya qiroli Lyudovik IX",
+          "B) Papa Innokentiy III",
+          "C) Germaniya imperatori Fridrix II",
+          "D) Angliya qiroli Genrix II"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Germaniya imperatori Fridrix II ikkala jinoyatchi qulfurushni qatl ettiradi va bolalarni qaytaradi."
+      },
+      {
+        q: "17. Sakkizinchi va so'nggi salib yurishlari (1269–1270-yillar) qaysi hukmdor boshchiligida o'tkazildi?",
+        options: [
+          "A) Fransiya qiroli Lyudovik IX",
+          "B) Angliya qiroli Genrix III",
+          "C) German imperatori Otton IV",
+          "D) Ispaniya qiroli Ferdinand"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Fransiya qiroli Lyudovik IX ning 1269–1270-yillardagi sakkizinchi salib yurishi so'nggisi bo'ladi."
+      },
+      {
+        q: "18. XIII asr oxiridan G'arbiy Yevropada sodir bo'lgan qaysi iqtisodiy va siyosiy jarayon salib yurishlarining to'xtashiga asosiy sabab bo'ldi?",
+        options: [
+          "A) Vabo epidemiyasi tufayli ritsarlar sonining kamayib ketishi",
+          "B) Yevropa qirollarining islom dinini qabul qilib tinchlik tuzishi",
+          "C) Ishlab chiqarish va shaharlar o'sishi, markazlashgan davlatlar shakllanib ritsarlarning qirol xizmatiga o'tishi",
+          "D) Rim papasining barcha salibchilar qo'shinini tarqatib yuborish haqidagi farmoni"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Ishlab chiqarish kuchlari o'sishi, shaharlar yuksaltirishi va qirol hokimiyati markazlashuvi yurishlarni to'xtatgan."
+      },
+      {
+        q: "19. Salib yurishlari natijasida yevropaliklar Sharqdan qaysi qishloq xo'jaligi ekinlari va mevalarni o'zlashtirib, Yevropada ekila boshlandi?",
+        options: [
+          "A) Pomidor, kartoshka, makkajo'xori va kakao",
+          "B) Limon, o'rik, sholi, grechixa, tarvuz va shakarqamish",
+          "C) Choy, tut, qora murch va papirus",
+          "D) Zaytun, uzum, xurmo va anjir"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Yevropaga limon, o'rik, sholi, grechixa, tarvuz va shakarqamish keltirilib ekila boshlanadi."
+      },
+      {
+        q: "20. Salib yurishlari davrida yevropaliklar Suriyada ko'rib, XII asrdan e'tiboran Yevropada ham qura boshlagan texnik inshoot qaysi?",
+        options: [
+          "A) Suv charxpalaklari",
+          "B) Seysmograf moslamalari",
+          "C) Shamol tegirmonlari",
+          "D) Akveduk ko'priklari"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Salibchilar Suriyada ko'rgan shamol tegirmonlari XII asrdan Yevropada ham qurila boshlaydi."
+      },
+      {
+        q: "21. Salib yurishlaridan so'ng yevropaliklar turmush tarzida Sharqdan o'rgangan eng muhim shaxsiy gigiyena va tozalik ko'nikmasi nima bo'ldi?",
+        options: [
+          "A) Pokiza va issiq hammomlardan foydalanish hamda kiyim almashtirish",
+          "B) Faqat sovuq daryo suvlarida kuniga uch mahal cho'milish",
+          "C) Faqat kiyimlarga atir va dorivor giyohlar sepib yurish",
+          "D) Faqat shoyi kiyimlar kiyib, poyabzalsiz yurish"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Yevropaliklar Sharqdan pokiza va issiq hammomlardan foydalanishni hamda kiyim almashtirishni o'rgandilar."
+      },
+      {
+        q: "22. Xristianlar rivoyatiga ko'ra Iso payg'ambar dafn etilgan muqaddas shahar qaysi edi?",
+        options: [
+          "A) Rim",
+          "B) Konstantinopol",
+          "C) Nazaret",
+          "D) Quddus (Iyerusalim)"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Xristianlar rivoyatlariga ko'ra Iso payg'ambar dafn etilgan shahar Quddus edi."
+      },
+      {
+        q: "23. Papa Urban II Klermon shahrida so'zlagan nutqida Falastin yerlarini qanday iboralar bilan ta'riflagan edi?",
+        options: [
+          "A) 'Oltin va kumush konlariga boy bo'lgan marmar o'lka'",
+          "B) 'Sut va asal daryo bo'lib oqadigan, yerning kindigi va jannatmakon hosildor o'lka'",
+          "C) 'Qadimgi buyuk imperatorlar yashagan eng boy Yevropa shahri'",
+          "D) 'To'rtta daryo tutashgan, ipak va chinni idishlar yurti'"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Papa Falastinda 'sut va asal daryo bo'lib oqishi, Quddus yerning kindigi, jannatmakon hosildor yer' ekanini ta'kidlagan."
+      },
+      {
+        q: "24. Katolik cherkovi salib yurishida ishtirok etgan dehqonlar uchun qanday alohida imtiyozlarni e'lon qildi?",
+        options: [
+          "A) Ularga darhol ritsarlik unvoni va oltin tangalar berilishi",
+          "B) Ularning yerlari cherkovga xususiy mulk qilib o'tkazilishi",
+          "C) Ularning qarzlaridan kechilishi va oilalari cherkov himoyasiga o'tishi",
+          "D) Ularga Yevropadagi shaharlardan xususiy ustaxonalar ajratilishi"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Katolik cherkovi dehqonlarga qarzlaridan kechilishini va oilalari cherkov himoyasiga o'tishini e'lon qildi."
+      },
+      {
+        q: "25. Birinchi salib yurishida Quddus egallangach, salibchilar birgina jome masjidda qancha musulmonni shafqatsizlarcha qirib tashladilar?",
+        options: [
+          "A) 10 ming musulmonni",
+          "B) 50 ming musulmonni",
+          "C) 1 ming musulmonni",
+          "D) 100 ming musulmonni"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Salibchilar Quddusni egallashda birgina jome masjidda 10 ming musulmonni qirib tashlaydilar."
+      },
+      {
+        q: "26. Yaqin Sharqda salibchilar o'z hokimiyatini o'rnatgach, mahalliy aholiga munosabati darslikda qanday bayon etilgan?",
+        options: [
+          "A) Aholini barcha soliqlardan ozod qilib, xristianlikni ixtiyoriy qilganlar",
+          "B) Mahalliy dehqonlarni yerlari bilan birga sotib yuborganlar",
+          "C) Barcha mahalliy aholini Yevropaga qul qilib haydab ketganlar",
+          "D) Mahalliy dehqonlarni qaram qilib, 1/3 hosilni soliqqa olganlar hamda qirol va cherkovga soliq solganlar"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Salibchilar dehqonlarni qaram qilib, 1/3 hosilni soliqqa olishgan hamda qirol va cherkovga soliq to'latishgan."
+      },
+      {
+        q: "27. Saljuqiylar hukmdori Malikshohning ishonchli vakili Imomiddin Zangiy va uning o'g'li Nuriddin Zangiy qaysi yili taxtga o'tirib salibchilarga qarshi kurashni davom ettirdi?",
+        options: [
+          "A) 1099-yilda",
+          "B) 1146-yilda",
+          "C) 1187-yilda",
+          "D) 1204-yilda"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Nuriddin Zangiy 1146-yilda otasi o'rniga taxtga o'tirib, salibchilarga qarshi urushga otlanadi."
+      },
+      {
+        q: "28. Salohiddin Ayyubiy qaysi mamlakatda hokimiyatni to'liq egallab, o'z davlatiga asos solgan va salibchilarga qarshi kurashgan edi?",
+        options: [
+          "A) Suriyada",
+          "B) Iroqda",
+          "C) Misrda",
+          "D) Eronda"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Salohiddin Misrda hokimiyatni egallab, Ayyubiylar davlatini tuzadi va Quddusni ozod qiladi."
+      },
+      {
+        q: "29. To'rtinchi salib yurishiga tayyorgarlik ko'rishda salibchilar Venetsiya bilan qanday kelishuv imzolagan edilar?",
+        options: [
+          "A) Qo'shinni dengiz orqali kemalarda Falastinga olib o'tish evaziga 85 ming kumush marka to'lash",
+          "B) Venetsiya flotini sotib olish va O'rtayer dengizini ikkiga bo'lish",
+          "C) Venetsiya savdogarlariga Quddusda alohida bozor ajratib berish",
+          "D) Venetsiya harbiy qo'shinini mutlaq ritsar qilib qabul qilish"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Salibchilar Venetsiya bilan qo'shinni dengiz orqali olib o'tish uchun 85 ming kumush marka to'lashga kelishgan."
+      },
+      {
+        q: "30. To'rtinchi salib yurishida salibchilar Vizantiyaga hujum qilib, qaysi shaharni o'zlari egallab, Lotin imperiyasini tuzdilar?",
+        options: [
+          "A) Antioxiya",
+          "B) Edessa",
+          "C) Nikiya",
+          "D) Konstantinopol"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Salibchilar Konstantinopolni egallab, Vizantiya xarobalarida Lotin imperiyasini tuzadilar."
+      },
+      {
+        q: "31. Salib yurishlari davrida yevropaliklar harbiy sohada Sharqdan o'zlashtirgan va takomillashtirgan otish quroli qaysi edi?",
+        options: [
+          "A) Mushaket",
+          "B) Arbalet",
+          "C) Zambarak",
+          "D) Katapulta"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Texnika sohasida arbalet, temirni toblash va gazlama to'qish usullari o'zlashtiriladi."
+      },
+      {
+        q: "32. Salib yurishlari davomida Yevropada aloqa sohasida arablardan o'zlashtirilgan qaysi usul keng qo'llanila boshlandi?",
+        options: [
+          "A) O'choqlardan tutun chiqarib xabar berish usuli",
+          "B) Qoya toshlarga xat o'yish usuli",
+          "C) Aloqa kaptarlaridan foydalanish usuli",
+          "D) Suv ustida mash'al yoqish usuli"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Arablardan keltirilgan aloqa kaptarlaridan ko'plab mamlakatlarda foydalana boshlanadi."
+      },
+      {
+        q: "33. Xristianlik timsoli bo'lmish xochga (salibga) sig'inish nechanchi asrda rasmiy tus olgan edi?",
+        options: [
+          "A) IV asrda",
+          "B) VI asrda",
+          "C) IX asrda",
+          "D) XI asrda"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Darslikdagi tarixiy mushohada rubrikasiga ko'ra, xochga sig'inish IV asrda rasmiy tus olgan."
+      },
+      {
+        q: "34. Birinchi salib yurishi qatnashchilari Kichik Osiyodan o'tib Yaqin Sharqda tuzgan davlatlar ketma-ketligida markaziy o'rin tutgan davlat qaysi?",
+        options: [
+          "A) Tripoli grafligi",
+          "B) Quddus qirolligi",
+          "C) Lotin imperiyasi",
+          "D) Nikiya imperiyasi"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Ular orasida Quddus qirolligi salibchilarning asosiy davlati edi."
+      },
+      {
+        q: "35. Uchinchi salib yurishi (1189–1192) qaysi muhim tarixiy voqeadan so'ng javob tariqasida tashkil qilingan edi?",
+        options: [
+          "A) 1204-yilda Konstantinopolning Lotin imperiyasiga aylantirilishidan so'ng",
+          "B) 1099-yilda Quddus qirolligining barpo etilishidan so'ng",
+          "C) 1187-yilda Salohiddin Ayyubiy tomonidan Quddusning ozod qilinishidan so'ng",
+          "D) 1212-yilda Bolalar salib yurishi fojiasidan so'ng"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Salohiddin Ayyubiy 1187-yilda Quddusni olgach, Yevropada Uchinchi salib yurishi tashkil qilindi."
+      },
+      {
+        q: "36. To'rtinchi salib yurishida Vizantiya taxtidan tushirilib ko'ziga mil tortilgan va salibchilarning hujumiga bahona bo'lgan hukmdor kim edi?",
+        options: [
+          "A) Aleksey I",
+          "B) Yustinian I",
+          "C) Mixail VIII",
+          "D) Isaak II Angel"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Ukasi tomonidan taxtdan tushirilib, ko'ziga mil tortilgan Isaak II Angelga taxtni qaytarish bahona bo'ladi."
+      },
+      {
+        q: "37. Fransiya qiroli Lyudovik IX tomonidan o'tkazilgan sakkizinchi salib yurishi nechanchi yillarga to'g'ri keladi?",
+        options: [
+          "A) 1269–1270-yillarga",
+          "B) 1202–1204-yillarga",
+          "C) 1189–1192-yillarga",
+          "D) 1147–1149-yillarga"
+        ],
+        correct: 0,
+        exp: "💡 Izoh: Fransiya qiroli Lyudovik IX ning 1269–1270-yillardagi sakkizinchi salib yurishlari so'nggisi bo'ladi."
+      },
+      {
+        q: "38. Salib yurishlari to'xtatilishiga sabab bo'lgan Yevropadagi ichki ijtimoiy-siyosiy omil qaysi javobda to'g'ri ko'rsatilgan?",
+        options: [
+          "A) Rim papalarining barcha Yevropa armiyalarini tarqatib yuborishi",
+          "B) Qirol hokimiyatining kuchayishi va ritsarlarga qirol qo'shinida xizmat qilish imkoniyati yaratilishi",
+          "C) Vizantiya imperatorining Yevropa feodallariga oltin to'lab urushni taqiqlashi",
+          "D) Yevropa dehqonlarining o'zaro urushlarni to'xtatish haqidagi xalqaro xartiyasi"
+        ],
+        correct: 1,
+        exp: "💡 Izoh: Qirol hokimiyati kuchayishi va mamlakatni markazlashtirish ritsarlarga qirol qo'shinida xizmat imkonini berdi."
+      },
+      {
+        q: "39. Salibchilar Suriyada va Yaqin Sharqda ko'rib, XII asrdan boshlab Yevropada o'zlashtirgan va qura boshlagan inshoot qaysi?",
+        options: [
+          "A) Zikkuratlar",
+          "B) Akveduklar",
+          "C) Shamol tegirmonlari",
+          "D) Pagodalar"
+        ],
+        correct: 2,
+        exp: "💡 Izoh: Salibchilar Suriyada ko'rgan shamol tegirmonlari XII asrdan Yevropada ham qurila boshlaydi."
+      },
+      {
+        q: "40. Salib yurishlarining Yevropa va Sharq uchun yakuniy asosiy oqibatlari haqidagi qaysi hukm to'g'ri?",
+        options: [
+          "A) Salibchilar Sharqda doimiylikni ta'minlab, Yevropaga o'z hukmini o'tkazishdi",
+          "B) Yevropa Sharqni batamom mustamlakaga aylantirib, barcha musulmon davlatlarini tugatdi",
+          "C) Rim papasi butun Yevropa va Osiyoning yagona diniy hamda dunyoviy hukmdoriga aylandi",
+          "D) Sharqda kuchli xristian davlatini yaratish maqsadi puchga chiqdi, biroq yevropaliklar Sharqning yuksak madaniyati va texnikasini o'zlashtirdilar"
+        ],
+        correct: 3,
+        exp: "💡 Izoh: Sharqda kuchli xristian davlatini yaratish maqsadi barbod bo'ldi, lekin Yevropa Sharq madaniyati va texnikasini o'zlashtirdi."
+      }
+    ];
+
+    let tIdx = 0, score = 0;
+
+    function loadTestQuestion() {
+      if (tIdx >= testQuestions.length) return;
+      const q = testQuestions[tIdx];
+      const counter = document.getElementById('q-counter');
+      const progress = document.getElementById('q-progress');
+      const qTitle = document.getElementById('q-title');
+      const optBox = document.getElementById('q-options');
+      const expBox = document.getElementById('q-explanation');
+      const stickyBar = document.getElementById('sticky-bar');
+
+      if(counter) counter.innerText = `${tIdx + 1} / ${testQuestions.length}`;
+      if(progress) progress.style.width = `${((tIdx) / testQuestions.length) * 100}%`;
+      if(qTitle) qTitle.innerText = q.q;
+
+      if(!optBox) return;
+      optBox.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectOpt(idx);
+        optBox.appendChild(btn);
+      });
+
+      if(expBox) expBox.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+    }
+
+    function selectOpt(selectedIdx) {
+      const q = testQuestions[tIdx];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.onclick = null;
+        if(idx === q.correct) btn.classList.add('correct');
+        else if(idx === selectedIdx) btn.classList.add('incorrect');
+      });
+
+      if(selectedIdx === q.correct) {
+        score++;
+      }
+
+      const exp = document.getElementById('q-explanation');
+      if(exp) {
+        exp.innerText = "💡 Izoh: " + q.exp;
+        exp.style.display = 'block';
+      }
+      
+      const stickyBar = document.getElementById('sticky-bar');
+      if(stickyBar) stickyBar.style.display = 'flex';
+    }
+
+    function nextTestQuestion() {
+      tIdx++;
+      if (tIdx < testQuestions.length) {
+        loadTestQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const quizBody = document.getElementById('quiz-body');
+      const stickyBar = document.getElementById('sticky-bar');
+      const quizResult = document.getElementById('quiz-result');
+      const scoreElem = document.getElementById('q-score');
+      const fb = document.getElementById('q-feedback');
+
+      if(quizBody) quizBody.style.display = 'none';
+      if(stickyBar) stickyBar.style.display = 'none';
+      if(quizResult) quizResult.style.display = 'flex';
+      if(scoreElem) scoreElem.innerText = `${score}/${testQuestions.length}`;
+      
+      if(fb) {
+        if(score >= 36) fb.innerText = "Ajoyib natija! Abituriyent uchun mukammal bilim 🌟";
+        else if(score >= 28) fb.innerText = "Yaxshi natija, xatolar ustida yana bir bor ishlab takrorlang 👍";
+        else fb.innerText = "Mavzuni matnini qayta o‘qib chiqish tavsiya etiladi 📚";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      tIdx = 0; score = 0;
+      const quizBody = document.getElementById('quiz-body');
+      const quizResult = document.getElementById('quiz-result');
+      if(quizBody) quizBody.style.display = 'block';
+      if(quizResult) quizResult.style.display = 'none';
+      loadTestQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize all sections securely on load
+    initMatch();
+    loadFlashcard();
+    loadWrittenQuestion();
+    loadTestQuestion();
+  </script>
+</body>
+</html>
